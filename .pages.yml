@@ -1,0 +1,129 @@
+media:
+  input: public
+  output: /
+  extensions: [png, jpg, jpeg, webp, svg, pdf]
+
+content:
+  - name: profile
+    label: Profil dan CV
+    type: file
+    path: src/content/profile.json
+    operations: false
+    fields:
+      - { name: name, label: Nama lengkap, type: string, required: true }
+      - { name: intro, label: Perkenalan singkat, type: text, required: true }
+      - { name: location, label: Domisili, type: string, required: true }
+      - { name: photo, label: Foto profil, type: image, required: true }
+      - name: cv
+        label: CV (PDF)
+        type: file
+        required: true
+        options:
+          extensions: [pdf]
+      - name: email
+        label: Email
+        type: string
+        required: true
+        pattern: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+      - { name: linkedin, label: LinkedIn, type: string, required: true, pattern: '^https://\S+$' }
+      - { name: github, label: GitHub, type: string, required: true, pattern: '^https://\S+$' }
+      - { name: instagram, label: Instagram, type: string, required: true, pattern: '^https://\S+$' }
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+        required: true
+        description: Gunakan tautan internasional seperti https://wa.me/628123456789.
+        pattern: '^https://wa\.me/[0-9]+$'
+
+  - name: experience
+    label: Pengalaman
+    type: file
+    path: src/content/experience.json
+    operations: false
+    fields:
+      - name: experiences
+        label: Posisi
+        type: object
+        description: Urutkan dari yang terbaru. Gunakan nama perusahaan yang sama untuk dua posisi di tempat yang sama.
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{company} · {role}'
+        fields:
+          - { name: company, label: Perusahaan, type: string, required: true }
+          - { name: role, label: Jabatan, type: string, required: true }
+          - { name: location, label: Lokasi, type: string, required: true }
+          - name: period
+            label: Periode
+            type: string
+            required: true
+            description: Misalnya Oct 2026 – Present atau Jul 2026 – Oct 2026.
+          - name: current
+            label: Posisi saat ini
+            type: boolean
+            default: false
+            description: Aktifkan hanya untuk jabatan yang ditampilkan di beranda.
+          - name: type
+            label: Bidang
+            type: select
+            required: true
+            options:
+              values:
+                - { value: product, label: Product }
+                - { value: engineering, label: Engineering }
+                - { value: cloud, label: Cloud }
+                - { value: ai, label: AI/ML }
+                - { value: management, label: Management }
+                - { value: qa, label: QA }
+          - name: logo
+            label: Logo perusahaan
+            type: image
+            options:
+              path: public/logos
+          - { name: about, label: Tentang perusahaan, type: text, required: true }
+          - name: bullets
+            label: Tanggung jawab dan pencapaian
+            type: text
+            required: true
+            description: Tambahkan satu poin per isian.
+            list:
+              min: 1
+
+  - name: projects
+    label: Proyek
+    type: file
+    path: src/content/projects.json
+    operations: false
+    fields:
+      - name: projects
+        label: Daftar proyek
+        type: object
+        description: Geser proyek untuk mengubah urutan tampil.
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - { name: title, label: Nama proyek, type: string, required: true }
+          - { name: subtitle, label: Jenis proyek, type: string, required: true }
+          - { name: featured, label: Tampilkan di beranda, type: boolean, default: false }
+          - name: confidential
+            label: Sembunyikan gambar dan tautan
+            type: boolean
+            default: false
+            description: Aktifkan untuk proyek dengan NDA. Repositori ini publik, jadi kosongkan kolom gambar dan tautan untuk materi rahasia.
+          - name: image
+            label: Gambar proyek
+            type: image
+            options:
+              path: public/projects
+          - { name: description, label: Ringkasan, type: text, required: true }
+          - { name: fullDesc, label: Deskripsi lengkap, type: text, required: true }
+          - { name: features, label: Fitur utama, type: text, required: true, list: { min: 1 } }
+          - { name: tags, label: Teknologi dan kata kunci, type: string, required: true, list: { min: 1 } }
+          - { name: demo, label: Tautan demo, type: string, pattern: '^$|^https://\S+$' }
+          - { name: github, label: Tautan GitHub, type: string, pattern: '^$|^https://\S+$' }

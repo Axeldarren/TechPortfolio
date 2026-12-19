@@ -1,12 +1,26 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import profile from './src/content/profile.json'
+import work from './src/content/experience.json'
 
-// https://vite.dev/config/
+const current = work.experiences.find(entry => entry.current)
+const title = profile.name + ' — ' + (current?.role || 'Portfolio')
+const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    {
+      name: 'portfolio-metadata',
+      transformIndexHtml(html) {
+        return html
+          .replaceAll('%PORTFOLIO_TITLE%', () => escapeHtml(title))
+          .replaceAll('%PORTFOLIO_DESCRIPTION%', () => escapeHtml(profile.intro))
+      },
+    },
+  ],
   resolve: {
     alias: {
       '@': path.resolve(path.dirname(fileURLToPath(import.meta.url)), './src'),

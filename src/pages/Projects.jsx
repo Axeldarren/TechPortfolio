@@ -1,63 +1,40 @@
 import { useState } from 'react';
-import { useReveal } from '../hooks';
-import { allProjects } from '../data';
-import ProjectCard from '../components/ProjectCard';
-import ProjectModal from '../components/ProjectModal';
+import { Github, Search } from 'lucide-react';
+import { allProjects, profile } from '../data';
+import ProjectGrid from '../components/ProjectGrid';
 
-const tags = ['all', 'React', 'Next.js', 'Node.js', 'Python', 'AI', 'GCP', 'C++', 'Flutter'];
+const tags = [...new Set(allProjects.flatMap(project => project.tags))].sort();
 
 export default function ProjectsPage() {
-  useReveal();
-  const [selected, setSelected] = useState(null);
-  const [filter, setFilter] = useState('all');
-
-  const visible = filter === 'all'
-    ? allProjects
-    : allProjects.filter(p => p.tags.some(t => t === filter || t.includes(filter)));
+  const [filter, setFilter] = useState('');
+  const [query, setQuery] = useState('');
+  const visible = allProjects.filter(project =>
+    (!filter || project.tags.includes(filter)) &&
+    [project.title, project.description, project.subtitle, ...project.tags]
+      .some(text => text.toLowerCase().includes(query.trim().toLowerCase()))
+  );
 
   return (
-    <div className="page-enter" style={{ padding: '120px 32px 80px', maxWidth: 1100, margin: '0 auto' }}>
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 48, flexWrap: 'wrap', gap: 16 }}>
-        <h1 className="reveal" style={{ fontSize: 'clamp(28px,5vw,56px)', fontWeight: 800, letterSpacing: '-.04em', lineHeight: 1 }}>All<br />Projects</h1>
-        <a
-          className="reveal reveal-delay-1"
-          href="https://github.com/Axeldarren" target="_blank" rel="noopener noreferrer"
-          style={{ color: 'var(--accent)', textDecoration: 'none', fontSize: 13, fontWeight: 500, fontFamily: 'var(--mono)' }}
-        >GitHub Profile ↗</a>
+    <section className="page">
+      <div className="section-heading">
+        <h1>Projects</h1>
+        <a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
       </div>
-
-      <div className="reveal reveal-delay-2" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 40 }}>
-        {tags.map(t => (
-          <button
-            key={t} onClick={() => setFilter(t)}
-            style={{
-              padding: '9px 16px', borderRadius: 99, fontSize: 11, fontWeight: 500,
-              cursor: 'pointer', fontFamily: 'var(--mono)', letterSpacing: '.04em',
-              border: '1px solid',
-              background: filter === t ? 'var(--accent)' : 'transparent',
-              color: filter === t ? '#fff' : 'var(--fg2)',
-              borderColor: filter === t ? 'var(--accent)' : 'var(--card-border)',
-              transition: 'all .2s',
-            }}
-          >
-            {t === 'all' ? 'All' : t}
-          </button>
-        ))}
+      <div className="search-bar">
+        <label>
+          <Search size={18} />
+          <input type="search" placeholder="Search projects" aria-label="Search projects" value={query}
+            onChange={event => setQuery(event.target.value)} />
+        </label>
+        <select value={filter} onChange={event => setFilter(event.target.value)} aria-label="Filter by tag">
+          <option value="">All tags</option>
+          {tags.map(tag => <option key={tag}>{tag}</option>)}
+        </select>
       </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }} className="bento-grid">
-        {visible.map((p, i) => (
-          <ProjectCard key={p.id} project={p} delay={Math.min(i + 1, 6)} large={p.featured} onOpen={() => setSelected(p)} />
-        ))}
-      </div>
-
-      {visible.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--fg3)', fontFamily: 'var(--mono)', fontSize: 13 }}>
-          No projects match this filter.
-        </div>
+      {visible.length ? <ProjectGrid projects={visible} /> : (
+        <p role="status">No matching projects. <button className="text-link"
+          onClick={() => { setFilter(''); setQuery(''); }}>Clear filters</button></p>
       )}
-
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
-    </div>
+    </section>
   );
 }

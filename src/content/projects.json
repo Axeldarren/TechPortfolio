@@ -1,0 +1,212 @@
+{
+  "projects": [
+    {
+      "title": "Transfinance Mobile Approval",
+      "subtitle": "Enterprise Digital Approval App",
+      "description": "Flutter app and Express.js gateway securing cash advances and document signing via a hybrid RSA+AES cryptosystem.",
+      "fullDesc": "An enterprise-grade digital approval mobile application developed for PT Transpacific Finance. It enables paperless approval workflows, cash advance (Kasbon) requests, and FPPU document signing. High-risk financial payloads are secured over public networks using a hybrid RSA-2048 and AES-128-CBC encryption model.",
+      "features": [
+        "RSA-2048 + AES-128-CBC hybrid encryption model for secure payload transit",
+        "Clean MVVM client architecture built with Flutter, Provider, and GetIt",
+        "Digital signature pad integration for direct document approval signing",
+        "Firebase Cloud Messaging (FCM) for real-time pending approval notifications",
+        "Secure Node.js & Express API gateway coordinating requests to the enterprise backend",
+        "Robust offline preference caching with Shared Preferences"
+      ],
+      "image": "/projects/mobile-approval.png",
+      "tags": [
+        "Flutter",
+        "Dart",
+        "Node.js",
+        "Express.js",
+        "MySQL",
+        "Cryptography"
+      ],
+      "featured": true
+    },
+    {
+      "title": "WBS",
+      "subtitle": "Whistleblowing System",
+      "description": "Two-sided anonymous misconduct reporting and tracking platform with secure admin dashboard.",
+      "fullDesc": "A two-sided Whistleblowing System (WBS) enabling public users to submit anonymous misconduct reports and securely track progress via unique tracking codes. Built with an admin dashboard to process reports through verification stages and interact with reporters via a secure, anonymous message thread.",
+      "features": [
+        "Anonymous report submission & progress tracking via unique tracking codes",
+        "Interactive admin dashboard for report management and lifecycle updates",
+        "Secure chat thread for real-time, anonymous communication between admin and reporter",
+        "Support for secure file evidence uploads",
+        "Client compiled to a single, self-contained HTML file (using vite-plugin-singlefile) for easy deployment"
+      ],
+      "confidential": true,
+      "tags": [
+        "React",
+        "Express.js",
+        "Prisma",
+        "PostgreSQL",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "featured": false
+    },
+    {
+      "title": "Hyve",
+      "subtitle": "Note-Taking App",
+      "description": "MERN-based note-taking app with gamification and OAuth login for collaborative academic use.",
+      "fullDesc": "Hyve reimagines collaborative note-taking for students. Built on the MERN stack with real-time sync, gamification layers that reward consistent study habits, and OAuth for frictionless onboarding. Designed for speed and reliability under concurrent user load.",
+      "features": [
+        "Real-time collaborative editing",
+        "OAuth 2.0 login (Google)",
+        "Gamification & streak system",
+        "Responsive mobile-first UI",
+        "RESTful API with JWT auth"
+      ],
+      "image": "/projects/Hyve.webp",
+      "tags": [
+        "React",
+        "Express.js",
+        "Node.js",
+        "MongoDB",
+        "Tailwind CSS"
+      ],
+      "demo": "https://hyveapp.netlify.app/",
+      "github": "https://github.com/Axeldarren/Hyve-Notes-App",
+      "featured": false
+    },
+    {
+      "title": "ITList",
+      "subtitle": "Project Management App",
+      "description": "Full-stack PM app centralizing project tracking, time management, and reporting for internal IT teams.",
+      "fullDesc": "Enterprise-grade project management platform built for internal IT operations. Centralizes task tracking, sprint planning, time logging, and automated reporting in a single unified dashboard.",
+      "features": [
+        "Real-time WebSocket updates",
+        "Role-based access control",
+        "Sprint planning & burndown charts",
+        "Time tracking & reports",
+        "Automated PDF/Excel reporting"
+      ],
+      "image": "/projects/ITList.webp",
+      "tags": [
+        "Next.js",
+        "MySQL",
+        "Prisma",
+        "WebSockets",
+        "Express.js"
+      ],
+      "github": "https://github.com/Axeldarren/itlist",
+      "featured": true
+    },
+    {
+      "title": "PRDify",
+      "subtitle": "AI PRD Automation",
+      "description": "Automates Product Requirement Document creation using LLMs for intelligent content generation.",
+      "fullDesc": "PRDify leverages large language models to dramatically accelerate product discovery. PMs input a brief problem statement and PRDify generates structured PRDs — cutting doc creation time by 80%.",
+      "features": [
+        "LLM-powered PRD generation",
+        "Structured output templates",
+        "Acceptance criteria automation",
+        "Export to PDF & Notion",
+        "Team collaboration mode"
+      ],
+      "image": "/projects/PRDify.webp",
+      "tags": [
+        "Next.js",
+        "LLM",
+        "AI",
+        "Automation",
+        "Google Cloud"
+      ],
+      "github": "https://github.com/C242-PM02-TEAM",
+      "featured": true
+    },
+    {
+      "title": "GenLingo",
+      "subtitle": "AI Slang Learning Platform",
+      "description": "Interactive platform using Llama 3.3 to teach Gen Z & Gen Alpha slang through AI chatbots, quizzes, and a Duolingo-style learning path.",
+      "fullDesc": "GenLingo bridges generational language gaps by teaching Gen Z and Gen Alpha slang through AI-powered persona chatbots, spaced-repetition pop quizzes, a searchable slang encyclopedia, and a Duolingo-style learning path with XP, levels, and progressive unit unlocking.",
+      "features": [
+        "Llama 3.3 70B via Groq",
+        "Dual AI personas (Gen Z & Gen Alpha)",
+        "Spaced repetition pop quizzes",
+        "Duolingo-style learning path with XP",
+        "Slang encyclopedia with 230+ terms",
+        "Streamed chat responses",
+        "Deployed on Streamlit Cloud"
+      ],
+      "image": "/projects/Genlingo.webp",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "AI",
+        "Groq",
+        "NLP"
+      ],
+      "demo": "https://genlingo.streamlit.app/",
+      "github": "https://github.com/Axeldarren/GenLingo",
+      "featured": true
+    },
+    {
+      "title": "Skin Cancer Detection",
+      "subtitle": "ML on GCP",
+      "description": "Backend for skin cancer detection using ML on Compute Engine and Firestore, via secure GCP REST API.",
+      "fullDesc": "Cloud-native ML backend classifying skin lesion images using a trained CNN hosted on GCP Compute Engine. Medical-grade preprocessing, Firestore persistence, and a secure REST API for mobile client integration.",
+      "features": [
+        "CNN-based image classification",
+        "GCP Compute Engine hosting",
+        "Firestore result storage",
+        "Secure REST API",
+        "HAPI.js server framework"
+      ],
+      "image": "/projects/SkinCancer.webp",
+      "tags": [
+        "Machine Learning",
+        "GCP",
+        "Node.js",
+        "HAPI.js"
+      ],
+      "github": "https://github.com/Axeldarren/Skin_Cancer_Detection_App",
+      "featured": false
+    },
+    {
+      "title": "Password Manager",
+      "subtitle": "C++ / DSA",
+      "description": "C++ password manager using linked lists and encryption secured with a master password.",
+      "fullDesc": "From-scratch C++ password manager demonstrating advanced data structures and applied cryptography. Credentials stored in a doubly-linked list, encrypted with a symmetric cipher, gated behind a hashed master password.",
+      "features": [
+        "Doubly-linked list storage",
+        "Symmetric encryption",
+        "Master password hashing",
+        "CRUD credential management",
+        "CSV export / import"
+      ],
+      "image": "/projects/Password.webp",
+      "tags": [
+        "C++",
+        "Data Structures",
+        "Encryption"
+      ],
+      "github": "https://github.com/Axeldarren/Password-Manager-Project-DSA-Repositories",
+      "featured": false
+    },
+    {
+      "title": "TEDx Sampoerna University Website",
+      "subtitle": "Event Landing Page",
+      "description": "Designed and developed the official TEDx event website using WordPress, featuring schedules and registration.",
+      "fullDesc": "Designed and built the official landing page for TEDx Sampoerna University during Google Developer Student Club (GDSC) lead tenure. Developed using WordPress with a focus on brand guidelines and high-traffic stability, featuring interactive event schedules, speaker profile grids, and seamless registration pipelines.",
+      "features": [
+        "Custom theme design and development aligned with TEDx guidelines",
+        "Interactive speaker profile grids and dynamic event schedule timelines",
+        "Seamless ticket booking integration and attendee registration flow",
+        "Performance caching and CDN configuration for stability under load",
+        "Fully responsive mobile layouts for social media traffic"
+      ],
+      "image": "/projects/tedx.png",
+      "tags": [
+        "WordPress",
+        "PHP",
+        "UI/UX",
+        "GDSC",
+        "Event Management"
+      ],
+      "featured": false
+    }
+  ]
+}

@@ -1,12 +1,31 @@
-# React + Vite
+# Axel Darren Suryanto · [axeldev.tech](https://axeldev.tech/)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portofolio React dan Vite. Kamu bisa mengubah kontennya lewat [Pages CMS](https://app.pagescms.org/) tanpa membuka editor kode. Perubahan tersimpan sebagai commit di GitHub, jadi kamu bisa melihat riwayatnya dan memulihkan versi lama. Situs membaca konten saat proses build dan tetap bisa dibuka tanpa koneksi ke CMS.
 
-Currently, two official plugins are available:
+## Hubungkan editor sekali
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub. Pasang aplikasi GitHub Pages CMS untuk repositori **Axeldarren/TechPortfolio**.
+2. Buka **TechPortfolio** dan pilih branch yang sudah memiliki [konfigurasi editor](.pages.yml). Setelah perubahan digabung ke `main`, kamu bisa menggunakan branch itu untuk pembaruan rutin.
+3. Cek menu **Profil dan CV**, **Pengalaman**, dan **Proyek**. Untuk mengetes tanpa mengubah situs publik, pilih branch pratinjau terlebih dahulu.
 
-## Expanding the ESLint configuration
+## Perbarui portofolio
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Pengalaman** — Tambahkan posisi, isi periode dan pencapaian, lalu geser posisi terbaru ke paling atas. Untuk promosi, gunakan nama perusahaan yang sama. Matikan **Posisi saat ini** di jabatan lama dan ganti *Present* dengan bulan berakhir. Aktifkan opsi itu di jabatan baru.
+- **Proyek** — Tambahkan proyek, pilih gambar, dan isi fitur serta teknologi satu per satu. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan biarkan kolom terkait kosong. Semua berkas yang diunggah ke repositori ini bersifat publik.
+- **Profil dan CV** — Perbarui nama, perkenalan, foto, domisili, atau kontak. Untuk mengganti CV, pilih kolom **CV (PDF)**, unggah PDF baru, lalu pilih berkas itu.
+
+Beranda menampilkan tiga perusahaan teratas. Logo dan deskripsi perusahaan diambil dari posisi pertama yang ditampilkan untuk perusahaan itu. Di layar HP, beranda menampilkan dua proyek pilihan teratas. Semua proyek tetap tersedia di **Projects**.
+
+Pilih **Save** dan periksa branch tujuan di GitHub. Jika integrasi Git Vercel aktif, perubahan pada branch produksi akan memicu build dan deployment otomatis. Untuk branch pratinjau, cek hasilnya di **Deployments** di Vercel sebelum menggabungkannya ke branch produksi. Sesudah deployment selesai, periksa konten yang berubah di situs, termasuk tautan CV jika PDF diganti.
+
+Lihat [panduan awal Pages CMS](https://pagescms.org/docs/quick-start/), [cara kerja media](https://pagescms.org/docs/configuration/media/), dan [publikasi lewat Vercel](https://pagescms.org/docs/publishing/vercel/). Fitur penyuntingan dan unggah berkas tersedia di [paket gratis](https://pagescms.org/docs/billing/).
+
+## Kenapa Pages CMS?
+
+Untuk menambahkan posisi, mengganti CV, dan mengatur proyek pilihan, [Pages CMS](https://pagescms.org/) cukup dengan satu konfigurasi di GitHub. Perubahan perlu menunggu proses build sebelum terlihat di situs. Jika kamu ingin memakai konten yang sama di beberapa aplikasi atau membutuhkan editor khusus, [Sanity Studio](https://www.sanity.io/docs/studio/structure-tool) bisa jadi pilihan. Sanity menyimpan konten di [Content Lake](https://www.sanity.io/docs/content-lake), sehingga situs perlu integrasi untuk mengambil data dari sana.
+
+## Pengembangan lokal
+
+Gunakan Node.js 24 dan npm. Jalankan `npm ci` lalu `npm run dev` di direktori proyek. Jalankan `npm run lint` dan `npm run build` untuk memeriksa perubahan. Perintah `npm run preview` menyajikan hasil build lokal.
+
+Berkas JSON di [src/content](src/content) mengikuti kolom di [.pages.yml](.pages.yml). Gambar dan PDF di [public](public) memakai alamat dari akar situs. Misalnya, `public/logos/transsion.svg` disimpan sebagai `/logos/transsion.svg` di JSON.

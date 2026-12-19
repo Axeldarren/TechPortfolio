@@ -1,0 +1,156 @@
+{
+  "experiences": [
+    {
+      "company": "TRANSSION Holdings",
+      "location": "Jakarta, Indonesia | Shenzhen, China (HQ)",
+      "type": "product",
+      "logo": "/logos/transsion.svg",
+      "about": "TRANSSION Holdings is a Fortune China 500 company and the mobile device manufacturer behind TECNO, Infinix, and itel.",
+      "role": "AI Associate Product Manager",
+      "period": "Oct 2026 – Present",
+      "current": true,
+      "bullets": [
+        "Identified and prioritized P0 and P1 user scenarios in Indonesia, translating local needs into AI product opportunities.",
+        "Contributed to localized AI feature concepts and explored integration opportunities with a third-party super app partner.",
+        "Worked with HQ product managers and R&D teams to communicate local requirements and agree on feature direction."
+      ]
+    },
+    {
+      "company": "TRANSSION Holdings",
+      "location": "Jakarta, Indonesia | Shenzhen, China (HQ)",
+      "type": "product",
+      "logo": "/logos/transsion.svg",
+      "about": "TRANSSION Holdings is a Fortune China 500 company and the mobile device manufacturer behind TECNO, Infinix, and itel.",
+      "role": "AI Product Operations Specialist",
+      "period": "Jul 2026 – Oct 2026",
+      "current": false,
+      "bullets": [
+        "Developed localized content for Ella, TECNO’s AI assistant. Push notifications and banners recorded 163,392 clicks, and 60 recommended queries recorded 70.24M displays.",
+        "Gathered market insights and user feedback and shared product recommendations with HQ product and testing teams.",
+        "Reported 10+ validated product issues, including three brand-identity issues that were subsequently fixed."
+      ]
+    },
+    {
+      "company": "PT Transpacific Finance",
+      "location": "Jakarta, ID",
+      "period": "Sep 2025 – May 2026",
+      "role": "Mobile Developer Intern",
+      "type": "engineering",
+      "current": false,
+      "about": "Indonesian multi-purpose financing and fund facilities provider.",
+      "bullets": [
+        "Engineered a production-grade procurement app published on Google Play Store & Apple App Store, serving 40+ internal users.",
+        "Independently designed and built 15+ RESTful APIs handling procurement submission, approval workflows, and data management.",
+        "Contributed to Flutter frontend, integrating APIs and state management for smooth cross-platform UX."
+      ],
+      "logo": "/logos/transpacific-light.png"
+    },
+    {
+      "company": "Skilio",
+      "location": "Singapore",
+      "period": "Sep 2025 – Oct 2025",
+      "role": "Quality Assurance Engineer Intern",
+      "type": "qa",
+      "about": "SEA-based talent platform connecting Gen Z professionals through skills-first hiring.",
+      "bullets": [
+        "Executed 50+ UAT cases across mobile and web, validating core features against business requirements.",
+        "Identified, documented and reported 10+ functional and usability defects with clear reproduction steps.",
+        "Performed regression testing to verify bug fixes and ensure pre-release stability.",
+        "Collaborated with product and engineering teams to improve release readiness."
+      ],
+      "current": false
+    },
+    {
+      "company": "PT Transpacific Finance",
+      "location": "Jakarta, ID",
+      "period": "Jun 2025 – Sep 2025",
+      "role": "Software Engineer Intern",
+      "type": "engineering",
+      "about": "Indonesian multi-purpose financing and fund facilities provider.",
+      "bullets": [
+        "Engineered a full-stack project management system (Next.js, Express.js, MySQL) owning the full dev lifecycle.",
+        "Implemented real-time time tracking and task management for 15+ internal users.",
+        "Built automated reporting modules generating PDF and Excel reports.",
+        "Integrated WebSocket real-time updates and deployed on internal servers."
+      ],
+      "logo": "/logos/transpacific-light.png",
+      "current": false
+    },
+    {
+      "company": "Bangkit Academy Led by Google, Tokopedia, Gojek & Traveloka",
+      "location": "Jakarta, ID",
+      "period": "Sep 2024 – Jan 2025",
+      "role": "Cloud Engineer Intern",
+      "type": "cloud",
+      "about": "Bangkit Academy, led by Google, Tokopedia, Gojek & Traveloka — develops top tech talent for Indonesia.",
+      "bullets": [
+        "Selected for Company Capstone Track, leading a team of 4 to develop PRDify using LLMs and Google Cloud.",
+        "Designed microservice architecture: Next.js frontend + Express.js backend on Cloud Run, GCS, and SQL.",
+        "Integrated LLM pipelines on Compute Engine with OpenAPI, Claude API, LangChain & prompt engineering.",
+        "Completed 32 specialized courses covering Cloud Computing, Kubernetes, DevOps, and Applied ML."
+      ],
+      "logo": "/logos/bangkit-light.png",
+      "current": false
+    },
+    {
+      "company": "PT Salam Pacific Indonesia Lines",
+      "location": "Jakarta, ID",
+      "period": "Jul 2024 – Aug 2024",
+      "role": "AI Engineer Intern — Team Leader",
+      "type": "ai",
+      "about": "Leading container liner company in Indonesia.",
+      "bullets": [
+        "Developed a chatbot using prompt engineering for large-scale data processing with Groq API and Gemini.",
+        "Led development of an AI chatbot automating incident reporting and analysis.",
+        "Led creation of an ANN-based ML model for recruitment recommendations.",
+        "Led an AI-driven WhatsApp chatbot on GCP and Vertex AI for recruitment communications."
+      ],
+      "logo": "/logos/spil.png",
+      "current": false
+    },
+    {
+      "company": "Connextion Indonesia",
+      "location": "Jakarta, ID",
+      "period": "May 2024 – Nov 2024",
+      "role": "Project Manager Intern",
+      "type": "management",
+      "about": "Emerging IT community helping members gain experience for tech project portfolios.",
+      "bullets": [
+        "Led the \"Super Project,\" managing 10+ participants and delivering 2 portfolio-ready tech projects on time.",
+        "Implemented project timelines and task delegation strategies, increasing efficiency by 20%.",
+        "Organized and facilitated 5 webinars on Product Management, UI/UX, and Engineering for 30+ participants."
+      ],
+      "current": false
+    },
+    {
+      "company": "Google Developer Student Club",
+      "location": "Jakarta, ID",
+      "period": "May 2024 – Aug 2024",
+      "role": "Core Team Member — WordPress Dev Lead",
+      "type": "management",
+      "about": "University club helping students learn and apply Google technologies.",
+      "bullets": [
+        "Co-led a team of 14 (frontend engineers + UI/UX designers) to develop the BEM KM FOB Sampoerna University website.",
+        "Utilized Figma for design and WordPress for development, ensuring seamless UX and on-time delivery."
+      ],
+      "logo": "/logos/gdsc.png",
+      "current": false
+    },
+    {
+      "company": "PT Salam Pacific Indonesia Lines",
+      "location": "Jakarta, ID",
+      "period": "May 2024 – Jun 2024",
+      "role": "Software Developer Intern — Team Leader",
+      "type": "engineering",
+      "about": "Leading container liner company in Indonesia.",
+      "bullets": [
+        "Led 5 interns to deliver a full web application in under 2 months.",
+        "Developed a comprehensive driver recruitment system.",
+        "Designed the database from scratch using Google Cloud Platform.",
+        "Produced two sites: an admin dashboard and a driver applicant portal."
+      ],
+      "logo": "/logos/spil.png",
+      "current": false
+    }
+  ]
+}
