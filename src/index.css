@@ -555,3 +555,16 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
 @media (max-width: 960px) {
   .camera span { left: -10%; top: -13%; font-size: 6.2cqw; }
 }
+
+/* The logo artwork includes transparent space around each wordmark. */
+.teams img[src$="/logos/skilio.png"], .teams img[src$="/logos/connextion.png"] {
+  width: 72px;
+  max-height: none;
+  border-radius: 8px;
+  filter: none;
+}
+[data-theme="dark"] .teams img[src$="/logos/skilio.png"],
+[data-theme="dark"] .teams img[src$="/logos/connextion.png"] { filter: none; background: #fff; }
+@media (max-width: 670px) {
+  .teams img[src$="/logos/skilio.png"], .teams img[src$="/logos/connextion.png"] { width: 60px; }
+}

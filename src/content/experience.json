@@ -58,7 +58,8 @@
         "Performed regression testing to verify bug fixes and ensure pre-release stability.",
         "Collaborated with product and engineering teams to improve release readiness."
       ],
-      "current": false
+      "current": false,
+      "logo": "/logos/skilio.png"
     },
     {
       "company": "PT Transpacific Finance",
@@ -121,7 +122,7 @@
         "Organized and facilitated 5 webinars on Product Management, UI/UX, and Engineering for 30+ participants."
       ],
       "current": false,
-      "shortName": "Connextion"
+      "logo": "/logos/connextion.png"
     },
     {
       "company": "Google Developer Student Club",
