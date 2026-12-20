@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Github, Search } from 'lucide-react';
 import { allProjects, profile } from '../data';
 import ProjectGrid from '../components/ProjectGrid';
@@ -6,8 +6,15 @@ import ProjectGrid from '../components/ProjectGrid';
 const tags = [...new Set(allProjects.flatMap(project => project.tags))].sort();
 
 export default function ProjectsPage() {
-  const [filter, setFilter] = useState('');
-  const [query, setQuery] = useState('');
+  const [search, setSearch] = useSearchParams();
+  const filter = search.get('tag') || '';
+  const query = search.get('q') || '';
+  function update(key, value) {
+    const params = new URLSearchParams(search);
+    if (value) params.set(key, value);
+    else params.delete(key);
+    setSearch(params, { replace: true });
+  }
   const visible = allProjects.filter(project =>
     (!filter || project.tags.includes(filter)) &&
     [project.title, project.description, project.subtitle, ...project.tags]
@@ -24,16 +31,16 @@ export default function ProjectsPage() {
         <label>
           <Search size={18} />
           <input type="search" placeholder="Search projects" aria-label="Search projects" value={query}
-            onChange={event => setQuery(event.target.value)} />
+            onChange={event => update('q', event.target.value)} />
         </label>
-        <select value={filter} onChange={event => setFilter(event.target.value)} aria-label="Filter by tag">
+        <select value={filter} onChange={event => update('tag', event.target.value)} aria-label="Filter by tag">
           <option value="">All tags</option>
           {tags.map(tag => <option key={tag}>{tag}</option>)}
         </select>
       </div>
       {visible.length ? <ProjectGrid projects={visible} /> : (
         <p role="status">No matching projects. <button className="text-link"
-          onClick={() => { setFilter(''); setQuery(''); }}>Clear filters</button></p>
+          onClick={() => setSearch({}, { replace: true })}>Clear filters</button></p>
       )}
     </section>
   );

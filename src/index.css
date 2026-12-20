@@ -324,11 +324,11 @@ strong { color: var(--fg); font-weight: 650; }
 .project:is(:hover,:focus-within) h3 { color: var(--accent); }
 .project-copy { display: flex; flex-direction: column; flex: 1; padding: 19px 2px 0; }
 .project h3 { font-size: clamp(1.32rem, 2.1vw, 1.63rem); letter-spacing: -.035em; }
-.project h3 button:focus-visible { outline-offset: 0; }
+.project h3 a:focus-visible { outline-offset: 0; }
 .gallery-controls { display: flex; justify-content: center; margin-top: 26px; gap: 12px; }
 .gallery-controls button { border: var(--line); }
 .gallery-controls.pair { display: none; }
-.project h3 button {
+.project h3 a {
   display: flex;
   width: 100%;
   align-items: center;
@@ -337,32 +337,11 @@ strong { color: var(--fg); font-weight: 650; }
   gap: 12px;
   letter-spacing: inherit;
 }
-.project h3 button::after { content: ''; position: absolute; inset: 0; }
+.project h3 a::after { content: ''; position: absolute; inset: 0; }
 .project h3 svg { color: var(--accent); }
 .project p { font-size: .97rem; margin: 8px 0 16px; }
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .tags span { font-size: .82rem; padding: 5px 10px; }
-body:has(dialog[open]) { overflow: hidden; }
-dialog {
-  background: var(--card);
-  color: var(--fg);
-  border: var(--line);
-  width: min(680px, 93%);
-  max-height: 88dvh;
-  border-radius: 20px;
-  padding: 0;
-  overscroll-behavior: contain;
-}
-dialog::backdrop { background: #080a10ba; backdrop-filter: blur(6px); }
-.project-detail { padding: clamp(22px, 4vw, 36px); }
-.project-detail .close { position: sticky; top: 12px; z-index: 2; float: right; background: var(--bg2); margin: -6px -6px 6px 8px; }
-.subtitle { color: var(--accent); font-size: .93rem; margin-bottom: 6px; }
-.project-detail h2, .project-detail > img, .project-detail p:not(.subtitle) { margin-bottom: 18px; }
-.project-detail > img { border-radius: 10px; max-height: 340px; margin-inline: auto; background: white; }
-.project-links { margin-top: 26px; }
-.project-detail h2 { outline: none; }
-.next-project { border-top: var(--line); margin-top: 24px; width: 100%; justify-content: end; padding: 18px 0 0; }
-.project-detail figcaption { text-align: center; color: var(--fg3); font-size: .84rem; margin: 10px 0 18px; }
 
 /* Contact */
 .invitation { padding: 56px 0; border-top: var(--line); justify-content: space-between; }

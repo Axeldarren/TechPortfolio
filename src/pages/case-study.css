@@ -1,0 +1,85 @@
+.case-study { padding-top: clamp(20px, 3vw, 44px); }
+.case-back { margin-bottom: clamp(20px, 2vw, 36px); }
+.case-lead, .case-section, .walkthrough {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+  gap: clamp(28px, 5vw, 72px);
+}
+.case-lead { padding-bottom: clamp(36px, 5vw, 72px); }
+.case-label {
+  display: block;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+}
+.case-lead h1 { font-size: clamp(3.1rem, 5vw, 4.65rem); line-height: 1.02; margin: 12px 0 21px; }
+.case-summary { font-size: clamp(1.06rem, 1.4vw, 1.2rem); line-height: 1.55; }
+.case-meta { display: grid; gap: 9px; margin: 28px 0 0; font-size: .96rem; }
+.case-meta:empty { display: none; }
+.case-meta div { display: grid; grid-template-columns: 5em 1fr; }
+.case-meta dt { color: var(--fg3); }
+.case-meta dd { margin: 0; font-weight: 600; }
+.case-lead .project-links { margin-top: 26px; }
+.case-lead figcaption { color: var(--fg3); text-align: center; font-size: .86rem; margin-top: 12px; line-height: 1.45; }
+.case-section, .journey, .next-case { padding: clamp(36px, 4vw, 58px) 0; border-top: var(--line); }
+.case-section { grid-template-columns: 1fr 2.1fr; align-items: baseline; }
+.case-study h2 { font-size: clamp(2rem, 3vw, 2.8rem); }
+.case-section p, .journey p { font-size: 1.08rem; line-height: 1.72; }
+.case-section p + p { margin-top: 17px; }
+.case-section p + h3 { margin-top: 28px; }
+.case-study h3 { color: var(--fg); font-size: 1.35rem; margin: 0 0 10px; line-height: 1.28; }
+.case-stack { align-items: center; }
+.case-stack .tags { margin: 0; }
+.case-stack .tags span { font-size: .93rem; padding: 7px 13px; }
+.journey h2 { margin-bottom: 30px; }
+.journey-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 235px),1fr)); gap: 36px; }
+.journey-list li > span, .steps button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--bg));
+  border-radius: 50%;
+  font-weight: 650;
+}
+.journey-list li > span { margin-bottom: 18px; }
+.journey-list p { font-size: 1rem; line-height: 1.65; }
+.walkthrough { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.step-visual { border-radius: 18px; overflow: hidden; background: var(--bg2); aspect-ratio: 1.55; }
+.phone-preview { aspect-ratio: 1.4; }
+.phone-preview .art-phone { transform: scale(1.1); }
+.step-visual a { position: relative; display: block; height: 100%; cursor: zoom-in; }
+.step-visual a:focus-visible { outline-offset: -4px; }
+.step-visual a svg { position: absolute; right: 12px; bottom: 12px; border-radius: 50%; background: #14233ade; color: white; padding: 10px; width: 38px; height: 38px; }
+.step-visual img { width: 100%; height: 100%; object-fit: contain; }
+.steps { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+.steps button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.steps button:hover { box-shadow: 0 0 0 1px var(--accent); }
+.step-copy .text-link { margin-top: 14px; }
+.next-case { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.next-case h2 { margin-top: 9px; }
+.next-case svg { width: 36px; height: 36px; }
+.next-case:hover { color: var(--accent); }
+@media (max-width: 800px) {
+  .case-lead, .walkthrough { grid-template-columns: 1fr; }
+  .case-section { grid-template-columns: 1fr; gap: 16px; }
+  .case-lead h1 { font-size: clamp(2.55rem, 9.7vw, 4rem); }
+  .case-meta { margin-top: 20px; font-size: .92rem; }
+  .case-section p, .journey p { font-size: 1rem; }
+  .journey h2 { margin-bottom: 20px; }
+  .journey-list { grid-template-columns: 1fr; gap: 24px; }
+  .journey-list li { position: relative; padding-left: 50px; }
+  .journey-list li > span { position: absolute; left: 0; top: -4px; width: 34px; height: 34px; }
+  .case-study h3 { font-size: 1.2rem; }
+  .step-copy .steps { margin-bottom: 18px; }
+  .next-case svg { width: 26px; height: 26px; }
+}
+@media (max-width: 540px) {
+  .phone-preview { aspect-ratio: .96; }
+  .phone-preview .art-phone { transform: scale(1.6); }
+}

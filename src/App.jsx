@@ -1,25 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/Home';
 import ExperiencePage from './pages/Experience';
 import ProjectsPage from './pages/Projects';
+import CaseStudy from './pages/CaseStudy';
 import ContactPage from './pages/Contact';
 import NotFound from './pages/NotFound';
 import { Toaster } from './components/ui/toaster';
-import { profile, experiences } from './data';
+import { profile, experiences, allProjects } from './data';
 
 const titles = {
   '/': experiences.find(e => e.current)?.role || 'Portfolio',
   '/experience': 'Experience',
   '/projects': 'Projects',
   '/contact': 'Contact',
+  ...Object.fromEntries(allProjects.map(project => ['/projects/' + project.slug, project.title])),
 };
 
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   const { pathname } = useLocation();
+  const navigation = useNavigationType();
   const previousPath = useRef(pathname);
 
   useEffect(() => {
@@ -34,9 +37,9 @@ export default function App() {
     document.title = profile.name + ' — ' + (titles[pathname] || 'Page not found');
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
-    window.scrollTo(0, 0);
+    if (navigation !== 'POP') window.scrollTo(0, 0);
     document.getElementById('main-content').focus({ preventScroll: true });
-  }, [pathname]);
+  }, [pathname, navigation]);
 
   return (
     <>
@@ -47,6 +50,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<CaseStudy />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

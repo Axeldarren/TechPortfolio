@@ -11,12 +11,19 @@ Portofolio React dan Vite. Kamu bisa mengubah kontennya lewat [Pages CMS](https:
 ## Perbarui portofolio
 
 - **Pengalaman** — Tambahkan posisi, isi periode dan pencapaian, lalu geser posisi terbaru ke paling atas. Untuk promosi, gunakan nama perusahaan yang sama. Matikan **Posisi saat ini** di jabatan lama dan ganti *Present* dengan bulan berakhir. Aktifkan opsi itu di jabatan baru.
-- **Proyek** — Tambahkan proyek, pilih gambar, dan isi fitur serta teknologi satu per satu. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan biarkan kolom terkait kosong. Semua berkas yang diunggah ke repositori ini bersifat publik.
+- **Proyek** — Tambahkan proyek, beri alamat pendek yang unik, tulis ringkasan dan pilih gambar sampul. Misalnya, alamat pendek `itlist` membuka halaman `/projects/itlist`. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan kosongkan tautan serta gambar di sampul dan setiap langkah. Semua berkas yang diunggah ke repositori ini bersifat publik.
 - **Profil dan CV** — Perbarui nama, perkenalan, foto, domisili, atau kontak. Untuk mengganti CV, pilih kolom **CV (PDF)**, unggah PDF baru, lalu pilih berkas itu.
 
 Beranda menampilkan semua tim sebagai tautan di bawah foto dan merangkum tiga perusahaan teratas di bagian **Experience**. Logo, nama singkat, dan deskripsi diambil dari posisi pertama untuk setiap perusahaan. Di HP, geser galeri atau tekan panah untuk melihat proyek pilihan berikutnya.
 
-Untuk **Nusantara World** dan **Lighthouse Story**, ilustrasi sampul dibuat khusus untuk portofolio dengan Three.js. Saat sudah ada tangkapan layar proyek, unggah gambarnya dan kosongkan pilihan **Ilustrasi 3D** jika ingin memakai gambar tersebut di tampilan detail. Lengkapi penjelasan proyek dan nonaktifkan **Sembunyikan tombol GitHub** setelah memastikan tautannya bisa dibuka publik. Menyembunyikan tombol tetap menyimpan alamatnya di berkas JSON publik.
+### Menulis studi kasus
+
+1. Isi **Peran saya**, **Cakupan atau tim**, **Masalah dan alasan membuat proyek**, lalu **Kontribusi saya**. Ceritakan satu situasi pengguna dan keputusan yang kamu ambil.
+2. Tambahkan langkah di **Perjalanan pengguna**. Unggah gambar dan tulis teks alternatif di setiap langkah untuk membuat galeri. Tanpa gambar, langkah ditampilkan sebagai daftar. Ilustrasi persetujuan di ponsel memakai tiga layar contoh saat ketiga langkah tidak memiliki gambar.
+3. Jelaskan **Tantangan**, **Solusi dan pilihan teknologi**, lalu **Hasil yang bisa dibuktikan** jika tersedia. Tambahkan teknologi untuk filter proyek. Pertahankan alamat pendek setelah membagikan tautan.
+4. Untuk mengganti ilustrasi dengan gambar sendiri, pilih **Gambar sampul proyek**, kosongkan pilihan ilustrasi, lalu perbarui keterangannya. Gambar yang diunggah menggantikan ilustrasi bawaan. Simpan tautan GitHub hanya untuk repositori publik. Menyembunyikan tombol tetap menyimpan alamatnya di berkas JSON publik.
+
+**Nusantara World** dan **Lighthouse Story** memakai gambar hasil akhir proyek. **Transfinance Mobile Approval** memakai mockup dengan data contoh. Untuk proyek baru, gunakan gambar publik atau contoh fiktif dan jelaskan sumber visual di **Keterangan gambar**.
 
 Kamera 3D memuat foto dari profil. Jika WebGL tidak tersedia, versi statis menggunakan dua gambar di `public/camera-front.png` dan `public/camera-back.png`. Saat mengganti foto, perbarui juga gambar sisi belakang kamera untuk perangkat tersebut.
 
