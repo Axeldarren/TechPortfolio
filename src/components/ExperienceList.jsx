@@ -1,15 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 
-// Keep separate roles at the same company together, in the order set in the editor.
-function groupCompanies(items) {
-  const companies = new Map();
-  for (const role of items) {
-    const key = role.company.trim().toLowerCase();
-    if (!companies.has(key)) companies.set(key, []);
-    companies.get(key).push(role);
-  }
-  return Array.from(companies.values());
-}
+import { groupCompanies } from '../data';
 
 function Role({ entry, expanded }) {
   return (
@@ -32,7 +23,7 @@ function Role({ entry, expanded }) {
   );
 }
 
-export default function ExperienceList({ items, preview = false }) {
+export default function ExperienceList({ items, preview = false, expandAll = false }) {
   const groups = groupCompanies(items);
   const visible = preview ? groups.slice(0, 3) : groups;
 
@@ -54,7 +45,7 @@ export default function ExperienceList({ items, preview = false }) {
               {!preview && <p className="company-about">{first.about}</p>}
               <div className={roles.length > 1 ? 'progression' : ''}>
                 {roles.map(entry => (
-                  <Role key={entry.id} entry={entry} expanded={!preview && roles.some(role => role.current)} />
+                  <Role key={entry.id} entry={entry} expanded={expandAll || (!preview && roles.some(role => role.current))} />
                 ))}
               </div>
             </div>

@@ -22,3 +22,14 @@ export const typeLabels = {
   management: 'Management',
   qa: 'QA',
 };
+
+// Keep separate roles at the same company together, in the order set in the editor.
+export function groupCompanies(items) {
+  const companies = new Map();
+  for (const role of items) {
+    const key = role.company.trim().toLowerCase();
+    if (!companies.has(key)) companies.set(key, []);
+    companies.get(key).push(role);
+  }
+  return Array.from(companies.values());
+}

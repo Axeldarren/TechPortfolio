@@ -24,7 +24,7 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101114' : '#fafbfc';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111827' : '#faf9f5';
     try {
       localStorage.setItem('portfolio-theme', theme);
     } catch { /* Theme still works for this visit. */ }

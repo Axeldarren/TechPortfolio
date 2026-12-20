@@ -77,6 +77,7 @@ content:
                 - { value: ai, label: AI/ML }
                 - { value: management, label: Management }
                 - { value: qa, label: QA }
+          - { name: shortName, label: Nama singkat di samping logo (opsional), type: string }
           - name: logo
             label: Logo perusahaan
             type: image
@@ -111,6 +112,14 @@ content:
           - { name: title, label: Nama proyek, type: string, required: true }
           - { name: subtitle, label: Jenis proyek, type: string, required: true }
           - { name: featured, label: Tampilkan di beranda, type: boolean, default: false }
+          - { name: hideSource, label: Sembunyikan tombol GitHub, type: boolean, default: false }
+          - name: scene
+            label: Ilustrasi 3D di detail proyek (opsional)
+            type: select
+            options:
+              values:
+                - { value: nusantara, label: Nusantara }
+                - { value: lighthouse, label: Lighthouse }
           - name: confidential
             label: Sembunyikan gambar dan tautan
             type: boolean
@@ -123,7 +132,7 @@ content:
               path: public/projects
           - { name: description, label: Ringkasan, type: text, required: true }
           - { name: fullDesc, label: Deskripsi lengkap, type: text, required: true }
-          - { name: features, label: Fitur utama, type: text, required: true, list: { min: 1 } }
+          - { name: features, label: Fitur utama, type: text, list: true }
           - { name: tags, label: Teknologi dan kata kunci, type: string, required: true, list: { min: 1 } }
           - { name: demo, label: Tautan demo, type: string, pattern: '^$|^https://\S+$' }
           - { name: github, label: Tautan GitHub, type: string, pattern: '^$|^https://\S+$' }

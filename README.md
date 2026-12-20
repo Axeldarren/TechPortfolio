@@ -14,7 +14,11 @@ Portofolio React dan Vite. Kamu bisa mengubah kontennya lewat [Pages CMS](https:
 - **Proyek** — Tambahkan proyek, pilih gambar, dan isi fitur serta teknologi satu per satu. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan biarkan kolom terkait kosong. Semua berkas yang diunggah ke repositori ini bersifat publik.
 - **Profil dan CV** — Perbarui nama, perkenalan, foto, domisili, atau kontak. Untuk mengganti CV, pilih kolom **CV (PDF)**, unggah PDF baru, lalu pilih berkas itu.
 
-Beranda menampilkan tiga perusahaan teratas. Logo dan deskripsi perusahaan diambil dari posisi pertama yang ditampilkan untuk perusahaan itu. Di layar HP, beranda menampilkan dua proyek pilihan teratas. Semua proyek tetap tersedia di **Projects**.
+Beranda menampilkan semua tim sebagai tautan di bawah foto dan merangkum tiga perusahaan teratas di bagian **Experience**. Logo, nama singkat, dan deskripsi diambil dari posisi pertama untuk setiap perusahaan. Di HP, geser galeri atau tekan panah untuk melihat proyek pilihan berikutnya.
+
+Untuk **Nusantara World** dan **Lighthouse Story**, ilustrasi sampul dibuat khusus untuk portofolio dengan Three.js. Saat sudah ada tangkapan layar proyek, unggah gambarnya dan kosongkan pilihan **Ilustrasi 3D** jika ingin memakai gambar tersebut di tampilan detail. Lengkapi penjelasan proyek dan nonaktifkan **Sembunyikan tombol GitHub** setelah memastikan tautannya bisa dibuka publik. Menyembunyikan tombol tetap menyimpan alamatnya di berkas JSON publik.
+
+Kamera 3D memuat foto dari profil. Jika WebGL tidak tersedia, versi statis menggunakan dua gambar di `public/camera-front.png` dan `public/camera-back.png`. Saat mengganti foto, perbarui juga gambar sisi belakang kamera untuk perangkat tersebut.
 
 Pilih **Save** dan periksa branch tujuan di GitHub. Jika integrasi Git Vercel aktif, perubahan pada branch produksi akan memicu build dan deployment otomatis. Untuk branch pratinjau, cek hasilnya di **Deployments** di Vercel sebelum menggabungkannya ke branch produksi. Sesudah deployment selesai, periksa konten yang berubah di situs, termasuk tautan CV jika PDF diganti.
 

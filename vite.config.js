@@ -16,6 +16,7 @@ export default defineConfig({
       name: 'portfolio-metadata',
       transformIndexHtml(html) {
         return html
+          .replaceAll('%PROFILE_PHOTO%', () => escapeHtml(profile.photo))
           .replaceAll('%PORTFOLIO_TITLE%', () => escapeHtml(title))
           .replaceAll('%PORTFOLIO_DESCRIPTION%', () => escapeHtml(profile.intro))
       },

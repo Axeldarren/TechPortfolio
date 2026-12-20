@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101114" />
+    <meta name="theme-color" content="#faf9f5" />
     <link rel="icon" type="image/svg+xml" href="/axel.svg" />
     <title>%PORTFOLIO_TITLE%</title>
     <meta name="description" content="%PORTFOLIO_DESCRIPTION%" />
@@ -11,15 +11,15 @@
     <meta property="og:title" content="%PORTFOLIO_TITLE%" />
     <meta property="og:description" content="%PORTFOLIO_DESCRIPTION%" />
     <meta property="og:url" content="https://axeldev.tech/" />
-    <meta property="og:image" content="https://axeldev.tech/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://axeldev.tech%PROFILE_PHOTO%" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       try {
-        if (localStorage.getItem('portfolio-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-          document.querySelector('meta[name="theme-color"]').content = '#fafbfc';
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#111827';
         }
       } catch { /* Storage can be disabled in private browsers. */ }
     </script>

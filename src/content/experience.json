@@ -120,7 +120,8 @@
         "Implemented project timelines and task delegation strategies, increasing efficiency by 20%.",
         "Organized and facilitated 5 webinars on Product Management, UI/UX, and Engineering for 30+ participants."
       ],
-      "current": false
+      "current": false,
+      "shortName": "Connextion"
     },
     {
       "company": "Google Developer Student Club",
@@ -134,7 +135,8 @@
         "Utilized Figma for design and WordPress for development, ensuring seamless UX and on-time delivery."
       ],
       "logo": "/logos/gdsc.png",
-      "current": false
+      "current": false,
+      "shortName": "GDSC"
     },
     {
       "company": "PT Salam Pacific Indonesia Lines",

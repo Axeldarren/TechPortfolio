@@ -1,17 +1,44 @@
 {
   "projects": [
     {
+      "title": "Nusantara World",
+      "subtitle": "3D modeling",
+      "description": "A 3D exploration of the Indonesian archipelago.",
+      "fullDesc": "This miniature island brings a volcanic peak, a palm-lined beach and a passing sailboat into a single view. The red and white flag gives the scene a sense of place.",
+      "image": "/projects/nusantara-world.webp",
+      "scene": "nusantara",
+      "tags": [
+        "3D Modeling",
+        "Environment Design"
+      ],
+      "featured": true,
+      "github": "https://github.com/Axeldarren/nusantara-world",
+      "hideSource": true
+    },
+    {
+      "title": "Lighthouse Story",
+      "subtitle": "3D modeling",
+      "description": "A 3D study of a lighthouse and the sea around it.",
+      "fullDesc": "A sailboat approaches a rocky island at dusk. The light in the tower and the window of the keeper’s cottage echo each other, two small signs of life on the coast.",
+      "image": "/projects/lighthouse-story.webp",
+      "scene": "lighthouse",
+      "tags": [
+        "3D Modeling",
+        "Environment Design"
+      ],
+      "featured": true,
+      "github": "https://github.com/Axeldarren/lighthouse-story",
+      "hideSource": true
+    },
+    {
       "title": "Transfinance Mobile Approval",
-      "subtitle": "Enterprise Digital Approval App",
-      "description": "Flutter app and Express.js gateway securing cash advances and document signing via a hybrid RSA+AES cryptosystem.",
-      "fullDesc": "An enterprise-grade digital approval mobile application developed for PT Transpacific Finance. It enables paperless approval workflows, cash advance (Kasbon) requests, and FPPU document signing. High-risk financial payloads are secured over public networks using a hybrid RSA-2048 and AES-128-CBC encryption model.",
+      "subtitle": "Mobile approvals for finance teams",
+      "description": "Staff can request cash advances, review pending approvals and sign finance documents on their phones.",
+      "fullDesc": "At PT Transpacific Finance, I built the APIs behind the approval process and connected them to a Flutter app. Staff can file a request from their phone. When it reaches the next reviewer, they get a notification and can sign the documents in the app.",
       "features": [
-        "RSA-2048 + AES-128-CBC hybrid encryption model for secure payload transit",
-        "Clean MVVM client architecture built with Flutter, Provider, and GetIt",
-        "Digital signature pad integration for direct document approval signing",
-        "Firebase Cloud Messaging (FCM) for real-time pending approval notifications",
-        "Secure Node.js & Express API gateway coordinating requests to the enterprise backend",
-        "Robust offline preference caching with Shared Preferences"
+        "Cash advance requests and approval steps for each reviewer",
+        "Push notifications for pending decisions",
+        "On-screen signatures for finance documents"
       ],
       "image": "/projects/mobile-approval.png",
       "tags": [
@@ -26,15 +53,13 @@
     },
     {
       "title": "WBS",
-      "subtitle": "Whistleblowing System",
-      "description": "Two-sided anonymous misconduct reporting and tracking platform with secure admin dashboard.",
-      "fullDesc": "A two-sided Whistleblowing System (WBS) enabling public users to submit anonymous misconduct reports and securely track progress via unique tracking codes. Built with an admin dashboard to process reports through verification stages and interact with reporters via a secure, anonymous message thread.",
+      "subtitle": "Anonymous reporting",
+      "description": "A private channel for reporting misconduct, sharing evidence and following up without giving a name.",
+      "fullDesc": "Anonymous reports can leave investigators with unanswered questions. I built a reporting form and a case dashboard around a shared message thread. A tracking code lets the reporter return to the case, check its status and reply to follow-up questions.",
       "features": [
-        "Anonymous report submission & progress tracking via unique tracking codes",
-        "Interactive admin dashboard for report management and lifecycle updates",
-        "Secure chat thread for real-time, anonymous communication between admin and reporter",
-        "Support for secure file evidence uploads",
-        "Client compiled to a single, self-contained HTML file (using vite-plugin-singlefile) for easy deployment"
+        "Evidence uploads alongside the initial report",
+        "A tracking code for each submission",
+        "A dashboard for reviewing reports and updating case status"
       ],
       "confidential": true,
       "tags": [
@@ -49,15 +74,13 @@
     },
     {
       "title": "Hyve",
-      "subtitle": "Note-Taking App",
-      "description": "MERN-based note-taking app with gamification and OAuth login for collaborative academic use.",
-      "fullDesc": "Hyve reimagines collaborative note-taking for students. Built on the MERN stack with real-time sync, gamification layers that reward consistent study habits, and OAuth for frictionless onboarding. Designed for speed and reliability under concurrent user load.",
+      "subtitle": "Student study library",
+      "description": "Students can find course notes from earlier cohorts, save useful material and earn credit for sharing their own.",
+      "fullDesc": "Before exams, students often had to ask around for notes scattered across group chats. As the full-stack developer on a five-person team, I helped build a searchable library where students can share materials across cohorts and keep their own study collections.",
       "features": [
-        "Real-time collaborative editing",
-        "OAuth 2.0 login (Google)",
-        "Gamification & streak system",
-        "Responsive mobile-first UI",
-        "RESTful API with JWT auth"
+        "Search by course, subject or topic",
+        "Personal collections and downloadable notes",
+        "Nectar points, badges and leaderboards for contributors"
       ],
       "image": "/projects/Hyve.webp",
       "tags": [
@@ -73,15 +96,13 @@
     },
     {
       "title": "ITList",
-      "subtitle": "Project Management App",
-      "description": "Full-stack PM app centralizing project tracking, time management, and reporting for internal IT teams.",
-      "fullDesc": "Enterprise-grade project management platform built for internal IT operations. Centralizes task tracking, sprint planning, time logging, and automated reporting in a single unified dashboard.",
+      "subtitle": "IT project management",
+      "description": "A shared workspace where 15+ IT staff track tasks, log time and turn work records into reports.",
+      "fullDesc": "I built and deployed ITList for the IT team at PT Transpacific Finance. Each timer runs against a specific task, so the team can see where time went and generate reports from the same records. Supervisors can review the work at project or department level.",
       "features": [
-        "Real-time WebSocket updates",
-        "Role-based access control",
-        "Sprint planning & burndown charts",
-        "Time tracking & reports",
-        "Automated PDF/Excel reporting"
+        "Kanban boards and timelines for task assignments",
+        "Live timers that stay in sync across devices",
+        "PDF reports for sign-off and Excel exports by department"
       ],
       "image": "/projects/ITList.webp",
       "tags": [
@@ -96,15 +117,13 @@
     },
     {
       "title": "PRDify",
-      "subtitle": "AI PRD Automation",
-      "description": "Automates Product Requirement Document creation using LLMs for intelligent content generation.",
-      "fullDesc": "PRDify leverages large language models to dramatically accelerate product discovery. PMs input a brief problem statement and PRDify generates structured PRDs — cutting doc creation time by 80%.",
+      "subtitle": "AI product documentation",
+      "description": "A short problem statement becomes a first draft of a product requirements document that the team can review.",
+      "fullDesc": "For our Bangkit Academy capstone, I led a team of four building a drafting tool for product managers. I designed the cloud architecture and connected the web app to a language model. A common template gives teams a consistent starting point for discussing requirements.",
       "features": [
-        "LLM-powered PRD generation",
-        "Structured output templates",
-        "Acceptance criteria automation",
-        "Export to PDF & Notion",
-        "Team collaboration mode"
+        "Prompts that turn a product brief into structured sections",
+        "A web interface for generating requirements drafts",
+        "Document storage on Google Cloud"
       ],
       "image": "/projects/PRDify.webp",
       "tags": [
@@ -119,17 +138,13 @@
     },
     {
       "title": "GenLingo",
-      "subtitle": "AI Slang Learning Platform",
-      "description": "Interactive platform using Llama 3.3 to teach Gen Z & Gen Alpha slang through AI chatbots, quizzes, and a Duolingo-style learning path.",
-      "fullDesc": "GenLingo bridges generational language gaps by teaching Gen Z and Gen Alpha slang through AI-powered persona chatbots, spaced-repetition pop quizzes, a searchable slang encyclopedia, and a Duolingo-style learning path with XP, levels, and progressive unit unlocking.",
+      "subtitle": "Conversational language learning",
+      "description": "Parents and teachers can look up slang and practice using it in conversations with two AI characters.",
+      "fullDesc": "Knowing a definition doesn’t always tell you when a phrase sounds natural. I built GenLingo so learners can look up a term, try it in a sentence and get feedback. Zoey and Max model the different ways Gen Z and Gen Alpha use slang.",
       "features": [
-        "Llama 3.3 70B via Groq",
-        "Dual AI personas (Gen Z & Gen Alpha)",
-        "Spaced repetition pop quizzes",
-        "Duolingo-style learning path with XP",
-        "Slang encyclopedia with 230+ terms",
-        "Streamed chat responses",
-        "Deployed on Streamlit Cloud"
+        "A searchable glossary with over 230 entries",
+        "Two chat partners who explain phrases in context",
+        "Short quizzes to practice new expressions"
       ],
       "image": "/projects/Genlingo.webp",
       "tags": [
@@ -145,15 +160,13 @@
     },
     {
       "title": "Skin Cancer Detection",
-      "subtitle": "ML on GCP",
-      "description": "Backend for skin cancer detection using ML on Compute Engine and Firestore, via secure GCP REST API.",
-      "fullDesc": "Cloud-native ML backend classifying skin lesion images using a trained CNN hosted on GCP Compute Engine. Medical-grade preprocessing, Firestore persistence, and a secure REST API for mobile client integration.",
+      "subtitle": "Machine learning coursework",
+      "description": "A course project that runs a skin image classifier and saves each prediction for later review.",
+      "fullDesc": "For a Dicoding course on machine learning with Google Cloud, I built a web API around a pretrained TensorFlow.js model. An app can submit an image, receive the model’s prediction and retrieve previous results with their timestamps.",
       "features": [
-        "CNN-based image classification",
-        "GCP Compute Engine hosting",
-        "Firestore result storage",
-        "Secure REST API",
-        "HAPI.js server framework"
+        "JPEG and PNG image uploads",
+        "Model inference through a Node.js API",
+        "Prediction history stored in Firestore"
       ],
       "image": "/projects/SkinCancer.webp",
       "tags": [
@@ -167,15 +180,13 @@
     },
     {
       "title": "Password Manager",
-      "subtitle": "C++ / DSA",
-      "description": "C++ password manager using linked lists and encryption secured with a master password.",
-      "fullDesc": "From-scratch C++ password manager demonstrating advanced data structures and applied cryptography. Credentials stored in a doubly-linked list, encrypted with a symmetric cipher, gated behind a hashed master password.",
+      "subtitle": "C++ coursework",
+      "description": "A C++ command-line app that uses linked lists to manage sample account logins.",
+      "fullDesc": "For a data structures and algorithms course, I helped build a C++ program that lets people manage sample account records. I used classes to represent the records and a linked list to organize them as entries change.",
       "features": [
-        "Doubly-linked list storage",
-        "Symmetric encryption",
-        "Master password hashing",
-        "CRUD credential management",
-        "CSV export / import"
+        "Registration and sign-in with a master password",
+        "Adding, finding, editing and deleting account records",
+        "A Caesar cipher demonstration for the coursework"
       ],
       "image": "/projects/Password.webp",
       "tags": [
@@ -188,15 +199,13 @@
     },
     {
       "title": "TEDx Sampoerna University Website",
-      "subtitle": "Event Landing Page",
-      "description": "Designed and developed the official TEDx event website using WordPress, featuring schedules and registration.",
-      "fullDesc": "Designed and built the official landing page for TEDx Sampoerna University during Google Developer Student Club (GDSC) lead tenure. Developed using WordPress with a focus on brand guidelines and high-traffic stability, featuring interactive event schedules, speaker profile grids, and seamless registration pipelines.",
+      "subtitle": "Event website",
+      "description": "Visitors can explore the speaker lineup, check the schedule and register for TEDx Sampoerna University.",
+      "fullDesc": "I designed and built the WordPress site for TEDx Sampoerna University. Visitors arriving from social media could browse the speakers on their phones, check which talks fit their schedule and go straight to registration.",
       "features": [
-        "Custom theme design and development aligned with TEDx guidelines",
-        "Interactive speaker profile grids and dynamic event schedule timelines",
-        "Seamless ticket booking integration and attendee registration flow",
-        "Performance caching and CDN configuration for stability under load",
-        "Fully responsive mobile layouts for social media traffic"
+        "Speaker profiles and session times",
+        "Registration from the event page",
+        "Mobile layouts for visitors arriving from social media"
       ],
       "image": "/projects/tedx.png",
       "tags": [

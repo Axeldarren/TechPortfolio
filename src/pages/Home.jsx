@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Mail, MapPin } from 'lucide-react';
-import { profile, experiences, allProjects } from '../data';
+import { profile, experiences, allProjects, groupCompanies } from '../data';
 import Portrait from '../components/Portrait';
 import SocialLinks from '../components/SocialLinks';
 import ExperienceList from '../components/ExperienceList';
@@ -14,6 +14,23 @@ function SectionHeading({ title, path }) {
         View all <ArrowRight size={17} />
       </Link>
     </div>
+  );
+}
+
+function CompanyStrip() {
+  return (
+    <section className="teams">
+      <h2>Teams I’ve worked with</h2>
+      <div>
+        {groupCompanies(experiences).map(([{ company, logo, shortName }]) => (
+          <Link key={company} to={'/experience?company=' + encodeURIComponent(company)}
+            aria-label={'Experience at ' + company}>
+            {logo && <img alt="" src={logo} />}
+            {shortName || (!logo && company)}
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -39,16 +56,17 @@ export default function HomePage() {
         </div>
         <Portrait />
       </section>
-      <section className="home-section">
-        <SectionHeading title="Experience" path="/experience" />
-        <ExperienceList items={experiences} preview />
-      </section>
+      <CompanyStrip />
       {featured.length > 0 && (
         <section className="home-section">
           <SectionHeading title="Featured projects" path="/projects" />
           <ProjectGrid projects={featured} preview />
         </section>
       )}
+      <section className="home-section">
+        <SectionHeading title="Experience" path="/experience" />
+        <ExperienceList items={experiences} preview />
+      </section>
       <section className="invitation">
         <h2>Let’s talk.</h2>
         <Link className="btn primary" to="/contact"><Mail /> Get in touch</Link>

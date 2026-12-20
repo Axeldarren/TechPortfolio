@@ -1,3 +1,4 @@
+import SpinModel from './SpinModel';
 import { profile } from '../data';
 
 export default function Portrait() {
@@ -12,8 +13,8 @@ export default function Portrait() {
         <path d="M51 80Q51 108 32 112Q52 115 55 141Q56 117 75 110Q55 107 51 80Z" />
         <path d="M29 62q2 13-9 17q11 1 13 13q-1-13 10-16q-11-1-14-14Z" strokeWidth="2.3" />
         <path d="M390 267q11-10 26-17m-25 34q20-5 39-4m-43 20q12 3 23 11" />
-        <path d="M9 346q33 22 47 5c17-21-6-30-11-13s24 37 67 24m-12-11 14 10-10 15" strokeWidth="2.7" />
       </svg>
+      <SpinModel scene="camera" poster="/camera-front.png" label="Rotate camera. Click to flip or drag to spin." />
     </figure>
   );
 }
