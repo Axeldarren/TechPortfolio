@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Briefcase,
   Check,
+  ChevronDown,
   Copy,
   Download,
   FileText,
@@ -299,14 +300,17 @@ export default function ContactPage() {
               {topic.fields.map(field => (
                 <label key={field.key}>
                   <span>{field.label}</span>
-                  <select
-                    value={meta[field.key]}
-                    onChange={e => setMeta(prev => ({ ...prev, [field.key]: e.target.value }))}
-                  >
-                    {field.options.map(option => (
-                      <option key={option} value={option}>{option}</option>
-                    ))}
-                  </select>
+                  <span className="select-wrap">
+                    <select
+                      value={meta[field.key]}
+                      onChange={e => setMeta(prev => ({ ...prev, [field.key]: e.target.value }))}
+                    >
+                      {field.options.map(option => (
+                        <option key={option} value={option}>{option}</option>
+                      ))}
+                    </select>
+                    <ChevronDown size={15} className="select-chevron" aria-hidden="true" />
+                  </span>
                 </label>
               ))}
             </div>
