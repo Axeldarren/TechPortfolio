@@ -1,7 +1,7 @@
 import {
-  BatteryFull, Bell, BookMarked, Bookmark, Check, ChevronLeft, Clock3,
+  BatteryFull, Bell, Bookmark, Check, ChevronLeft, Clock3,
   FileText, Folder, Image as ImageIcon, KeyRound, LockKeyhole, Play,
-  Search, Send, Signal, Sparkles, Timer, Wifi,
+  Send, Signal, Sparkles, Timer, Wifi,
 } from 'lucide-react';
 import './project-art.css';
 
@@ -50,34 +50,98 @@ function Approval({ step }) {
 
 function Dashboard() {
   return (
-    <div className="work-board">
-      <div className="board-nav"><b>ITList</b><span>Workspace</span> <span>Reports</span></div>
-      <b>Project board</b>
-      <div className="board-cols">
-        {[
-          ['To do', 'Review wireframes', 'Update docs'],
-          ['In progress', 'Build dashboard', 'Test filters'],
-          ['Done', 'Set up database', 'Define API'],
-        ].map(([label, ...tasks]) => (
-          <div key={label}><b>{label}</b>{tasks.map(task => <div key={task}>{task}</div>)}</div>
-        ))}
+    <div className="itlist-app">
+      <aside className="itlist-side">
+        <div className="itlist-brand">ITLIST</div>
+        <div className="itlist-team">IT TEAM</div>
+        <div className="itlist-nav">
+          <span>Home</span>
+          <span>Reporting</span>
+          <span>Timeline</span>
+        </div>
+        <div className="itlist-projects-label">PROJECTS</div>
+        <div className="itlist-proj active">Delta</div>
+        <div className="itlist-proj">Echo</div>
+      </aside>
+      <div className="itlist-main">
+        <div className="itlist-topbar">
+          <b>Delta</b>
+          <div className="itlist-actions">
+            <span className="pill-blue">Start Project</span>
+            <span className="pill-purple">Report</span>
+          </div>
+        </div>
+        <div className="itlist-cols">
+          <div className="col-todo">
+            <div className="col-head">To Do <i>1</i></div>
+            <div className="task-card">
+              <div className="task-tags"><span className="tag-high">High</span><span className="tag-topic">Planning</span></div>
+              <b>Task 4</b>
+              <small>Outline workflow</small>
+            </div>
+          </div>
+          <div className="col-wip">
+            <div className="col-head">In Progress <i>2</i></div>
+            <div className="task-card">
+              <div className="task-tags"><span className="tag-urgent">Urgent</span><span className="tag-api">API</span></div>
+              <b>Task 25</b>
+              <small>Third-party sync</small>
+            </div>
+          </div>
+          <div className="col-review">
+            <div className="col-head">Review <i>1</i></div>
+            <div className="task-card">
+              <div className="task-tags"><span className="tag-topic">QA</span></div>
+              <b>Task 18</b>
+              <small>Verify PDF export</small>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="active-timer"><Timer />Build dashboard <b>01:24:08</b><i /></div>
+      <div className="active-timer"><Timer />Delta <b>01:24:08</b><i /></div>
     </div>
+  );
+}
+
+function HyveLogoMark() {
+  return (
+    <svg viewBox="0 0 28 24" aria-hidden="true" className="hyve-mark">
+      <rect x="7" y="1" width="14" height="3.2" rx="1.6" fill="#f59e0b" />
+      <rect x="3" y="5.8" width="22" height="3.2" rx="1.6" fill="#fbbf24" />
+      <rect x="0.5" y="10.6" width="27" height="3.2" rx="1.6" fill="#f59e0b" />
+      <rect x="3" y="15.4" width="22" height="3.2" rx="1.6" fill="#fbbf24" />
+      <rect x="7" y="20.2" width="14" height="3.2" rx="1.6" fill="#f59e0b" />
+    </svg>
   );
 }
 
 function StudyLibrary() {
   return (
-    <div className="study-library">
-      <div className="library-title"><BookMarked /> Hyve</div>
-      <div className="library-search"><Search /> Data structures</div>
-      <div className="note-list">
-        {['Linked lists', 'Stacks and queues', 'Sorting algorithms'].map(title => (
-          <div key={title}><FileText /><b>{title}</b><Bookmark /></div>
-        ))}
+    <div className="hyve-app">
+      <div className="hyve-nav">
+        <div className="hyve-brand"><HyveLogoMark /> Hyve</div>
+        <div className="hyve-links"><span>Home</span><span>Trending</span></div>
+        <div className="hyve-nectar">Nectar: 85</div>
       </div>
-      <div className="saved-note"><Check /> Saved to Midterms</div>
+      <div className="hyve-hero">
+        <b>Knowledge, Shared Instantly</b>
+        <div className="hyve-tiers">
+          <div className="tier worker"><b>Worker</b><small>0–9</small></div>
+          <div className="tier soldier"><b>Soldier</b><small>10–49</small></div>
+          <div className="tier royal active"><b>Royal</b><small>50–99</small></div>
+          <div className="tier queen"><b>Queen</b><small>100+</small></div>
+        </div>
+      </div>
+      <div className="hyve-cats">
+        <span className="active">All Posts</span>
+        <span>Development</span>
+        <span>Databases</span>
+      </div>
+      <div className="hyve-notes">
+        <div><span className="hyve-idx">01</span><b>Data Structures Summary</b><Bookmark /></div>
+        <div><span className="hyve-idx">02</span><b>SQL Indexing &amp; Joins</b><Bookmark /></div>
+      </div>
+      <div className="saved-note"><Sparkles /> +15 Nectar · Royal Bee</div>
     </div>
   );
 }
@@ -87,13 +151,13 @@ function Brief() {
     <div className="art-paper">
       <div className="art-clip" />
       <div className="brief-brand">PRD<span>ify</span></div>
-      <b>Saved notes</b>
-      <small>User story</small>
-      <span>As a student, I want to revisit notes before an exam.</span>
-      <small>Acceptance criteria</small>
-      <div className="brief-line"><Check /> Save from search results</div>
-      <div className="brief-line"><Check /> Open a saved note</div>
-      <div className="brief-badge"><Sparkles /> Draft</div>
+      <b>Checkout v2 PRD</b>
+      <small>Company template</small>
+      <span>Standardized scope, goals &amp; KPIs across squads.</span>
+      <small>Review checklist</small>
+      <div className="brief-line"><Check /> User stories &amp; edge cases</div>
+      <div className="brief-line"><Check /> Engineering sign-off ready</div>
+      <div className="brief-badge"><Sparkles /> Standardized</div>
     </div>
   );
 }

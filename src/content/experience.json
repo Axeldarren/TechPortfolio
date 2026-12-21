@@ -5,6 +5,7 @@
       "location": "Jakarta, Indonesia | Shenzhen, China (HQ)",
       "type": "product",
       "logo": "/logos/transsion.svg",
+      "logoDark": "/logos/transsion-dark.svg",
       "about": "TRANSSION Holdings is a Fortune China 500 company and the mobile device manufacturer behind TECNO, Infinix, and itel.",
       "role": "AI Associate Product Manager",
       "period": "Oct 2026 – Present",
@@ -20,6 +21,7 @@
       "location": "Jakarta, Indonesia | Shenzhen, China (HQ)",
       "type": "product",
       "logo": "/logos/transsion.svg",
+      "logoDark": "/logos/transsion-dark.svg",
       "about": "TRANSSION Holdings is a Fortune China 500 company and the mobile device manufacturer behind TECNO, Infinix, and itel.",
       "role": "AI Product Operations Specialist",
       "period": "Jul 2026 – Oct 2026",
@@ -43,7 +45,8 @@
         "Independently designed and built 15+ RESTful APIs handling procurement submission, approval workflows, and data management.",
         "Contributed to Flutter frontend, integrating APIs and state management for smooth cross-platform UX."
       ],
-      "logo": "/logos/transpacific-light.png"
+      "logo": "/logos/transpacific-light.png",
+      "logoDark": "/logos/transpacific-dark.png"
     },
     {
       "company": "Skilio",
@@ -59,7 +62,8 @@
         "Collaborated with product and engineering teams to improve release readiness."
       ],
       "current": false,
-      "logo": "/logos/skilio.png"
+      "logo": "/logos/skilio.png",
+      "logoDark": "/logos/skilio-dark.png"
     },
     {
       "company": "PT Transpacific Finance",
@@ -75,6 +79,7 @@
         "Integrated WebSocket real-time updates and deployed on internal servers."
       ],
       "logo": "/logos/transpacific-light.png",
+      "logoDark": "/logos/transpacific-dark.png",
       "current": false
     },
     {
@@ -91,6 +96,7 @@
         "Completed 32 specialized courses covering Cloud Computing, Kubernetes, DevOps, and Applied ML."
       ],
       "logo": "/logos/bangkit-light.png",
+      "logoDark": "/logos/bangkit-dark.png",
       "current": false
     },
     {
@@ -122,7 +128,8 @@
         "Organized and facilitated 5 webinars on Product Management, UI/UX, and Engineering for 30+ participants."
       ],
       "current": false,
-      "logo": "/logos/connextion.png"
+      "logo": "/logos/connextion.png",
+      "logoDark": "/logos/connextion-dark.png"
     },
     {
       "company": "Google Developer Student Club",

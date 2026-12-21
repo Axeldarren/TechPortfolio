@@ -5,7 +5,8 @@
       "subtitle": "Interactive documentary",
       "description": "Fly between five islands to explore Indonesian stories about forest fires, fuel access, air quality, civic life and the economy.",
       "fullDesc": "What does a forest fire in Central Kalimantan look like from the ground? A headline can tell you where it happened. In Nusantara, you can walk up to the smoke, read a short account in Indonesian and open the sources behind it.",
-      "image": "/projects/nusantara-hub.png",
+      "image": "/projects/nusantara-world.webp",
+      "scene": "nusantara",
       "tags": [
         "Blender",
         "Three.js",
@@ -41,7 +42,7 @@
       "challengeTitle": "Letting readers choose how to explore",
       "challenge": "Flying makes the islands feel connected, but it also asks people to learn controls before they can read. On a phone, a hosting badge could even cover the buttons for changing altitude.",
       "solution": "I exported the Blender scenes to glTF and used Three.js and TypeScript to handle flight and landing. I moved the altitude buttons 72 pixels higher and kept the joystick where players expected it. For readers who prefer to skip flight, I added a text view with the same stories and sources.",
-      "caption": "The starting island in Di Balik Pemandangan.",
+      "caption": "Interactive 3D diorama for Di Balik Pemandangan (Nusantara World) — drag to rotate.",
       "outcome": "The revised controls passed touch tests on phones and tablets in both portrait and landscape. Readers can also open all five stories without WebGL."
     },
     {
@@ -125,7 +126,15 @@
       "challenge": "A reviewer might open a notification hours after it arrives. A pending alert tells them where to look, but the app still has to show the current state of the request before they act.",
       "solution": "I used the Express API to connect the Flutter screens to the approval records. Firebase Cloud Messaging alerts the reviewer, while the detail and history views read the request through the API. The signature pad lets the reviewer finish the document on the same device.",
       "caption": "Illustrative screens with sample data.",
-      "outcome": "The app shipped on Google Play and the Apple App Store and served 40+ internal users."
+      "outcome": "The app shipped on Google Play and the Apple App Store and served 40+ internal users.",
+      "storeShowcase": {
+        "title": "Google Play Store Archive",
+        "badge": "Published · Archived",
+        "url": "play.google.com/store/apps · E-Approval",
+        "image": "/projects/mobile-approval.jpg",
+        "alt": "Archived Google Play Store listing for PT Transpacific Finance E-Approval mobile app",
+        "caption": "Archived Google Play Store listing from when E-Approval was live for PT Transpacific Finance’s internal team (40+ users)."
+      }
     },
     {
       "title": "WBS",
@@ -247,9 +256,9 @@
     },
     {
       "title": "PRDify",
-      "subtitle": "AI · Product management",
-      "description": "A drafting tool that turns a product brief into a structured requirements document for a team to discuss.",
-      "fullDesc": "Take a request like “let students save notes for later.” It sounds ready to build until someone asks where those notes should appear or what happens if the original file disappears.",
+      "subtitle": "AI · Standardized PRDs",
+      "description": "Turns rough product briefs into consistent, company-standard PRDs so product and engineering squads review the same structure every time.",
+      "fullDesc": "When every product manager writes requirements in a different format, engineers and stakeholders lose time hunting for scope, edge cases, and acceptance criteria. Companies need a shared PRD standard across squads without slowing down discovery.",
       "tags": [
         "Next.js",
         "Express.js",
@@ -264,25 +273,25 @@
       "slug": "prdify",
       "role": "Team lead and cloud engineer",
       "scope": "Bangkit Academy · Team of four",
-      "contribution": "I led a four-person capstone team building PRDify. We gave a product manager a way to move from that first sentence to a draft where the team can spot assumptions and decide what needs an answer.",
+      "contribution": "I led a four-person Bangkit company capstone team building PRDify. We gave product teams a structured AI workflow that turns rough feature briefs into standardized PRDs aligned to one company template.",
       "journey": [
         {
-          "title": "Describe the problem",
-          "detail": "A product manager enters the user need and available context in a short brief."
+          "title": "Submit a feature brief",
+          "detail": "A product manager enters the problem statement, goals, and available context in a short brief."
         },
         {
-          "title": "Generate a draft",
-          "detail": "A language model uses a shared template to turn the brief into sections the team can review."
+          "title": "Generate a standardized PRD",
+          "detail": "A language model applies a shared company template to produce consistent sections every squad expects to see."
         },
         {
-          "title": "Check the assumptions",
-          "detail": "The team reads the proposed requirements, marks open questions and decides which details belong in the specification."
+          "title": "Align & sign off faster",
+          "detail": "Stakeholders review scope, edge cases, and open questions in the same predictable layout before engineering kickoff."
         }
       ],
-      "challengeTitle": "Giving every draft a familiar shape",
+      "challengeTitle": "Keeping every PRD consistent across teams",
       "challenge": "Two open-ended prompts can produce very different documents. That makes it harder for a reviewer to find the same decision across multiple proposals.",
       "solution": "We used a fixed document structure and section-specific instructions. I designed the Google Cloud architecture and connected the Next.js app and Express service to the model pipeline. Cloud Run hosted the web services, with Cloud Storage and Cloud SQL handling documents and records.",
-      "caption": "Example draft for a saved notes feature."
+      "caption": "Standardized PRD draft built from a company template."
     },
     {
       "title": "GenLingo",

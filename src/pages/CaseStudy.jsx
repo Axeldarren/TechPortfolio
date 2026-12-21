@@ -111,6 +111,26 @@ export default function CaseStudy() {
         </div>
       </section>
       {project.journey?.length > 0 && <Journey key={slug} project={project} />}
+      {project.storeShowcase && (
+        <section className="store-showcase">
+          <div className="store-showcase-head">
+            <h2>{project.storeShowcase.title}</h2>
+            <span className="store-badge">{project.storeShowcase.badge}</span>
+          </div>
+          <figure className="store-frame">
+            <div className="store-chrome" aria-hidden="true">
+              <div className="store-dots"><i /><i /><i /></div>
+              <div className="store-url">{project.storeShowcase.url}</div>
+            </div>
+            <a className="store-viewport" href={project.storeShowcase.image} target="_blank" rel="noreferrer"
+              aria-label={'Open full image in a new tab · ' + project.storeShowcase.title}>
+              <img src={project.storeShowcase.image} alt={project.storeShowcase.alt || project.storeShowcase.title} />
+              <Maximize2 aria-hidden="true" />
+            </a>
+          </figure>
+          {project.storeShowcase.caption && <p className="store-caption">{project.storeShowcase.caption}</p>}
+        </section>
+      )}
       {project.challenge && (
         <section className="case-section">
           <h2>The challenge</h2>

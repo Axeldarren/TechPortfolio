@@ -5,6 +5,8 @@ import Portrait from '../components/Portrait';
 import SocialLinks from '../components/SocialLinks';
 import ExperienceList from '../components/ExperienceList';
 import ProjectGrid from '../components/ProjectGrid';
+import HobbiesSection from '../components/HobbiesSection';
+import useReveal from '../hooks/useReveal';
 
 function SectionHeading({ title, path }) {
   return (
@@ -18,14 +20,20 @@ function SectionHeading({ title, path }) {
 }
 
 function CompanyStrip() {
+  const ref = useReveal(0.12);
   return (
-    <section className="teams">
+    <section ref={ref} className="teams reveal">
       <h2>Teams I’ve worked with</h2>
       <div>
-        {groupCompanies(experiences).map(([{ company, logo, shortName }]) => (
+        {groupCompanies(experiences).map(([{ company, logo, logoDark, shortName }]) => (
           <Link key={company} to={'/experience?company=' + encodeURIComponent(company)}
             aria-label={'Experience at ' + company}>
-            {logo && <img alt="" src={logo} />}
+            {logo && (
+              <>
+                <img className={logoDark ? 'logo-light has-dark' : 'logo-light'} alt="" src={logo} />
+                {logoDark && <img className="logo-dark" alt="" src={logoDark} />}
+              </>
+            )}
             {shortName || (!logo && company)}
           </Link>
         ))}
@@ -37,6 +45,9 @@ function CompanyStrip() {
 export default function HomePage() {
   const current = experiences.find(role => role.current);
   const featured = allProjects.filter(project => project.featured);
+  const projectsRef = useReveal(0.1);
+  const expRef = useReveal(0.1);
+  const inviteRef = useReveal(0.15);
 
   return (
     <>
@@ -58,16 +69,17 @@ export default function HomePage() {
       </section>
       <CompanyStrip />
       {featured.length > 0 && (
-        <section className="home-section">
+        <section ref={projectsRef} className="home-section reveal">
           <SectionHeading title="Featured projects" path="/projects" />
           <ProjectGrid projects={featured} preview />
         </section>
       )}
-      <section className="home-section">
+      <section ref={expRef} className="home-section reveal">
         <SectionHeading title="Experience" path="/experience" />
         <ExperienceList items={experiences} preview />
       </section>
-      <section className="invitation">
+      <HobbiesSection />
+      <section ref={inviteRef} className="invitation reveal">
         <h2>Let’s talk.</h2>
         <Link className="btn primary" to="/contact"><Mail /> Get in touch</Link>
       </section>

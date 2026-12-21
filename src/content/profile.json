@@ -8,5 +8,35 @@
   "linkedin": "https://www.linkedin.com/in/axelsuryanto/",
   "github": "https://github.com/Axeldarren",
   "instagram": "https://www.instagram.com/axel_suryanto/",
-  "whatsapp": "https://wa.me/6285933795235"
+  "whatsapp": "https://wa.me/6285933795235",
+  "hobbies": [
+    {
+      "title": "Pokémon TCG & Collecting",
+      "icon": "trophy",
+      "badge": "Top 100 Indonesia",
+      "featured": true,
+      "detail": "Competitive player and collector — reached Top 100 in Indonesia at my highest ranking."
+    },
+    {
+      "title": "Guitar & Piano",
+      "icon": "music",
+      "featured": true,
+      "detail": "Playing acoustic guitar and piano whenever I want to unwind away from a screen."
+    },
+    {
+      "title": "Side Projects",
+      "icon": "code",
+      "detail": "Coding small tools and weekend experiments just for the fun of building."
+    },
+    {
+      "title": "Side Business",
+      "icon": "store",
+      "detail": "Building a side business right now — learning product, ops, and sales hands-on."
+    },
+    {
+      "title": "Anime, Running Man & Books",
+      "icon": "book",
+      "detail": "Late-night anime episodes, classic Running Man variety laughs, and good books."
+    }
+  ]
 }
