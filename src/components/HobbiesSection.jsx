@@ -233,12 +233,9 @@ export default function HobbiesSection() {
               <h3>Anime, Running Man &amp; Books</h3>
             </div>
             <div className="craft-media-row">
-              <div className="craft-rm-tag" aria-label="Running Man style nametag for Axel">
-                <span className="craft-rm-r">R</span>
-                <div>
-                  <b>AXEL</b>
-                  <small>RUNNING MAN</small>
-                </div>
+              <div className="craft-rm-photo">
+                <img src="/running-man.png" alt="Running Man Korean variety show cast" />
+                <span>Running Man</span>
               </div>
 
               <div className="craft-anime-pill">
