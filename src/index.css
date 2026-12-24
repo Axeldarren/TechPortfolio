@@ -74,14 +74,53 @@ strong { color: var(--fg); font-weight: 650; }
 }
 
 /* ── Page Transitions & Scroll Reveal ── */
+/* Cinematic chapter change: a diagonal, two-layer shutter reveals the
+   incoming page. The existing palette supplies the transition surface/edge. */
 .page-enter {
-  --route-offset: 18px;
-  animation: pageIn 360ms cubic-bezier(.2, .75, .25, 1) backwards;
+  --route-offset: clamp(30px, 5vw, 76px);
+  animation: pageIn 620ms cubic-bezier(.16, 1, .3, 1) backwards;
+  transform-origin: 50% 20%;
 }
-.page-enter[data-navigation="back"] { --route-offset: -18px; }
+.page-enter[data-navigation="back"] { --route-offset: clamp(-76px, -5vw, -30px); }
 @keyframes pageIn {
-  from { opacity: 0; transform: translate3d(var(--route-offset), 6px, 0); }
+  from { opacity: .18; transform: translate3d(var(--route-offset), 18px, 0) scale(.985); }
+  32% { opacity: .88; }
   to   { opacity: 1; transform: none; }
+}
+.route-curtain {
+  --shutter-exit: -120%;
+  --shutter-angle: -8deg;
+  position: fixed;
+  inset: 0;
+  z-index: 951; /* Immediately below the fixed navigation controls. */
+  overflow: hidden;
+  pointer-events: none;
+}
+.route-curtain[data-navigation="back"] {
+  --shutter-exit: 120%;
+  --shutter-angle: 8deg;
+}
+.route-curtain::before,
+.route-curtain::after {
+  content: '';
+  position: absolute;
+  inset: -16% -15%;
+  visibility: hidden;
+  transform: translate3d(var(--shutter-exit), 0, 0) skewX(var(--shutter-angle));
+  animation: shutterSweep 560ms cubic-bezier(.77, 0, .18, 1) both;
+}
+.route-curtain::before { background: var(--accent); }
+.route-curtain::after {
+  background: color-mix(in srgb, var(--bg) 92%, var(--accent));
+  animation-duration: 505ms;
+}
+@keyframes shutterSweep {
+  0%, 9% { visibility: visible; transform: translate3d(0, 0, 0) skewX(var(--shutter-angle)); }
+  99% { visibility: visible; }
+  100% { visibility: hidden; transform: translate3d(var(--shutter-exit), 0, 0) skewX(var(--shutter-angle)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-curtain { display: none; }
 }
 .reveal {
   opacity: 0;

@@ -19,6 +19,16 @@ const titles = {
   ...Object.fromEntries(allProjects.map(project => ['/projects/' + project.slug, project.title])),
 };
 
+// Latch the initial-load decision for this pathname. The curtain is only
+// mounted for real route changes, so filtering or scrolling never retriggers it.
+function RouteCurtain({ initial, navigation }) {
+  const [enabled] = useState(() => !initial);
+  if (!enabled) return null;
+  return (
+    <div className="route-curtain" data-navigation={navigation} aria-hidden="true" />
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -75,6 +85,8 @@ export default function App() {
         </div>
       </main>
       <Footer />
+      <RouteCurtain key={"curtain:" + pathname} initial={previousPath.current === pathname}
+        navigation={navigation === 'POP' ? 'back' : 'forward'} />
       <Toaster />
     </>
   );
