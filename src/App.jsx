@@ -63,7 +63,7 @@ export default function App() {
       <a className="skip" href="#main-content">Skip to content</a>
       <Navbar key={pathname} theme={theme} onToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main-content" className="wrap" tabIndex={-1}>
-        <div key={pathname} className="page-enter">
+        <div key={pathname} className="page-enter" data-navigation={navigation === 'POP' ? 'back' : 'forward'}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/experience" element={<ExperiencePage />} />
