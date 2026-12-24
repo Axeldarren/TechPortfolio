@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import ProjectArt from './ProjectArt';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import { PageLink as Link } from './PageLink';
 
 const ROTATION_INTERVAL = 5000;
 const INTERACTION_COOLDOWN = 8000;

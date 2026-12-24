@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { PageNavLink as NavLink } from './PageLink';
 import { Moon, Sun } from 'lucide-react';
 
 const links = [

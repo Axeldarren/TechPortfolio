@@ -1,13 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import HomePage from './pages/Home';
-import ExperiencePage from './pages/Experience';
-import ProjectsPage from './pages/Projects';
-import CaseStudy from './pages/CaseStudy';
-import ContactPage from './pages/Contact';
-import NotFound from './pages/NotFound';
 import { Toaster } from './components/ui/toaster';
 import { profile, experiences, allProjects } from './data';
 
@@ -19,14 +13,11 @@ const titles = {
   ...Object.fromEntries(allProjects.map(project => ['/projects/' + project.slug, project.title])),
 };
 
-// Latch the initial-load decision for this pathname. The curtain is only
-// mounted for real route changes, so filtering or scrolling never retriggers it.
-function RouteCurtain({ initial, navigation }) {
-  const [enabled] = useState(() => !initial);
-  if (!enabled) return null;
-  return (
-    <div className="route-curtain" data-navigation={navigation} aria-hidden="true" />
-  );
+// Native transitions are handled by the data router. Use CSS entry only in
+// browsers without the View Transition API, avoiding double animation.
+function PageMotion({ native, direction, children }) {
+  const [nativeTransition] = useState(native);
+  return <div className="page-enter" data-native-motion={nativeTransition} data-navigation={direction}>{children}</div>;
 }
 
 export default function App() {
@@ -34,6 +25,7 @@ export default function App() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const { pathname } = useLocation();
   const navigation = useNavigationType();
+  const nativeTransition = typeof document.startViewTransition === 'function';
   const previousPath = useRef(pathname);
 
   useEffect(() => {
@@ -58,7 +50,8 @@ export default function App() {
     } catch { /* Theme still works for this visit. */ }
   }, [theme]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.dataset.routeDirection = navigation === 'POP' ? 'back' : 'forward';
     document.title = profile.name + ' — ' + (titles[pathname] || 'Page not found');
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
@@ -73,20 +66,11 @@ export default function App() {
       <a className="skip" href="#main-content">Skip to content</a>
       <Navbar key={pathname} theme={theme} onToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main-content" className="wrap" tabIndex={-1}>
-        <div key={pathname} className="page-enter" data-navigation={navigation === 'POP' ? 'back' : 'forward'}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/experience" element={<ExperiencePage />} />
-            <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/projects/:slug" element={<CaseStudy />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </div>
+        <PageMotion key={pathname} native={nativeTransition} direction={navigation === 'POP' ? 'back' : 'forward'}>
+          <Outlet />
+        </PageMotion>
       </main>
       <Footer />
-      <RouteCurtain key={"curtain:" + pathname} initial={previousPath.current === pathname}
-        navigation={navigation === 'POP' ? 'back' : 'forward'} />
       <Toaster />
     </>
   );

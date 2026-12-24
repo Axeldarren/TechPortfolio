@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { PageLink as Link } from '../components/PageLink';
 import { ArrowRight, FileText, Mail, MapPin } from 'lucide-react';
 import { profile, experiences, allProjects, groupCompanies } from '../data';
 import Portrait from '../components/Portrait';

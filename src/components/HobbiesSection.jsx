@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { PageLink as Link } from './PageLink';
 import {
   ArrowUpRight,
   Check,

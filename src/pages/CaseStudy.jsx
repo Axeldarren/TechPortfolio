@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
+import { PageLink as Link } from '../components/PageLink';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2 } from 'lucide-react';
 import { allProjects } from '../data';
 import ProjectArt from '../components/ProjectArt';

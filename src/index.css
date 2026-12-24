@@ -74,53 +74,100 @@ strong { color: var(--fg); font-weight: 650; }
 }
 
 /* ── Page Transitions & Scroll Reveal ── */
-/* Cinematic chapter change: a diagonal, two-layer shutter reveals the
-   incoming page. The existing palette supplies the transition surface/edge. */
-.page-enter {
-  --route-offset: clamp(30px, 5vw, 76px);
-  animation: pageIn 620ms cubic-bezier(.16, 1, .3, 1) backwards;
-  transform-origin: 50% 20%;
+/* Editorial page spread. Pages behave like tangible covers: contract,
+   pass one another without optical overlap, then unfold to full size. */
+:root {
+  --route-duration: 1380ms;
+  --route-ease: cubic-bezier(.42, 0, .18, 1);
+  --route-enter: 1;
+  --route-exit: -1;
+  --route-stage: color-mix(in srgb, var(--bg) 78%, black);
 }
-.page-enter[data-navigation="back"] { --route-offset: clamp(-76px, -5vw, -30px); }
+:root[data-route-direction="back"] {
+  --route-enter: -1;
+  --route-exit: 1;
+}
+[data-theme="light"] { --route-stage: color-mix(in srgb, var(--bg) 88%, #aaa69b); }
+.page-enter { animation: pageIn .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+.page-enter[data-native-motion="true"] { animation: none; }
 @keyframes pageIn {
-  from { opacity: .18; transform: translate3d(var(--route-offset), 18px, 0) scale(.985); }
-  32% { opacity: .88; }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
 }
-.route-curtain {
-  --shutter-exit: -120%;
-  --shutter-angle: -8deg;
-  position: fixed;
-  inset: 0;
-  z-index: 951; /* Immediately below the fixed navigation controls. */
-  overflow: hidden;
-  pointer-events: none;
+
+/* The navigation stays anchored while the two opaque page snapshots move. */
+.section-menu-controls { view-transition-name: portfolio-controls; }
+.section-menu-panel { view-transition-name: portfolio-menu; }
+.section-menu-scrim { view-transition-name: portfolio-scrim; }
+::view-transition { background: var(--route-stage); pointer-events: none; overflow: clip; }
+::view-transition-group(root) {
+  animation-duration: var(--route-duration);
+  animation-timing-function: linear;
 }
-.route-curtain[data-navigation="back"] {
-  --shutter-exit: 120%;
-  --shutter-angle: 8deg;
+::view-transition-image-pair(root) { isolation: isolate; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  transform-origin: center center;
+  opacity: 1;
 }
-.route-curtain::before,
-.route-curtain::after {
-  content: '';
-  position: absolute;
-  inset: -16% -15%;
-  visibility: hidden;
-  transform: translate3d(var(--shutter-exit), 0, 0) skewX(var(--shutter-angle));
-  animation: shutterSweep 560ms cubic-bezier(.77, 0, .18, 1) both;
+::view-transition-old(root) {
+  animation: routeOut var(--route-duration) linear both;
+  z-index: 1;
 }
-.route-curtain::before { background: var(--accent); }
-.route-curtain::after {
-  background: color-mix(in srgb, var(--bg) 92%, var(--accent));
-  animation-duration: 505ms;
+::view-transition-new(root) {
+  animation: routeIn var(--route-duration) linear both;
+  z-index: 2;
 }
-@keyframes shutterSweep {
-  0%, 9% { visibility: visible; transform: translate3d(0, 0, 0) skewX(var(--shutter-angle)); }
-  99% { visibility: visible; }
-  100% { visibility: hidden; transform: translate3d(var(--shutter-exit), 0, 0) skewX(var(--shutter-angle)); }
+@keyframes routeOut {
+  0% {
+    transform: translateX(0) scale(1);
+    clip-path: inset(0 round 0);
+    animation-timing-function: cubic-bezier(.42, 0, .22, 1);
+  }
+  48% {
+    transform: translateX(calc(var(--route-exit) * 39%)) scale(.74);
+    clip-path: inset(0 round 18px);
+    animation-timing-function: cubic-bezier(.38, 0, .3, 1);
+  }
+  100% {
+    transform: translateX(calc(var(--route-exit) * 108%)) scale(.84);
+    clip-path: inset(0 round 18px);
+  }
 }
+@keyframes routeIn {
+  0% {
+    transform: translateX(calc(var(--route-enter) * 108%)) scale(.74);
+    clip-path: inset(0 round 18px);
+    animation-timing-function: cubic-bezier(.42, 0, .22, 1);
+  }
+  48% {
+    transform: translateX(calc(var(--route-enter) * 39%)) scale(.74);
+    clip-path: inset(0 round 18px);
+    animation-timing-function: cubic-bezier(.38, 0, .3, 1);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    clip-path: inset(0 round 0);
+  }
+}
+/* Close the floating menu in place instead of baking it into the departing
+   page card. Its backdrop dissipates before the spread reaches midpoint. */
+::view-transition-group(portfolio-scrim) { animation: none; z-index: 8; }
+::view-transition-group(portfolio-menu) { animation: none; z-index: 9; }
+::view-transition-old(portfolio-menu),
+::view-transition-old(portfolio-scrim) { animation: dismissNavigation 200ms ease-out both; }
+::view-transition-new(portfolio-menu),
+::view-transition-new(portfolio-scrim) { animation: none; opacity: 0; }
+@keyframes dismissNavigation { from { opacity: 1; } to { opacity: 0; } }
+::view-transition-group(portfolio-controls) { animation: none; z-index: 10; }
+::view-transition-old(portfolio-controls) { animation: none; opacity: 0; }
+::view-transition-new(portfolio-controls) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .route-curtain { display: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+  }
 }
 .reveal {
   opacity: 0;
