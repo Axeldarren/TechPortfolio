@@ -1,3 +1,4 @@
+import PageTitle from '../components/PageTitle';
 import { useSearchParams } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import { experiences, profile, typeLabels } from '../data';
@@ -15,7 +16,7 @@ export default function ExperiencePage() {
   return (
     <section className="page">
       <div className="section-heading">
-        <h1>Experience</h1>
+        <PageTitle path="/experience">Experience</PageTitle>
         <a href={profile.cv} className="text-link" target="_blank" rel="noreferrer"><FileText size={17} /> View CV</a>
       </div>
       <div className="filters" role="group" aria-label="Filter by field">

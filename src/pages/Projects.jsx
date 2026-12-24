@@ -1,3 +1,4 @@
+import PageTitle from '../components/PageTitle';
 import { useSearchParams } from 'react-router-dom';
 import { Github, Search } from 'lucide-react';
 import { allProjects, profile } from '../data';
@@ -24,7 +25,7 @@ export default function ProjectsPage() {
   return (
     <section className="page">
       <div className="section-heading">
-        <h1>Projects</h1>
+        <PageTitle path="/projects">Projects</PageTitle>
         <a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
       </div>
       <div className="search-bar">

@@ -23,7 +23,7 @@ function PageMotion({ native, direction, children }) {
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   const navigation = useNavigationType();
   const nativeTransition = typeof document.startViewTransition === 'function';
   const previousPath = useRef(pathname);
@@ -55,9 +55,19 @@ export default function App() {
     document.title = profile.name + ' — ' + (titles[pathname] || 'Page not found');
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
-    if (navigation !== 'POP') window.scrollTo(0, 0);
+    if (navigation !== 'POP') {
+      const returnCard = pathname === '/projects' && state?.returnProject
+        ? document.querySelector('[data-project-slug="' + CSS.escape(state.returnProject) + '"]') : null;
+      window.scrollTo(0, 0);
+      if (returnCard) {
+        const bounds = returnCard.querySelector('.cover').getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+          returnCard.scrollIntoView({ behavior: 'instant', block: 'center' });
+        }
+      }
+    }
     document.getElementById('main-content').focus({ preventScroll: true });
-  }, [pathname, navigation]);
+  }, [pathname, navigation, state]);
 
   return (
     <>

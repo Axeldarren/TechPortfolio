@@ -1,3 +1,4 @@
+import PageTitle from '../components/PageTitle';
 import { PageLink as Link } from '../components/PageLink';
 import { ArrowRight, FileText, Mail, MapPin } from 'lucide-react';
 import { profile, experiences, allProjects, groupCompanies } from '../data';
@@ -54,7 +55,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="intro">
           <div className="location"><MapPin size={16} /> {profile.location}</div>
-          <h1>Hi, I’m <span>{profile.name.split(' ')[0]}.</span></h1>
+          <PageTitle path="/">Hi, I’m <span>{profile.name.split(' ')[0]}.</span></PageTitle>
           {current && (
             <p className="role">{current.role} <br />at <Link to="/experience">{current.company}</Link></p>
           )}

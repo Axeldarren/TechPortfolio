@@ -9,8 +9,9 @@ const ROTATION_INTERVAL = 5000;
 const INTERACTION_COOLDOWN = 8000;
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
-function ProjectCover({ project, selected }) {
-  const flight = useProjectFlight(project.slug) && selected;
+function ProjectCover({ project, selected, mirror }) {
+  const direction = useProjectFlight(project.slug, 'grid');
+  const flight = direction === 'open' ? selected : direction === 'close' && !mirror;
   return <div className="cover" data-project-flight={flight || undefined}><ProjectArt project={project} /></div>;
 }
 
@@ -121,8 +122,8 @@ export default function ProjectGrid({ projects, preview = false }) {
         {cards.map((project, i) => {
           const mirror = i >= projects.length;
           return (
-            <article key={mirror ? 'mirror-' + project.id : project.id} className="project" aria-hidden={mirror || undefined}>
-              <ProjectCover project={project} selected={flightIndex === i} />
+            <article key={mirror ? 'mirror-' + project.id : project.id} className="project" data-project-slug={!mirror ? project.slug : undefined} aria-hidden={mirror || undefined}>
+              <ProjectCover project={project} selected={flightIndex === i} mirror={mirror} />
               <div className="project-copy">
                 <h3>
                   <Link to={'/projects/' + project.slug} state={{ filters: search }} tabIndex={mirror ? -1 : undefined} onClick={event => { if (beginProjectFlight(event, project.slug)) setFlightIndex(i); }}>

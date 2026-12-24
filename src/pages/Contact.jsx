@@ -1,3 +1,4 @@
+import PageTitle from '../components/PageTitle';
 import { useState } from 'react';
 import {
   Briefcase,
@@ -199,7 +200,7 @@ export default function ContactPage() {
     <section className="page contact-v2">
       <div className="contact-info">
         <span className="contact-eyebrow">Contact</span>
-        <h1>Let’s Work Together</h1>
+        <PageTitle path="/contact">Let’s Work Together</PageTitle>
         <p className="contact-lead">
           Have a project in mind, a product or engineering role, or a question? Pick a topic and send me a direct message.
         </p>

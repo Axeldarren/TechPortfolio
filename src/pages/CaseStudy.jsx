@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2 } from 'lucide-r
 import { allProjects } from '../data';
 import ProjectArt from '../components/ProjectArt';
 import SpinModel from '../components/SpinModel';
-import { useProjectFlight } from '../components/projectFlight';
+import { beginProjectFlight, useProjectFlight } from '../components/projectFlight';
 import NotFound from './NotFound';
 import './case-study.css';
 
@@ -74,7 +74,7 @@ function ProjectLinks({ project }) {
 export default function CaseStudy() {
   const { slug } = useParams();
   const { state } = useLocation();
-  const heroFlight = useProjectFlight(slug, true);
+  const heroFlight = Boolean(useProjectFlight(slug, 'case'));
   const index = allProjects.findIndex(item => item.slug === slug);
   if (index === -1) return <NotFound />;
 
@@ -84,7 +84,7 @@ export default function CaseStudy() {
 
   return (
     <article className="case-study">
-      <Link className="text-link case-back" to={back}><ArrowLeft size={17} /> All projects</Link>
+      <Link className="text-link case-back" to={back} state={{ returnProject: slug }} onClick={event => beginProjectFlight(event, slug, 'close')}><ArrowLeft size={17} /> All projects</Link>
       <header className="case-lead">
         <div>
           <p className="case-label">{project.subtitle}</p>
