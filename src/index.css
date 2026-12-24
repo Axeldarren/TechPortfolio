@@ -163,6 +163,49 @@ strong { color: var(--fg); font-weight: 650; }
 ::view-transition-group(portfolio-controls) { animation: none; z-index: 10; }
 ::view-transition-old(portfolio-controls) { animation: none; opacity: 0; }
 ::view-transition-new(portfolio-controls) { animation: none; }
+/* Project-only continuity: the selected artwork gets its own snapshot group.
+   It travels between the actual card and case hero, while text clears and
+   the destination appears behind it. Ordinary routes retain the page spread. */
+[data-project-flight="true"] { view-transition-name: project-hero; }
+:root:has([data-project-flight="true"])::view-transition {
+  background: var(--bg);
+}
+:root:has([data-project-flight="true"])::view-transition-group(root) {
+  animation-duration: 1080ms;
+}
+:root:has([data-project-flight="true"])::view-transition-old(root) {
+  animation: projectPageLeave 1080ms linear both;
+}
+:root:has([data-project-flight="true"])::view-transition-new(root) {
+  animation: projectPageReveal 1080ms linear both;
+}
+::view-transition-group(project-hero) {
+  animation-duration: 1080ms;
+  animation-timing-function: cubic-bezier(.5, .05, .15, 1);
+  z-index: 6;
+  border-radius: 18px;
+  overflow: clip;
+}
+::view-transition-image-pair(project-hero) { isolation: isolate; }
+::view-transition-old(project-hero),
+::view-transition-new(project-hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+::view-transition-old(project-hero) { animation: projectMediaLeave 1080ms linear both; }
+::view-transition-new(project-hero) { animation: projectMediaReveal 1080ms linear both; }
+@keyframes projectPageLeave {
+  0% { opacity: 1; }
+  22%, 100% { opacity: 0; }
+}
+@keyframes projectPageReveal {
+  0%, 26% { opacity: 0; transform: translateY(10px); }
+  83%, 100% { opacity: 1; transform: none; }
+}
+@keyframes projectMediaLeave { 0%, 43% { opacity: 1; } 78%, 100% { opacity: 0; } }
+@keyframes projectMediaReveal { 0%, 43% { opacity: 0; } 78%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
     animation-duration: .01ms !important;

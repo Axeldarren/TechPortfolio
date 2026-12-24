@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2 } from 'lucide-r
 import { allProjects } from '../data';
 import ProjectArt from '../components/ProjectArt';
 import SpinModel from '../components/SpinModel';
+import { useProjectFlight } from '../components/projectFlight';
 import NotFound from './NotFound';
 import './case-study.css';
 
@@ -73,6 +74,7 @@ function ProjectLinks({ project }) {
 export default function CaseStudy() {
   const { slug } = useParams();
   const { state } = useLocation();
+  const heroFlight = useProjectFlight(slug, true);
   const index = allProjects.findIndex(item => item.slug === slug);
   if (index === -1) return <NotFound />;
 
@@ -95,11 +97,13 @@ export default function CaseStudy() {
           <ProjectLinks project={project} />
         </div>
         <figure>
+          <div className="case-hero" data-project-flight={heroFlight || undefined}>
           {project.scene && !project.confidential ? (
             <SpinModel key={slug} scene={project.scene} poster={project.image} label={'Rotate the ' + project.title + ' cover'} />
           ) : (
             <div className="cover"><ProjectArt project={project} /></div>
           )}
+          </div>
           {project.caption && <figcaption>{project.caption}</figcaption>}
         </figure>
       </header>

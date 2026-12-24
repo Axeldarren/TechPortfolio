@@ -2,11 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
 import ProjectArt from './ProjectArt';
 import { useLocation } from 'react-router-dom';
+import { beginProjectFlight, useProjectFlight } from './projectFlight';
 import { PageLink as Link } from './PageLink';
 
 const ROTATION_INTERVAL = 5000;
 const INTERACTION_COOLDOWN = 8000;
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
+function ProjectCover({ project, selected }) {
+  const flight = useProjectFlight(project.slug) && selected;
+  return <div className="cover" data-project-flight={flight || undefined}><ProjectArt project={project} /></div>;
+}
 
 export default function ProjectGrid({ projects, preview = false }) {
   const { search } = useLocation();
@@ -16,6 +22,7 @@ export default function ProjectGrid({ projects, preview = false }) {
   const [visible, setVisible] = useState(typeof IntersectionObserver === 'undefined');
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [flightIndex, setFlightIndex] = useState(null);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia(REDUCED_MOTION).matches);
 
@@ -115,10 +122,10 @@ export default function ProjectGrid({ projects, preview = false }) {
           const mirror = i >= projects.length;
           return (
             <article key={mirror ? 'mirror-' + project.id : project.id} className="project" aria-hidden={mirror || undefined}>
-              <div className="cover"><ProjectArt project={project} /></div>
+              <ProjectCover project={project} selected={flightIndex === i} />
               <div className="project-copy">
                 <h3>
-                  <Link to={'/projects/' + project.slug} state={{ filters: search }} tabIndex={mirror ? -1 : undefined}>
+                  <Link to={'/projects/' + project.slug} state={{ filters: search }} tabIndex={mirror ? -1 : undefined} onClick={event => { if (beginProjectFlight(event, project.slug)) setFlightIndex(i); }}>
                     {project.title} <ArrowUpRight size={22} aria-hidden="true" />
                   </Link>
                 </h3>
