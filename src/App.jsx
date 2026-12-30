@@ -6,7 +6,7 @@ import { Toaster } from './components/ui/toaster';
 import { profile, experiences, allProjects } from './data';
 
 const titles = {
-  '/': experiences.find(e => e.current)?.role || 'Portfolio',
+  '/': profile.headline || experiences.find(e => e.current)?.role || 'Portfolio',
   '/experience': 'Experience',
   '/projects': 'Projects',
   '/contact': 'Contact',
@@ -22,8 +22,8 @@ function PageMotion({ native, direction, children }) {
 
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const { pathname, state } = useLocation();
+  const progress = useRef(null);
+  const { pathname, hash, state } = useLocation();
   const navigation = useNavigationType();
   const nativeTransition = typeof document.startViewTransition === 'function';
   const previousPath = useRef(pathname);
@@ -31,12 +31,16 @@ export default function App() {
   useEffect(() => {
     const onScroll = () => {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0);
+      const fraction = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      progress.current.style.transform = `scaleX(${fraction})`;
     };
     onScroll();
+    const observer = new ResizeObserver(onScroll);
+    observer.observe(document.body);
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
+      observer.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
@@ -53,26 +57,35 @@ export default function App() {
   useLayoutEffect(() => {
     document.documentElement.dataset.routeDirection = navigation === 'POP' ? 'back' : 'forward';
     document.title = profile.name + ' — ' + (titles[pathname] || 'Page not found');
+    const section = hash && document.getElementById(hash.slice(1));
+    if (section) {
+      previousPath.current = pathname;
+      section.scrollIntoView({ behavior: 'instant' });
+      section.focus({ preventScroll: true });
+      return;
+    }
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;
     if (navigation !== 'POP') {
       const returnCard = pathname === '/projects' && state?.returnProject
         ? document.querySelector('[data-project-slug="' + CSS.escape(state.returnProject) + '"]') : null;
-      window.scrollTo(0, 0);
+      window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
       if (returnCard) {
+        returnCard.querySelector('a')?.focus({ preventScroll: true });
         const bounds = returnCard.querySelector('.cover').getBoundingClientRect();
         if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
           returnCard.scrollIntoView({ behavior: 'instant', block: 'center' });
         }
+        return;
       }
     }
     document.getElementById('main-content').focus({ preventScroll: true });
-  }, [pathname, navigation, state]);
+  }, [pathname, hash, navigation, state]);
 
   return (
     <>
       <div className="ambient-aurora" aria-hidden="true" />
-      <div className="scroll-progress" style={{ transform: `scaleX(${scrollProgress})` }} aria-hidden="true" />
+      <div className="scroll-progress" ref={progress} aria-hidden="true" />
       <a className="skip" href="#main-content">Skip to content</a>
       <Navbar key={pathname} theme={theme} onToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main-content" className="wrap" tabIndex={-1}>

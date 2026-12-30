@@ -11,6 +11,17 @@ content:
     operations: false
     fields:
       - { name: name, label: Nama lengkap, type: string, required: true }
+      - { name: headline, label: Profesi untuk beranda, type: string }
+      - { name: careerIntro, label: Pengantar pengalaman, type: text }
+      - name: hobbies
+        label: Di luar pekerjaan
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Nama hobi, type: string, required: true }
+          - { name: detail, label: Cerita, type: text, required: true }
+          - { name: icon, label: Jenis, type: select, options: { values: [trophy, music, code, store, book] } }
+          - { name: badge, label: Peringkat, type: string }
       - { name: intro, label: Perkenalan singkat, type: text, required: true }
       - { name: location, label: Domisili, type: string, required: true }
       - { name: photo, label: Foto profil, type: image, required: true }
@@ -84,6 +95,22 @@ content:
             options:
               path: public/logos
           - { name: about, label: Tentang perusahaan, type: text, required: true }
+          - { name: highlight, label: Ringkasan di beranda, type: text }
+          - name: spotlight
+            label: Sorotan pekerjaan
+            type: object
+            description: Opsional. Tampil di beranda untuk posisi saat ini serta di riwayat pengalaman.
+            fields:
+              - { name: title, label: Judul, type: string }
+              - { name: summary, label: Ringkasan keputusan, type: text }
+              - { name: fromValue, label: Angka awal, type: string }
+              - { name: fromLabel, label: Keterangan angka awal, type: string }
+              - { name: toValue, label: Angka akhir, type: string }
+              - { name: toLabel, label: Keterangan angka akhir, type: string }
+              - { name: award, label: Penghargaan pribadi, type: string }
+              - { name: awardDetail, label: Pemberi dan waktu penghargaan, type: string }
+              - { name: teamResult, label: Pencapaian tim, type: string }
+              - { name: teamDetail, label: Keterangan pencapaian tim, type: text }
           - name: bullets
             label: Tanggung jawab dan pencapaian
             type: text
@@ -120,6 +147,7 @@ content:
           - { name: role, label: Peran saya, type: string }
           - { name: scope, label: Cakupan atau tim, type: string }
           - { name: featured, label: Tampilkan di beranda, type: boolean, default: false }
+          - { name: homeStory, label: Cerita proyek pilihan di beranda, type: text }
           - { name: hideSource, label: Sembunyikan tombol GitHub, type: boolean, default: false }
           - name: scene
             label: Ilustrasi 3D di detail proyek (opsional)

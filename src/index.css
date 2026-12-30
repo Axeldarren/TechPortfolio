@@ -78,10 +78,10 @@ strong { color: var(--fg); font-weight: 650; }
    carry the selected nav label to the heading, then reveal the new content.
    No full-screen cards or large sweeping color panels. */
 :root {
-  --route-duration: 1020ms;
+  --route-duration: 280ms;
   --route-ease: cubic-bezier(.25, .75, .22, 1);
 }
-.page-enter { animation: pageIn .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+.page-enter { animation: pageIn .24s cubic-bezier(.16, 1, .3, 1) backwards; }
 .page-enter[data-native-motion="true"] { animation: none; }
 @keyframes pageIn {
   from { opacity: 0; transform: translateY(24px); }
@@ -147,16 +147,16 @@ strong { color: var(--fg); font-weight: 650; }
   background: var(--bg);
 }
 :root:has([data-project-flight="true"])::view-transition-group(root) {
-  animation-duration: 1080ms;
+  animation-duration: 420ms;
 }
 :root:has([data-project-flight="true"])::view-transition-old(root) {
-  animation: projectPageLeave 1080ms linear both;
+  animation: projectPageLeave 420ms linear both;
 }
 :root:has([data-project-flight="true"])::view-transition-new(root) {
-  animation: projectPageReveal 1080ms linear both;
+  animation: projectPageReveal 420ms linear both;
 }
 ::view-transition-group(project-hero) {
-  animation-duration: 1080ms;
+  animation-duration: 420ms;
   animation-timing-function: cubic-bezier(.5, .05, .15, 1);
   z-index: 6;
   border-radius: 18px;
@@ -170,8 +170,8 @@ strong { color: var(--fg); font-weight: 650; }
   object-fit: cover;
   mix-blend-mode: normal;
 }
-::view-transition-old(project-hero) { animation: projectMediaLeave 1080ms linear both; }
-::view-transition-new(project-hero) { animation: projectMediaReveal 1080ms linear both; }
+::view-transition-old(project-hero) { animation: projectMediaLeave 420ms linear both; }
+::view-transition-new(project-hero) { animation: projectMediaReveal 420ms linear both; }
 @keyframes projectPageLeave {
   0% { opacity: 1; }
   22%, 100% { opacity: 0; }
@@ -188,18 +188,6 @@ strong { color: var(--fg); font-weight: 650; }
     animation-delay: 0ms !important;
   }
 }
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity .65s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms),
-    transform .65s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
-}
-
 /* ── Ambient Aurora Glow ── */
 .ambient-aurora {
   position: fixed;
@@ -222,17 +210,13 @@ strong { color: var(--fg); font-weight: 650; }
   top: 4%;
   left: 6%;
   background: radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%);
-  animation: auroraA 22s ease-in-out infinite alternate;
 }
 .ambient-aurora::after {
   right: 4%;
   bottom: 8%;
   background: radial-gradient(circle, color-mix(in srgb, #a78bfa 28%, transparent), transparent 68%);
-  animation: auroraB 26s ease-in-out infinite alternate;
 }
 [data-theme="light"] .ambient-aurora { opacity: .28; }
-@keyframes auroraA { to { translate: 16vw 10vh; scale: 1.14; } }
-@keyframes auroraB { to { translate: -14vw -12vh; scale: .92; } }
 
 /* ── Fionna-style Expanding Top-Right Glass Menu (No Logo) ── */
 .section-menu {
@@ -318,6 +302,8 @@ strong { color: var(--fg); font-weight: 650; }
   right: 16px;
   z-index: 951;
   width: min(328px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   padding: 24px 24px 20px;
   border-radius: 24px;
   border: 1px solid var(--glass-edge);
@@ -459,7 +445,7 @@ strong { color: var(--fg); font-weight: 650; }
   display: grid;
   grid-template-columns: 1.25fr 1fr;
   align-items: center;
-  padding-block: clamp(112px, 8.8vw, 136px) clamp(70px, 6vw, 94px);
+  padding-block: 26px clamp(32px, 3.3vw, 48px);
   gap: 18px;
 }
 .location { color: var(--fg2); font-size: .94rem; gap: 7px; font-weight: 500; }
@@ -531,38 +517,6 @@ strong { color: var(--fg); font-weight: 650; }
   color: #1b2433;
 }
 .doodles { position: absolute; inset: 0; pointer-events: none; width: 100%; color: var(--accent); }
-
-/* Company links — full color in both light and dark mode */
-.teams { border-top: var(--line); padding: 35px 0 40px; text-align: center; }
-.teams h2 { font: 650 .77rem var(--font); color: var(--fg3); text-transform: uppercase; letter-spacing: .16em; }
-.teams > div { display: flex; flex-wrap: wrap; justify-content: space-evenly; align-items: center; gap: 22px 32px; margin-top: 24px; }
-.teams a {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 850;
-  font-size: 1.44rem;
-  letter-spacing: -.06em;
-  opacity: .92;
-  transition: opacity .2s, transform .2s;
-}
-.teams img {
-  max-width: 148px;
-  max-height: 38px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  filter: none;
-}
-.teams img[src$="gdsc.png"] { width: 42px; max-height: 34px; }
-.teams img[src$="spil.png"] { max-height: 44px; }
-.teams img[src$="skilio.png"], .teams img[src$="skilio-dark.png"] { max-height: 42px; }
-.teams img[src$="connextion.png"], .teams img[src$="connextion-dark.png"] { max-height: 42px; }
-[data-theme="dark"] .teams img[src$="spil.png"] { filter: brightness(1.18) saturate(1.08); }
-[data-theme="dark"] .teams .logo-light.has-dark { display: none; }
-[data-theme="light"] .teams .logo-dark { display: none; }
-.teams a:is(:hover,:focus-visible) { opacity: 1; transform: translateY(-3px); color: var(--accent); }
 
 /* Work history */
 .page { padding-block: 108px 90px; }
@@ -729,7 +683,7 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
   .section-menu-controls { top: 14px; right: 14px; }
   .glass-circle, .section-menu-button { width: 42px; height: 42px; }
   .section-menu-panel { top: 10px; right: 10px; width: min(310px, calc(100vw - 20px)); }
-  .hero { padding-block: 88px 48px; grid-template-columns: 1.5fr 1fr; gap: 0; }
+  .hero { padding-block: 24px 48px; grid-template-columns: 1.5fr 1fr; gap: 0; }
   .hero-actions .btn { font-size: .9rem; padding-inline: 12px; }
   .hero-actions .icon-btn { width: 36px; }
   .project-grid { gap: 34px 18px; }
@@ -739,14 +693,14 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
 }
 @media (max-width: 670px) {
   .wrap { width: 89%; }
-  .hero { display: flex; flex-direction: column-reverse; gap: 24px; padding-block: 84px 44px; }
-  .portrait { width: min(80%, 285px); }
+  .hero { display: flex; flex-direction: column-reverse; gap: 16px; padding-block: 10px 32px; }
+  .portrait { width: min(75%, clamp(132px, 26svh, 240px)); }
   .intro { text-align: center; }
   .location, .hero-actions { justify-content: center; }
   .location { font-size: .88rem; }
   .intro h1 { font-size: clamp(3rem, 17vw, 5rem); margin: 12px 0 14px; }
   .role { font-size: clamp(1.18rem, 5vw, 1.38rem); }
-  .bio { margin: 16px auto 22px; font-size: 1rem; }
+  .bio { margin: 12px auto 18px; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
   .hero-actions { row-gap: 12px; }
   .hero-actions .btn { min-height: 44px; }
   .hero-actions .socials { gap: 0; }
@@ -774,11 +728,6 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
   .project-grid { grid-template-columns: 1fr; }
   .project-grid.preview { grid-auto-columns: 100%; }
   .gallery-controls.pair { display: flex; }
-  .teams { padding-block: 28px; }
-  .teams a { font-size: 1.08rem; }
-  .teams img { max-width: 108px; max-height: 34px; }
-  .teams > div { gap: 8px 16px; }
-  .teams img[src$="gdsc.png"] { width: 33px; }
   .search-bar { gap: 7px; }
   .search-bar select { padding: 12px 8px; width: 38%; }
   .search-bar input { padding-inline: 36px 8px; }
@@ -787,6 +736,11 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
   .footer { flex-wrap: wrap; row-gap: 8px; justify-content: space-between; }
   .footer span { flex-basis: 100%; }
   .footer .socials { margin-left: -9px; }
+}
+@media (max-width: 670px) and (max-height: 700px) {
+  .hero { gap: 12px; padding-top: 4px; }
+  .intro h1 { margin: 5px 0 9px; }
+  .bio { font-size: .94rem; margin-block: 10px 14px; }
 }
 @media (max-width: 390px) {
   .brand { font-size: .9rem; }
@@ -798,7 +752,6 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .reveal { opacity: 1; transform: none; }
   .instant:hover { transform: rotate(6deg); }
 }
 
@@ -859,8 +812,9 @@ textarea { resize: vertical; min-height: 8rem; line-height: 1.55; }
   .camera span { left: -10%; top: -13%; font-size: 6.2cqw; }
 }
 
-/* Clean trimmed sizing for Skilio and Connextion logos */
+@media (min-width: 671px) and (max-width: 1230px) {
+  .camera span { left: -1%; top: -20%; }
+}
 @media (max-width: 670px) {
-  .teams img[src$="skilio.png"], .teams img[src$="skilio-dark.png"],
-  .teams img[src$="connextion.png"], .teams img[src$="connextion-dark.png"] { max-height: 34px; }
+  .camera span { left: -28%; top: -8%; font-size: 8cqw; }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { PageNavLink as NavLink } from './PageLink';
+import { PageLink as Link, PageNavLink as NavLink } from './PageLink';
+import { profile } from '../data';
 import { Moon, Sun } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { beginSectionFlight, useSectionFlight } from './sectionFlight';
@@ -22,6 +23,7 @@ function SectionLink({ path, label, num, open, onClose }) {
 }
 
 export default function Navbar({ theme, onToggle }) {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const btnRef = useRef(null);
   const panelRef = useRef(null);
@@ -44,8 +46,31 @@ export default function Navbar({ theme, onToggle }) {
     };
   }, [open]);
 
+  if (pathname === '/') {
+    return (
+      <header className="wrap home-nav">
+        <a className="home-brand" href="#root" aria-label={profile.name + ', back to top'}>
+          <img src="/portfolio-mark.svg" width="32" height="32" alt="" />
+          <span>{profile.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <Link to="/contact">Contact</Link>
+          <button type="button" className="icon-btn theme-toggle" onClick={onToggle}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}>
+            {theme === 'dark' ? <Sun /> : <Moon />}
+          </button>
+        </nav>
+      </header>
+    );
+  }
+
   return (
-    <header className={'section-menu' + (open ? ' is-open' : '')}>
+    <header onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }} className={'section-menu' + (open ? ' is-open' : '')}>
       <button
         type="button"
         className="section-menu-scrim"
