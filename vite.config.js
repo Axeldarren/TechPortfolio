@@ -6,7 +6,7 @@ import profile from './src/content/profile.json'
 import work from './src/content/experience.json'
 
 const current = work.experiences.find(entry => entry.current)
-const title = profile.name + ' — ' + (current?.role || 'Portfolio')
+const title = profile.name + ' — ' + (profile.headline || current?.role || 'Portfolio')
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 export default defineConfig({

@@ -1,6 +1,8 @@
 {
   "name": "Axel Darren Suryanto",
-  "intro": "I help shape AI features for Indonesian users, working with product and engineering teams in Shenzhen. I started out building web and mobile apps.",
+  "headline": "AI Product Manager",
+  "careerIntro": "I started out building web and mobile apps. At TRANSSION, I moved from AI product operations into product management.",
+  "intro": "I lead AI product direction for the GT Series in Indonesia. I study how people here work and set priorities with our team in Shenzhen.",
   "location": "Jakarta, Indonesia",
   "photo": "/axel-darren.png",
   "cv": "/CV_Axel_Darren_Suryanto.pdf",
@@ -14,29 +16,27 @@
       "title": "Pokémon TCG & Collecting",
       "icon": "trophy",
       "badge": "Top 100 Indonesia",
-      "featured": true,
-      "detail": "Competitive player and collector — reached Top 100 in Indonesia at my highest ranking."
+      "detail": "I play Pokémon TCG and collect cards. This one has my Nusantara island on the front and my best ranking in Indonesia on the back."
     },
     {
       "title": "Guitar & Piano",
       "icon": "music",
-      "featured": true,
-      "detail": "Playing acoustic guitar and piano whenever I want to unwind away from a screen."
+      "detail": "When I want to slow down, I pick up my acoustic guitar or sit at the piano."
     },
     {
       "title": "Side Projects",
       "icon": "code",
-      "detail": "Coding small tools and weekend experiments just for the fun of building."
+      "detail": "I still spend some weekends coding small tools and building 3D worlds."
     },
     {
       "title": "Side Business",
       "icon": "store",
-      "detail": "Building a side business right now — learning product, ops, and sales hands-on."
+      "detail": "I’m learning how to price, sell and deliver a product through my own side business."
     },
     {
       "title": "Anime, Running Man & Books",
       "icon": "book",
-      "detail": "Late-night anime episodes, classic Running Man variety laughs, and good books."
+      "detail": "Most nights, it’s anime, an old episode of Running Man or a good book."
     }
   ]
 }

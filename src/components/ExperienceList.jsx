@@ -3,6 +3,14 @@ import { ChevronDown } from 'lucide-react';
 import { groupCompanies } from '../data';
 
 function Role({ entry, expanded }) {
+  const { spotlight } = entry;
+  const achievements = [
+    spotlight?.summary && [spotlight.title, spotlight.summary].filter(Boolean).join('. '),
+    ...entry.bullets,
+    spotlight?.award && [spotlight.award, spotlight.awardDetail].filter(Boolean).join(' · '),
+    spotlight?.teamResult && [spotlight.teamResult, spotlight.teamDetail].filter(Boolean).join('. '),
+  ].filter(Boolean);
+
   return (
     <details className="position" open={expanded}>
       <summary>
@@ -11,7 +19,7 @@ function Role({ entry, expanded }) {
         <ChevronDown size={18} aria-hidden="true" />
       </summary>
       <ul className="bullets">
-        {entry.bullets.map((bullet, index) => (
+        {achievements.map((bullet, index) => (
           <li key={index}>
             {bullet.split(/(\bP[01]\b|\b\d+(?:[.,]\d+)*[MK]?\b[+%]?)/g).map((part, i) =>
               i % 2 ? <strong key={i}>{part}</strong> : part
