@@ -1,4 +1,3 @@
-import PageTitle from '../components/PageTitle';
 import { PageLink as Link } from '../components/PageLink';
 import ProductSpotlight from '../components/ProductSpotlight';
 import { ArrowDown, FileText, Mail, MapPin } from 'lucide-react';
@@ -19,14 +18,14 @@ export default function HomePage() {
       <section className="hero">
         <div className="intro">
           <div className="location"><MapPin size={16} /> {profile.location}</div>
-          <PageTitle path="/">Hi, I’m <span>{profile.name.split(' ')[0]}.</span></PageTitle>
+          <h1>Hi, I’m <span>{profile.name.split(' ')[0]}.</span></h1>
           {current && (
             <p className="role">{profile.headline || current.role} <br />at <Link to="/experience">{current.company}</Link></p>
           )}
           <p className="bio">{profile.intro}</p>
           <div className="hero-actions">
             {showSpotlight
-              ? <a className="btn primary" href="#work">See my work <ArrowDown /></a>
+              ? <Link className="btn primary" to="/#work">See my work <ArrowDown /></Link>
               : <Link className="btn primary" to="/contact"><Mail /> Get in touch</Link>}
             <a className="btn" href={profile.cv} target="_blank" rel="noreferrer"><FileText /> View CV</a>
             <SocialLinks />

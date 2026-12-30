@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { allProjects } from '../data';
 import { PageLink } from './PageLink';
 import ProjectArt from './ProjectArt';
+import ProjectMedia from './ProjectMedia';
 import ProjectGrid from './ProjectGrid';
 
 function BriefExample() {
@@ -24,7 +25,7 @@ function BriefExample() {
 
 export default function SelectedProjects() {
   const featured = allProjects.filter(project => project.featured);
-  const stories = featured.filter(project => project.homeStory).sort((a, b) => a.title.localeCompare(b.title));
+  const stories = featured.filter(project => project.homeStory);
   const creative = featured.filter(project => !project.homeStory);
 
   return (
@@ -36,18 +37,20 @@ export default function SelectedProjects() {
             <PageLink className="text-link" to="/projects">All projects <ArrowUpRight size={17} /></PageLink>
           </div>
           {stories.map(project => (
-            <article key={project.slug}>
+            <article key={project.slug} data-project-slug={project.slug}>
               <div>
                 <p className="product-company">{project.role}</p>
                 <h3>{project.title}</h3>
                 <p>{project.homeStory}</p>
                 <PageLink className="text-link" to={'/projects/' + project.slug}
+                  state={{ fromHome: true, sourceSlug: project.slug }}
                   aria-label={'Read the ' + project.title + ' case study'}>
                   Read the case study <ArrowUpRight size={17} />
                 </PageLink>
               </div>
-              {project.slug === 'prdify' ? <BriefExample /> :
-                <div className="story-art"><ProjectArt project={project} /></div>}
+              <ProjectMedia className={project.slug === 'prdify' ? 'story-brief' : 'story-art'} slug={project.slug}>
+                {project.slug === 'prdify' ? <BriefExample /> : <ProjectArt project={project} />}
+              </ProjectMedia>
             </article>
           ))}
         </section>
