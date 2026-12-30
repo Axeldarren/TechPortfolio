@@ -1,8 +1,8 @@
-import PageTitle from '../components/PageTitle';
 import { useSearchParams } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import { experiences, profile, typeLabels } from '../data';
 import ExperienceList from '../components/ExperienceList';
+import './experience.css';
 
 export default function ExperiencePage() {
   const [search, setSearch] = useSearchParams();
@@ -16,12 +16,12 @@ export default function ExperiencePage() {
   return (
     <section className="page">
       <div className="section-heading">
-        <PageTitle path="/experience">Experience</PageTitle>
+        <h1>My <em>experience</em></h1>
         <a href={profile.cv} className="text-link" target="_blank" rel="noreferrer"><FileText size={17} /> View CV</a>
       </div>
       <div className="filters" role="group" aria-label="Filter by field">
         {types.map(type => (
-          <button key={type} aria-pressed={!company && filter === type} onClick={() => setSearch(type === 'all' ? {} : { field: type })}>
+          <button key={type} aria-pressed={!company && filter === type} onClick={() => setSearch(type === 'all' ? {} : { field: type }, { preventScrollReset: true })}>
             {type === 'all' ? 'All' : typeLabels[type]}
           </button>
         ))}

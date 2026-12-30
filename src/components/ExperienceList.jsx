@@ -1,5 +1,4 @@
 import { ChevronDown } from 'lucide-react';
-
 import { groupCompanies } from '../data';
 
 function Role({ entry, expanded }) {
@@ -31,31 +30,26 @@ function Role({ entry, expanded }) {
   );
 }
 
-export default function ExperienceList({ items, preview = false, expandAll = false }) {
-  const groups = groupCompanies(items);
-  const visible = preview ? groups.slice(0, 3) : groups;
-
+export default function ExperienceList({ items, expandAll = false }) {
   return (
     <div className="companies">
-      {visible.map(roles => {
+      {groupCompanies(items).map(roles => {
         const first = roles[0];
         const locations = [...new Set(roles.flatMap(e => e.location.split(' | ')))];
         return (
           <article className="company" key={first.company}>
-            <div className="company-logo" aria-hidden="true">
-              {first.logo ? <img src={first.logo} alt="" /> : first.company[0]}
-            </div>
-            <div>
-              <h3>{first.company}</h3>
-              <p className="company-location">
-                {locations.map(location => <span key={location}>{location}</span>)}
-              </p>
-              {!preview && <p className="company-about">{first.about}</p>}
-              <div className={roles.length > 1 ? 'progression' : ''}>
-                {roles.map(entry => (
-                  <Role key={entry.id} entry={entry} expanded={expandAll || (!preview && roles.some(role => role.current))} />
-                ))}
+            <header>
+              <div className="company-logo" aria-hidden="true">
+                {first.logo ? <img src={first.logo} alt="" /> : first.company[0]}
               </div>
+              <h2>{first.company}</h2>
+              <p className="company-location">{locations.join(' · ')}</p>
+              {first.about && <p className="company-about">{first.about}</p>}
+            </header>
+            <div className={roles.length > 1 ? 'progression' : ''}>
+              {roles.map(entry => (
+                <Role key={entry.id} entry={entry} expanded={expandAll || Boolean(entry.current)} />
+              ))}
             </div>
           </article>
         );

@@ -1,4 +1,3 @@
-import PageTitle from '../components/PageTitle';
 import { useState } from 'react';
 import {
   Briefcase,
@@ -25,18 +24,18 @@ import './contact.css';
 const topics = [
   {
     id: 'project',
-    label: 'Project Inquiry',
+    label: 'Project inquiry',
     icon: Briefcase,
-    panelTitle: 'PROJECT SPECS',
+    panelTitle: 'Project details',
     fields: [
       {
         key: 'scope',
-        label: 'Project Scope',
+        label: 'Project scope',
         options: ['AI Feature / Prototype', 'Full-Stack Web App', 'Mobile App', 'Product Consulting'],
       },
       {
         key: 'timeline',
-        label: 'Target Timeline',
+        label: 'Target timeline',
         options: ['ASAP (< 1 month)', '1–2 months', '3–6 months', 'Flexible'],
       },
     ],
@@ -44,18 +43,18 @@ const topics = [
   },
   {
     id: 'job',
-    label: 'Job Opportunity',
+    label: 'Job opportunity',
     icon: UserPlus,
-    panelTitle: 'ROLE DETAILS',
+    panelTitle: 'Role details',
     fields: [
       {
         key: 'scope',
-        label: 'Role Type',
+        label: 'Role type',
         options: ['Product Manager / APM', 'AI Product Ops', 'Full-Stack Engineer', 'Freelance / Contract'],
       },
       {
         key: 'timeline',
-        label: 'Work Arrangement',
+        label: 'Work arrangement',
         options: ['Full-time · Jakarta', 'Hybrid', 'Remote', 'Open to relocate'],
       },
     ],
@@ -65,7 +64,7 @@ const topics = [
     id: 'collab',
     label: 'Collaboration',
     icon: Users,
-    panelTitle: 'COLLABORATION FOCUS',
+    panelTitle: 'Collaboration details',
     fields: [
       {
         key: 'scope',
@@ -82,7 +81,7 @@ const topics = [
   },
   {
     id: 'hi',
-    label: 'Just Saying Hi',
+    label: 'Just saying hi',
     icon: MessageSquare,
     placeholder: 'Say hello — or ask about AI product work, Pokémon TCG, guitar, or anything else…',
   },
@@ -198,75 +197,25 @@ export default function ContactPage() {
 
   return (
     <section className="page contact-v2">
-      <div className="contact-info">
-        <span className="contact-eyebrow">Contact</span>
-        <PageTitle path="/contact">Let’s Work Together</PageTitle>
+      <header className="contact-info">
+        <h1>Let’s <em>talk.</em></h1>
         <p className="contact-lead">
-          Have a project in mind, a product or engineering role, or a question? Pick a topic and send me a direct message.
+          Have a role in mind, an idea for a project, or a question about my work? Send me a message here or email me directly.
         </p>
-
-        <div className="contact-channels">
-          <span className="contact-micro">Connect &amp; reach out</span>
-
-          <div className="channel-row">
-            <a className="channel-main" href={profile.cv} target="_blank" rel="noreferrer">
-              <span className="channel-icon" aria-hidden="true"><FileText size={18} /></span>
-              <span className="channel-text">
-                <small>Resume / CV</small>
-                <b>View CV</b>
-              </span>
-            </a>
-            <a className="channel-action" href={profile.cv} download>
-              <Download size={13} /> PDF
-            </a>
-          </div>
-
-          <div className="channel-row">
-            <a className="channel-main" href={'mailto:' + profile.email}>
-              <span className="channel-icon" aria-hidden="true"><Mail size={18} /></span>
-              <span className="channel-text">
-                <small>Email</small>
-                <b>{profile.email}</b>
-              </span>
-            </a>
-            <button type="button" className={'channel-action' + (copied ? ' is-copied' : '')} onClick={copyEmail}>
-              {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-
-          <a className="channel-row is-link" href={profile.whatsapp} target="_blank" rel="noreferrer">
-            <span className="channel-icon" aria-hidden="true"><MessageCircle size={18} /></span>
+        <div className="channel-row">
+          <a className="channel-main" href={'mailto:' + profile.email}>
+            <span className="channel-icon" aria-hidden="true"><Mail size={18} /></span>
             <span className="channel-text">
-              <small>WhatsApp</small>
-              <b>Chat on WhatsApp</b>
+              <small>Email</small>
+              <b>{profile.email}</b>
             </span>
           </a>
-
-          <a className="channel-row is-link" href={profile.linkedin} target="_blank" rel="noreferrer">
-            <span className="channel-icon" aria-hidden="true"><Linkedin size={18} /></span>
-            <span className="channel-text">
-              <small>LinkedIn</small>
-              <b>{shortUrl(profile.linkedin)}</b>
-            </span>
-          </a>
-
-          <a className="channel-row is-link" href={profile.github} target="_blank" rel="noreferrer">
-            <span className="channel-icon" aria-hidden="true"><Github size={18} /></span>
-            <span className="channel-text">
-              <small>GitHub</small>
-              <b>{shortUrl(profile.github)}</b>
-            </span>
-          </a>
-
-          <a className="channel-row is-link" href={profile.instagram} target="_blank" rel="noreferrer">
-            <span className="channel-icon" aria-hidden="true"><Instagram size={18} /></span>
-            <span className="channel-text">
-              <small>Instagram</small>
-              <b>{shortUrl(profile.instagram)}</b>
-            </span>
-          </a>
+          <button type="button" className={'channel-action' + (copied ? ' is-copied' : '')} onClick={copyEmail}>
+            {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Copied' : 'Copy'}
+          </button>
         </div>
-      </div>
+
+      </header>
 
       <form className="contact-form-v2" onSubmit={submit}>
         <fieldset className="topic-field">
@@ -324,7 +273,7 @@ export default function ContactPage() {
             <input
               required
               autoComplete="name"
-              placeholder="John Doe"
+              placeholder="Your full name"
               value={form.name}
               onChange={e => setForm({ ...form, name: e.target.value })}
             />
@@ -335,7 +284,7 @@ export default function ContactPage() {
               type="email"
               required
               autoComplete="email"
-              placeholder="john@example.com"
+              placeholder="you@example.com"
               value={form.email}
               onChange={e => setForm({ ...form, email: e.target.value })}
             />
@@ -360,6 +309,53 @@ export default function ContactPage() {
           {sending ? 'Sending…' : 'Send message'} <Send size={16} />
         </button>
       </form>
+
+      <div className="contact-channels">
+        <div className="channel-row">
+          <a className="channel-main" href={profile.cv} target="_blank" rel="noreferrer">
+            <span className="channel-icon" aria-hidden="true"><FileText size={18} /></span>
+            <span className="channel-text">
+              <small>Resume / CV</small>
+              <b>View CV</b>
+            </span>
+          </a>
+          <a className="channel-action" href={profile.cv} download>
+            <Download size={13} /> PDF
+          </a>
+        </div>
+
+        <a className="channel-row is-link" href={profile.whatsapp} target="_blank" rel="noreferrer">
+          <span className="channel-icon" aria-hidden="true"><MessageCircle size={18} /></span>
+          <span className="channel-text">
+            <small>WhatsApp</small>
+            <b>Chat on WhatsApp</b>
+          </span>
+        </a>
+
+        <a className="channel-row is-link" href={profile.linkedin} target="_blank" rel="noreferrer">
+          <span className="channel-icon" aria-hidden="true"><Linkedin size={18} /></span>
+          <span className="channel-text">
+            <small>LinkedIn</small>
+            <b>{shortUrl(profile.linkedin)}</b>
+          </span>
+        </a>
+
+        <a className="channel-row is-link" href={profile.github} target="_blank" rel="noreferrer">
+          <span className="channel-icon" aria-hidden="true"><Github size={18} /></span>
+          <span className="channel-text">
+            <small>GitHub</small>
+            <b>{shortUrl(profile.github)}</b>
+          </span>
+        </a>
+
+        <a className="channel-row is-link" href={profile.instagram} target="_blank" rel="noreferrer">
+          <span className="channel-icon" aria-hidden="true"><Instagram size={18} /></span>
+          <span className="channel-text">
+            <small>Instagram</small>
+            <b>{shortUrl(profile.instagram)}</b>
+          </span>
+        </a>
+      </div>
     </section>
   );
 }
