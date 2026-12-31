@@ -1,4 +1,3 @@
-import PageTitle from '../components/PageTitle';
 import { useSearchParams } from 'react-router-dom';
 import { Github, Search } from 'lucide-react';
 import { allProjects, profile } from '../data';
@@ -14,7 +13,7 @@ export default function ProjectsPage() {
     const params = new URLSearchParams(search);
     if (value) params.set(key, value);
     else params.delete(key);
-    setSearch(params, { replace: true });
+    setSearch(params, { replace: true, preventScrollReset: true });
   }
   const visible = allProjects.filter(project =>
     (!filter || project.tags.includes(filter)) &&
@@ -25,7 +24,7 @@ export default function ProjectsPage() {
   return (
     <section className="page">
       <div className="section-heading">
-        <PageTitle path="/projects">Projects</PageTitle>
+        <h1>My <em>projects</em></h1>
         <a className="text-link" href={profile.github} target="_blank" rel="noreferrer"><Github size={18} /> GitHub</a>
       </div>
       <div className="search-bar">
@@ -41,7 +40,7 @@ export default function ProjectsPage() {
       </div>
       {visible.length ? <ProjectGrid projects={visible} /> : (
         <p role="status">No matching projects. <button className="text-link"
-          onClick={() => setSearch({}, { replace: true })}>Clear filters</button></p>
+          onClick={() => setSearch({}, { replace: true, preventScrollReset: true })}>Clear filters</button></p>
       )}
     </section>
   );

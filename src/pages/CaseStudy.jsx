@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2 } from 'lucide-r
 import { allProjects } from '../data';
 import ProjectArt from '../components/ProjectArt';
 import SpinModel from '../components/SpinModel';
-import { beginProjectFlight, useProjectFlight } from '../components/projectFlight';
+import ProjectMedia from '../components/ProjectMedia';
 import NotFound from './NotFound';
 import './case-study.css';
 
@@ -74,17 +74,20 @@ function ProjectLinks({ project }) {
 export default function CaseStudy() {
   const { slug } = useParams();
   const { state } = useLocation();
-  const heroFlight = Boolean(useProjectFlight(slug, 'case'));
   const index = allProjects.findIndex(item => item.slug === slug);
   if (index === -1) return <NotFound />;
 
   const project = allProjects[index];
   const next = allProjects[(index + 1) % allProjects.length];
-  const back = '/projects' + (state?.filters || '');
+  const back = state?.fromHome ? '/' : '/projects' + (state?.filters || '');
+  const returnProject = state?.sourceSlug || slug;
 
   return (
     <article className="case-study">
-      <Link className="text-link case-back" to={back} state={{ returnProject: slug }} onClick={event => beginProjectFlight(event, slug, 'close')}><ArrowLeft size={17} /> All projects</Link>
+      <Link className="text-link case-back" to={back} state={{ returnProject }}>
+        <ArrowLeft size={17} />
+        {state?.fromHome ? 'Back to homepage' : state?.filters ? 'Back to results' : 'All projects'}
+      </Link>
       <header className="case-lead">
         <div>
           <p className="case-label">{project.subtitle}</p>
@@ -97,13 +100,13 @@ export default function CaseStudy() {
           <ProjectLinks project={project} />
         </div>
         <figure>
-          <div className="case-hero" data-project-flight={heroFlight || undefined}>
-          {project.scene && !project.confidential ? (
-            <SpinModel key={slug} scene={project.scene} poster={project.image} label={'Rotate the ' + project.title + ' cover'} />
-          ) : (
-            <div className="cover"><ProjectArt project={project} /></div>
-          )}
-          </div>
+          <ProjectMedia className="case-hero" slug={slug}>
+            {project.scene && !project.confidential ? (
+              <SpinModel key={slug} scene={project.scene} poster={project.image} label={'Rotate the ' + project.title + ' cover'} />
+            ) : (
+              <div className="cover"><ProjectArt project={project} /></div>
+            )}
+          </ProjectMedia>
           {project.caption && <figcaption>{project.caption}</figcaption>}
         </figure>
       </header>

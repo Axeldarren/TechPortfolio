@@ -1,416 +1,251 @@
-/* Craft.do Warm Paper Canvas + Floating Cards — Outside of work */
-.craft-about {
-  border-top: var(--line);
-  padding-block: clamp(48px, 6vw, 76px);
-}
-
-.craft-canvas {
+.outside {
   display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  grid-template-columns: 37% 58%;
+  justify-content: space-between;
   align-items: center;
-  gap: clamp(28px, 4vw, 48px);
-  padding: clamp(28px, 4.2vw, 48px);
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .36), transparent 52%),
-    linear-gradient(155deg, #feea9a 0%, #fde175 55%, #fcd960 100%);
-  color: #231f16;
-  box-shadow: 0 24px 54px -28px rgba(145, 112, 18, .28), inset 0 1px 0 rgba(255, 255, 255, .55);
+  border-top: var(--line);
+  padding-block: clamp(40px, 5vw, 80px);
 }
+.outside h2 { font-size: clamp(2.8rem, 4.8vw, 4.3rem); line-height: 1.05; }
+.outside h2 em { color: var(--accent); }
+.outside-story { max-width: 43ch; }
+.outside-story p { margin-top: 17px; text-wrap: pretty; font-size: 1.06rem; }
+.outside-story summary { margin-top: 9px; list-style: none; min-height: 44px; }
+.outside-story summary::-webkit-details-marker { display: none; }
+.outside-story summary svg { transition: transform .2s; }
+.outside-story details[open] summary svg { transform: rotate(.5turn); }
+.outside-story details p { margin: 4px 0 12px; font-size: 1rem; }
 
-[data-theme="dark"] .craft-canvas {
-  background:
-    radial-gradient(circle at 14% 10%, rgba(131, 182, 255, .1), transparent 50%),
-    linear-gradient(155deg, #1b2538 0%, #141d2e 100%);
-  color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, .08);
-  box-shadow: 0 26px 56px -28px rgba(0, 0, 0, .55);
+/* The two objects share a coordinate system within the illustration. */
+.keepsakes {
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 630px);
+  aspect-ratio: 1.66;
+  margin-inline: auto;
+  isolation: isolate;
+  user-select: none;
 }
+.keepsakes::before {
+  content: '';
+  position: absolute;
+  inset: -5% -3%;
+  background: radial-gradient(circle, var(--fg3) .8px, transparent 1px) center / 15px 15px;
+  opacity: .32;
+  mask-image: radial-gradient(ellipse closest-side, black 58%, transparent);
+}
+.annotation {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  pointer-events: none;
+  color: var(--accent);
+  white-space: nowrap;
+  font: 500 clamp(20px, 4.5cqw, 28px)/1 Caveat, cursive;
+}
+.annotation svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.4; width: 10cqw; }
+.flip-hint { top: -21%; left: 105%; z-index: 2; pointer-events: auto; flex-direction: row-reverse; transform: rotate(-8deg); }
+.flip-hint svg { transform: translateY(27%); }
+.play-hint { right: 13%; top: 106%; transform: rotate(5deg); }
+.play-hint svg { transform: translateY(-23%); }
 
-/* Left editorial intro */
-.craft-intro {
+/* Fanned backs are decorative. Only the signed card is interactive. */
+.deck { position: absolute; left: 5%; top: 13%; width: 30%; aspect-ratio: 5/7; }
+.deck::before, .deck::after, .collector, .collector-side {
+  position: absolute;
+  inset: 0;
+  border-radius: .06em;
+  font-size: 30cqw;
+}
+.deck::before, .deck::after {
+  content: '';
+  border: .023em solid #fff8e6;
+  box-shadow: 0 1px 2px #201d1c40, 0 5px 15px #1c1e3129, inset 0 0 0 3px #203d91;
+  background: repeating-linear-gradient(45deg, #365cc2 0px 3px, #2645a3 3px 5px);
+  transform: translate(17%, 4%) rotate(11deg);
+  transition: transform .28s ease-out;
+}
+.deck::after {
+  background: repeating-linear-gradient(-45deg, #e37541 0 3px, #f89154 3px 5px);
+  box-shadow: 0 2px 8px #201d1c36, inset 0 0 0 3px #c35628;
+  transform: translate(8%, 2%) rotate(2deg);
+}
+.collector {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+  transform: rotate(-8deg);
+  transition: transform .28s ease-out;
+}
+.deck:focus-visible { outline: none; }
+.deck:focus-visible .collector { outline: 3px solid var(--accent); outline-offset: 5px; }
+.collector-inner {
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .55s cubic-bezier(.24,.72,.24,1);
+}
+.deck[aria-pressed=true] .collector-inner { transform: rotateY(180deg); }
+.collector-side {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  overflow: hidden;
+  color: #fbe6ad;
+  border: .026em solid transparent;
+  padding: .04em .05em .045em;
+  box-shadow: 0 2px 3px #2e201937, 0 10px 22px -5px #1e234a50, inset 0 0 0 1px #614428;
+  background:
+    linear-gradient(145deg,#152e5d,#1d4183 50%,#10244b) padding-box,
+    linear-gradient(115deg,#b9904f,#ffeb9f 19%,#fff6cc,#c39854 47%,#fff4b3 70%,#d4954a) border-box;
 }
-.craft-eyebrow {
-  font-size: .74rem;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #6b5a22;
+.collector-side::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 34%, #fff5 44%, #99e7ff42 50%, #ffd8f442 54%, transparent 62%);
+  transform: translateX(-100%);
+  transition: transform .6s ease-out;
 }
-[data-theme="dark"] .craft-eyebrow { color: var(--accent); }
+.card-title, .card-edition {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 3%;
+}
+.card-title { font: 400 .147em/1.05 var(--display); letter-spacing: -.02em; }
+.card-title span { font-size: .77em; }
+.front img { width: 100%; height: 53%; object-fit: cover; border: .011em solid #f7d891; border-radius: .015em; }
+.card-signature { font: 500 .17em/1 Caveat, cursive; transform: rotate(-4deg); color: #fff4cc; }
+.card-edition { font-size: .05em; padding-top: .65em; border-top: 1px solid #e4c7918c; font-weight: 680; letter-spacing: .12em; text-transform: uppercase; }
+.back {
+  transform: rotateY(180deg);
+  padding: .12em .065em;
+  background:
+    repeating-conic-gradient(from 0deg, #fbdb960d 0 4deg, transparent 4deg 9deg) padding-box,
+    radial-gradient(#1d4d9f, #122752) padding-box,
+    linear-gradient(125deg, #e1a756, #fff6d2, #c2904d) border-box;
+}
+.back::before { content: ''; position: absolute; inset: .028em; border: 1px solid #f6de9799; border-radius: .034em; }
+.back > span:not(.rank) { font-size: .066em; font-weight: 670; letter-spacing: .15em; text-transform: uppercase; }
+.rank {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffe097;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid #ffe09777;
+  outline-offset: 4px;
+}
+.rank span { font-size: .08em; }
+.rank b { font: 400 .205em/1 var(--display); letter-spacing: -.02em; }
 
-.craft-intro h2 {
-  font-family: var(--display);
-  font-size: clamp(2.2rem, 3.8vw, 3.15rem);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -.025em;
-  color: #1f1b13;
-  text-wrap: balance;
+/* A one-octave keyboard. Each sharp is centered on a white-key seam. */
+.piano { position: absolute; width: 52%; right: 2%; top: 31%; }
+.piano:only-child { left: 24%; }
+.instrument {
+  position: relative;
+  transform: rotate(6deg);
+  padding: 0 5% 4%;
+  border-radius: 4% / 7%;
+  background: linear-gradient(90deg, #92502a, #d88c51 2%, #b76539 4%, #bfb9a6 4%, #fbf9ec 5%, #e1dfd3 95%, #aaa794 96%, #aa602e 96%, #df965d 98%, #954829);
+  box-shadow: inset 0 2px 2px #fff9, inset 0 -2px 2px #3f342c66, 0 3px 0 #725037,
+    0 5px 6px #2118253b, 1px 13px 25px -5px #25233842;
 }
-[data-theme="dark"] .craft-intro h2 { color: var(--fg); }
-
-.craft-intro p {
-  font-size: .96rem;
-  line-height: 1.62;
-  color: #4f4428;
-  max-width: 30ch;
-}
-[data-theme="dark"] .craft-intro p { color: var(--fg2); }
-
-.craft-pill-btn {
-  display: inline-flex;
+.piano-panel { display: flex; align-items: center; gap: 6%; padding: 0 3%; min-height: 42px; aspect-ratio: 5.25; }
+.piano-panel img { width: 10%; height: auto; }
+.speaker { flex: 1; height: 2.8cqw; background: radial-gradient(#535361 1px, transparent 1.4px) center / 5px 5px; }
+.chord {
+  position: relative;
+  margin-left: 12px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 8px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  font-size: .92rem;
-  font-weight: 650;
-  color: #231f16;
-  background: #fff7d6;
-  box-shadow: 0 6px 16px -6px rgba(92, 68, 8, .28), 0 1px 0 rgba(255, 255, 255, .9) inset;
-  transition: transform .2s cubic-bezier(.22, 1.15, .36, 1), box-shadow .2s ease, background .2s ease;
+  gap: 4px;
+  line-height: 1;
+  color: white;
+  min-height: 30px;
+  padding: .5em .82em;
+  font-weight: 660;
+  font-size: clamp(11px, 2.1cqw, 14px);
+  background: linear-gradient(#4866b4,#1a3977);
+  border-radius: .5em;
+  box-shadow: inset 0 1px 1px #fff5, 0 2px 0 #172641, 0 2px 4px #1c325380;
 }
-.craft-pill-btn:hover {
-  transform: translateY(-2px);
-  background: #fffdf0;
-  box-shadow: 0 10px 22px -8px rgba(92, 68, 8, .34);
-}
-[data-theme="dark"] .craft-pill-btn {
-  color: var(--on-accent);
-  background: var(--accent);
-  box-shadow: 0 8px 20px -8px rgba(131, 182, 255, .45);
-}
-[data-theme="dark"] .craft-pill-btn:hover {
-  background: color-mix(in srgb, var(--accent) 88%, #fff);
-}
-
-/* Right floating paper card grid */
-.craft-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.craft-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 20px 18px;
-  border-radius: 18px;
-  background: #fffef9;
-  color: #1f1b13;
-  box-shadow: 0 12px 30px -14px rgba(82, 65, 16, .18), 0 1px 3px rgba(82, 65, 16, .06);
-  min-height: 206px;
-  transition: transform .26s cubic-bezier(.22, 1.15, .36, 1), box-shadow .26s ease;
-}
-.craft-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 38px -16px rgba(82, 65, 16, .24), 0 2px 6px rgba(82, 65, 16, .07);
-}
-[data-theme="dark"] .craft-card {
-  background: #212d42;
-  color: var(--fg);
-  border: 1px solid rgba(255, 255, 255, .07);
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .48);
-}
-[data-theme="dark"] .craft-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 36%, rgba(255, 255, 255, .1));
-  box-shadow: 0 22px 42px -16px rgba(0, 0, 0, .62);
-}
-
-.craft-card.is-wide {
-  grid-column: span 2;
-  min-height: 0;
-}
-
-.craft-card-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.craft-icon {
-  display: grid;
-  place-items: center;
-  color: #1f1b13;
-}
-[data-theme="dark"] .craft-icon { color: var(--fg); }
-.craft-card-head h3 {
-  font-family: var(--font);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  color: inherit;
-  margin: 0;
-}
-
-/* Soft Craft-blue action pill */
-.craft-blue-pill {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 9px;
-  font-size: .78rem;
-  font-weight: 650;
-  color: #1d64d8;
-  background: #e3f0ff;
-  transition: transform .16s ease, background .18s ease;
-}
-.craft-blue-pill:hover { background: #cfe4ff; transform: translateY(-1px); }
-.craft-blue-pill:active { transform: scale(.96); }
-[data-theme="dark"] .craft-blue-pill {
-  color: #b7d7ff;
-  background: rgba(131, 182, 255, .16);
-}
-[data-theme="dark"] .craft-blue-pill:hover { background: rgba(131, 182, 255, .24); }
-
-/* 1. Miniature Pokémon TCG card */
-.craft-pkmn-mini {
-  display: grid;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: linear-gradient(155deg, #fdf6dc 0%, #f5e5ab 100%);
-  border: 3px solid #f2c94c;
-  color: #231f16;
-  transition: transform .24s cubic-bezier(.22, 1.35, .36, 1);
-}
-.craft-card:hover .craft-pkmn-mini { transform: rotate(-1.5deg) scale(1.02); }
-.craft-pkmn-top { display: flex; justify-content: space-between; align-items: center; }
-.craft-pkmn-type { font-size: .58rem; font-weight: 800; letter-spacing: .08em; color: #6c5318; }
-.craft-pkmn-hp { font-size: .82rem; color: #18181b; }
-.craft-pkmn-hp small { font-size: .54rem; font-weight: 800; }
-.craft-pkmn-band {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 7px;
-  background: rgba(255, 255, 255, .58);
-  border: 1.5px solid #e0be53;
-}
-.craft-pkmn-stamp {
-  font-size: .58rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  background: #18181b;
-  color: #fde68a;
-  padding: 3px 7px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-.craft-pkmn-mini p {
-  font-size: .74rem;
-  font-weight: 560;
-  color: #5b4922;
-  margin: 0;
-  line-height: 1.35;
-}
-
-/* 2. Mini Playable Piano */
-.craft-piano-block { display: grid; gap: 10px; }
-.craft-piano {
-  padding: 7px;
-  border-radius: 10px;
-  background: #1e2430;
-}
-.craft-whites {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 2.5px;
-  height: 68px;
-}
-.craft-key {
-  border-radius: 2px 2px 4px 4px;
-  background: #faf9f5;
-  transition: transform .08s ease, background .1s ease;
-}
-.craft-key:hover { background: #e8f1ff; }
-.craft-key.is-down, .craft-key:active { transform: translateY(2px); background: #bcd9ff; }
-.craft-sharps { position: absolute; inset: 0 0 auto 0; height: 40px; pointer-events: none; }
-.craft-sharp {
+.chord:active { transform: translateY(2px); box-shadow: inset 0 1px 2px #10274c; }
+.chord::before {
+  content: '';
+  width: 7px;
+  height: 7px;
   position: absolute;
-  top: 0;
-  width: 8.6%;
+  left: -16px;
+  background: #973a25;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 2px #0006, 0 1px white;
+}
+[data-playing=true] .chord::before { background: #ff6024; box-shadow: 0 0 6px #ff702a; }
+.keybed { display: flex; padding: 2px; background: #27282b; border-radius: 4px; aspect-ratio: 2.45; }
+.keybed button {
+  position: relative;
+  flex: 1;
   height: 100%;
-  transform: translateX(-50%);
-  border-radius: 0 0 3px 3px;
-  background: #11151d;
-  pointer-events: auto;
-  transition: transform .08s ease, background .1s ease;
+  border-radius: 0 0 12% 12% / 0 0 4% 4%;
+  touch-action: manipulation;
+  transition: transform 65ms ease-out;
 }
-.craft-sharp.is-down, .craft-sharp:active { transform: translateX(-50%) translateY(2px); background: #3b82f6; }
-
-/* 3. Craft-style Tasks Checklist */
-.craft-tasks { display: grid; gap: 8px; }
-.craft-task {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .82rem;
-  color: inherit;
-  text-align: left;
-  padding: 2px 0;
-}
-.craft-check {
-  width: 16px;
-  height: 16px;
-  border-radius: 5px;
-  border: 1.5px solid #cbd5e1;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  flex: none;
-  transition: background .16s ease, border-color .16s ease;
-}
-[data-theme="dark"] .craft-check { border-color: rgba(255, 255, 255, .28); }
-.craft-task.is-done .craft-check { background: #3b82f6; border-color: #3b82f6; }
-.craft-task-label { flex: 1; font-weight: 520; transition: opacity .16s ease; }
-.craft-task.is-done .craft-task-label { text-decoration: line-through; opacity: .5; }
-.craft-tag {
-  font-size: .66rem;
-  font-weight: 650;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: #f1f5f9;
-  color: #475569;
-}
-.craft-tag.is-blue { background: #e3f0ff; color: #1d64d8; }
-[data-theme="dark"] .craft-tag { background: rgba(255, 255, 255, .08); color: var(--fg2); }
-[data-theme="dark"] .craft-tag.is-blue { background: rgba(131, 182, 255, .18); color: #b7d7ff; }
-.craft-tasks .craft-blue-pill { margin-top: 4px; }
-
-/* 4. Craft-style Reminders Timeline */
-.craft-reminders { display: grid; gap: 12px; }
-.craft-status-pill {
-  justify-self: start;
-  font-size: .7rem;
-  font-weight: 700;
-  color: #9a6d0e;
-  background: #fef3c7;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-[data-theme="dark"] .craft-status-pill { color: #fde68a; background: rgba(245, 158, 11, .16); }
-.craft-reminders ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.craft-reminders li { display: flex; align-items: baseline; gap: 10px; }
-.craft-reminders li span {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .74rem;
-  font-weight: 700;
-  color: #b78816;
-}
-[data-theme="dark"] .craft-reminders li span { color: var(--accent); }
-.craft-reminders li p { font-size: .85rem; color: inherit; margin: 0; line-height: 1.4; font-weight: 520; }
-
-/* 5. Wide bottom card: Running Man + Anime + Books */
-.craft-media-row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 20px;
-}
-.craft-rm-photo {
-  display: grid;
-  justify-items: center;
-  gap: 5px;
-  padding: 5px 5px 7px;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #1f2937;
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .32), 0 0 0 1px rgba(0, 0, 0, .06);
-  transform: rotate(-2deg);
-  transition: transform .22s cubic-bezier(.22, 1.35, .36, 1);
-}
-.craft-rm-photo:hover { transform: rotate(0deg) translateY(-3px); }
-.craft-rm-photo img {
-  width: 96px;
-  height: 76px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-}
-.craft-rm-photo span {
-  font-size: .64rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-  color: #1f2937;
-}
-
-.craft-anime-pill {
-  display: grid;
-  gap: 7px;
-  justify-items: center;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: #f3f7ff;
-  border: 1px solid #dbeafe;
-}
-[data-theme="dark"] .craft-anime-pill {
-  background: rgba(131, 182, 255, .08);
-  border-color: rgba(131, 182, 255, .18);
-}
-.craft-anime-label { font-size: .76rem; font-weight: 700; color: #1d4ed8; }
-[data-theme="dark"] .craft-anime-label { color: var(--accent); }
-.craft-anime-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-.craft-anime-tags span {
-  font-size: .68rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: #fff;
-  color: #334155;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
-}
-[data-theme="dark"] .craft-anime-tags span { background: #1a2436; color: var(--fg2); }
-
-.craft-shelf {
+.keybed .ivory {
   display: flex;
   align-items: flex-end;
-  gap: 5px;
-  height: 68px;
-  padding: 0 4px;
-  border-bottom: 2px solid rgba(31, 27, 19, .2);
+  justify-content: center;
+  color: #686765;
+  padding-bottom: 5%;
+  font-weight: 620;
+  font-size: clamp(10px, 1.8cqw, 12px);
+  background: linear-gradient(#c6c3b8 0%, #fffefa 16%, #faf8ee 90%, #fffdf6 93%, #ccc9be 94%, #9c9b94 100%);
+  box-shadow: inset 0 0 0 .65px #403f40, inset -2px 0 0 #dedbd2;
 }
-[data-theme="dark"] .craft-shelf { border-bottom-color: rgba(255, 255, 255, .2); }
-.craft-spine {
-  width: 22px;
-  border-radius: 3px 3px 1px 1px;
-  display: grid;
-  place-items: center;
-  color: rgba(255, 255, 255, .92);
-  transition: transform .22s cubic-bezier(.22, 1.35, .36, 1);
+.keybed .sharp {
+  z-index: 1;
+  flex: 0 0 9%;
+  margin-inline: -4.5%;
+  height: 62%;
+  background: linear-gradient(90deg, #16161c, #454753 12%, #272732 18%, #242733 82%, #14151a 88%);
+  box-shadow: inset 0 -6px 0 #17181c, inset 0 -8px 0 #50515c, 1px 3px 3px #17182466;
 }
-.craft-spine:hover { transform: translateY(-5px); }
-.craft-spine span {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: .56rem;
-  font-weight: 650;
-  letter-spacing: .04em;
-}
+.keybed .sharp::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: max(100%, 24px); transform: translateX(-50%); }
+.keybed button[data-active=true] { transform: scaleY(.955); transform-origin: top; background: #a0c9ff; color: #0f326d; }
+.keybed .sharp[data-active=true] { background: #4467bd; }
+.keybed button:focus-visible { outline: 3px solid #2566ff; outline-offset: -4px; }
+.piano [role=status] { position: absolute; top: 145%; font-size: .85rem; }
 
-@media (max-width: 960px) {
-  .craft-canvas { grid-template-columns: 1fr; }
-  .craft-intro p { max-width: 54ch; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .deck:hover::before { transform: translate(20%, 5%) rotate(15deg); }
+  .deck:hover .collector { transform: translateY(-5px) rotate(-11deg); }
+  .deck:hover .collector-side::after { transform: translateX(100%); }
+  .ivory:hover { filter: brightness(.96); }
+  .sharp:hover, .chord:hover { filter: brightness(1.2); }
 }
-@media (max-width: 640px) {
-  .craft-canvas { padding: 22px 18px; border-radius: 22px; }
-  .craft-grid { grid-template-columns: 1fr; }
-  .craft-card.is-wide { grid-column: span 1; }
-  .craft-media-row { grid-template-columns: 1fr; justify-items: center; gap: 14px; }
-  .craft-anime-pill { width: 100%; }
+@media (max-width: 940px) {
+  .outside { grid-template-columns: 1fr; gap: 28px; }
+  .outside-story { max-width: 58ch; }
+  .outside-story p { font-size: 1rem; margin-top: 12px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .craft-card, .craft-pill-btn, .craft-pkmn-mini, .craft-rm-photo, .craft-spine { transition: none !important; }
+@media (max-width: 555px) {
+  .outside { gap: 16px; }
+  .keepsakes { max-width: 370px; aspect-ratio: .76; }
+  .deck { width: 42%; top: 3%; left: 10%; }
+  .deck::before, .deck::after, .collector, .collector-side { font-size: 42cqw; }
+  .piano { width: 84%; top: 57%; right: 6%; }
+  .flip-hint { left: 140%; top: 16%; flex-direction: column; }
+  .flip-hint svg { transform: translate(-30%, 16%); }
+  .annotation { font-size: 6.8cqw; }
+  .annotation svg { width: 15cqw; }
+  .play-hint { top: 108%; right: 26%; }
+  .piano:only-child { left: 8%; top: 26%; }
+  .keepsakes:has(.piano:only-child) { aspect-ratio: 1.25; }
+  .chord { min-height: 32px; }
+  .speaker { height: 4.5cqw; }
 }
