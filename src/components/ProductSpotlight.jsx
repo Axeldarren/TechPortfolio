@@ -39,7 +39,7 @@ export default function ProductSpotlight({ role }) {
           <ul>{bullets.map((text, index) => <li key={index}>{text}</li>)}</ul>
         </details>
       )}
-      {(item.award || item.teamResult) && (
+      {(item.award || item.teamResult || item.youngEagle) && (
         <div className="product-recognition">
           {item.award && (
             <article>
@@ -51,6 +51,12 @@ export default function ProductSpotlight({ role }) {
             <article>
               <img src="/icons/cup-star.svg" alt="" width="32" height="32" />
               <div><h3>{item.teamResult}</h3><p>{item.teamDetail}</p></div>
+            </article>
+          )}
+          {item.youngEagle && (
+            <article>
+              <img src="/icons/medal-star.svg" alt="" width="32" height="32" />
+              <div><h3>{item.youngEagle}</h3><p>{item.youngEagleDetail}</p></div>
             </article>
           )}
         </div>
