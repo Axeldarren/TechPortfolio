@@ -91,6 +91,7 @@
     },
     {
       "title": "Transfinance Mobile Approval",
+      "homeStory": "A manager might open an alert hours later. I built the APIs that let them check a request’s current status before signing. The app shipped on iOS and Android for more than 40 internal users.",
       "subtitle": "Finance · Mobile app",
       "description": "Employees can request a cash advance, get a document signed and check its status from their phones.",
       "fullDesc": "Imagine you need Rp1,250,000 for a trip to the Bandung branch. You’ve submitted a cash advance, but the person who signs it is out of the office. How do you check where the request stands? And how can the reviewer see what they’re signing while they’re away from their desk?",
@@ -228,7 +229,7 @@
         "TypeScript"
       ],
       "github": "https://github.com/Axeldarren/itlist",
-      "featured": true,
+      "featured": false,
       "artwork": "dashboard",
       "slug": "itlist",
       "role": "Full-stack developer",
@@ -256,6 +257,7 @@
     },
     {
       "title": "PRDify",
+      "homeStory": "I led a team of four building an AI tool that turns a rough brief into a product requirements document. We gave each section its own prompt so reviewers could always find scope, edge cases and open questions.",
       "subtitle": "AI · Standardized PRDs",
       "description": "Turns rough product briefs into consistent, company-standard PRDs so product and engineering squads review the same structure every time.",
       "fullDesc": "When every product manager writes requirements in a different format, engineers and stakeholders lose time hunting for scope, edge cases, and acceptance criteria. Companies need a shared PRD standard across squads without slowing down discovery.",
@@ -307,7 +309,7 @@
       ],
       "demo": "https://genlingo.streamlit.app/",
       "github": "https://github.com/Axeldarren/GenLingo",
-      "featured": true,
+      "featured": false,
       "artwork": "chat",
       "slug": "genlingo",
       "role": "Developer",

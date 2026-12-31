@@ -10,11 +10,24 @@
       "role": "AI Associate Product Manager",
       "period": "Oct 2026 – Present",
       "current": true,
+      "spotlight": {
+        "title": "GT Series · Localized AI Direction for Indonesia",
+        "summary": "I interviewed four professionals in different fields and mapped 16 ways AI could help them at work. The GT product manager at HQ and I picked three top priorities that now guide what we build for Indonesia.",
+        "fromValue": "16",
+        "fromLabel": "User scenarios",
+        "toValue": "3",
+        "toLabel": "Top priorities",
+        "award": "Monthly Star Award",
+        "awardDetail": "TRANSSION Indonesia · Product Development · November 2026",
+        "teamResult": "Top 10 finalist",
+        "teamDetail": "I was the lead presenter for our five-person team in the 2026 TRANSSION Innovation Competition. Our entry was one of 10 finalists from 1,270 global submissions."
+      },
       "bullets": [
-        "Identified and prioritized P0 and P1 user scenarios in Indonesia, translating local needs into AI product opportunities.",
-        "Contributed to localized AI feature concepts and explored integration opportunities with a third-party super app partner.",
-        "Worked with HQ product managers and R&D teams to communicate local requirements and agree on feature direction."
-      ]
+        "For OS 18 tablets, I conducted 10 interviews across six job functions. I found four problems that blocked everyday tasks and identified four product opportunities.",
+        "The weekly Innovation Review approved all three of my proposals. One was a top-priority (P0) feature to silence phones automatically before each of the five daily calls to prayer (Adzan).",
+        "I also explored AI integrations with a super app partner and worked with product and engineering teams in Shenzhen on local requirements."
+      ],
+      "highlight": "I research how people in Indonesia use their devices and set AI priorities with our product team in Shenzhen."
     },
     {
       "company": "TRANSSION Holdings",
@@ -30,7 +43,8 @@
         "Developed localized content for Ella, TECNO’s AI assistant. Push notifications and banners recorded 163,392 clicks, and 60 recommended queries recorded 70.24M displays.",
         "Gathered market insights and user feedback and shared product recommendations with HQ product and testing teams.",
         "Reported 10+ validated product issues, including three brand-identity issues that were subsequently fixed."
-      ]
+      ],
+      "highlight": "I localized content for TECNO’s Ella assistant. Push notifications and banners recorded 163,392 clicks."
     },
     {
       "company": "PT Transpacific Finance",
@@ -46,7 +60,8 @@
         "Contributed to Flutter frontend, integrating APIs and state management for smooth cross-platform UX."
       ],
       "logo": "/logos/transpacific-light.png",
-      "logoDark": "/logos/transpacific-dark.png"
+      "logoDark": "/logos/transpacific-dark.png",
+      "highlight": "I built 15+ APIs and helped ship a Flutter approval app that served 40+ colleagues."
     },
     {
       "company": "Skilio",
@@ -63,7 +78,8 @@
       ],
       "current": false,
       "logo": "/logos/skilio.png",
-      "logoDark": "/logos/skilio-dark.png"
+      "logoDark": "/logos/skilio-dark.png",
+      "highlight": "I ran 50+ acceptance tests across web and mobile and documented over 10 issues."
     },
     {
       "company": "PT Transpacific Finance",
@@ -80,7 +96,8 @@
       ],
       "logo": "/logos/transpacific-light.png",
       "logoDark": "/logos/transpacific-dark.png",
-      "current": false
+      "current": false,
+      "highlight": "I built a project tracker for 15+ teammates. Time entries also fed the reports supervisors needed for sign-off."
     },
     {
       "company": "Bangkit Academy Led by Google, Tokopedia, Gojek & Traveloka",
