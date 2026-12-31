@@ -10,11 +10,13 @@ Portofolio React dan Vite. Kamu bisa mengubah kontennya lewat [Pages CMS](https:
 
 ## Perbarui portofolio
 
-- **Pengalaman** — Tambahkan posisi, isi periode dan pencapaian, lalu geser posisi terbaru ke paling atas. Untuk promosi, gunakan nama perusahaan yang sama. Matikan **Posisi saat ini** di jabatan lama dan ganti *Present* dengan bulan berakhir. Aktifkan opsi itu di jabatan baru.
+- **Pengalaman** — Tambahkan posisi, isi periode dan maksimal tiga poin pencapaian, lalu geser posisi terbaru ke paling atas. Untuk promosi, gunakan nama perusahaan yang sama. Matikan **Posisi saat ini** di jabatan lama dan ganti *Present* dengan bulan berakhir. Aktifkan opsi itu di jabatan baru.
 - **Proyek** — Tambahkan proyek, beri alamat pendek yang unik, tulis ringkasan dan pilih gambar sampul. Misalnya, alamat pendek `itlist` membuka halaman `/projects/itlist`. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan kosongkan tautan serta gambar di sampul dan setiap langkah. Semua berkas yang diunggah ke repositori ini bersifat publik.
 - **Profil dan CV** — Perbarui nama, perkenalan, foto, domisili, atau kontak. Untuk mengganti CV, pilih kolom **CV (PDF)**, unggah PDF baru, lalu pilih berkas itu.
 
-Beranda menampilkan semua tim sebagai tautan di bawah foto dan merangkum tiga perusahaan teratas di bagian **Experience**. Logo, nama singkat, dan deskripsi diambil dari posisi pertama untuk setiap perusahaan. Di HP, geser galeri atau tekan panah untuk melihat proyek pilihan berikutnya.
+Beranda merangkum tiga perusahaan teratas di bagian **Experience**. Untuk menampilkan **Sorotan pekerjaan** di beranda, isi judul sorotan di posisi saat ini. Poin pertama menjadi ringkasan kecuali kamu mengisi **Versi poin pertama untuk beranda**. Poin berikutnya muncul di **Research and proposals**.
+
+Masukkan penghargaan di **Sorotan pekerjaan → Penghargaan**. Kelompokkan penghargaan dari acara yang sama dan jelaskan mana yang diraih tim atau pribadi. Penghargaan tampil terpisah dari tiga poin pencapaian, baik di sorotan beranda maupun di halaman **Experience**.
 
 ### Menulis studi kasus
 

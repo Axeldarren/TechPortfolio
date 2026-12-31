@@ -99,25 +99,45 @@ content:
           - name: spotlight
             label: Sorotan pekerjaan
             type: object
-            description: Opsional. Tampil di beranda untuk posisi saat ini serta di riwayat pengalaman.
+            description: Isi judul untuk menampilkan sorotan posisi saat ini di beranda. Penghargaan juga tampil di halaman Pengalaman.
             fields:
               - { name: title, label: Judul, type: string }
-              - { name: summary, label: Ringkasan keputusan, type: text }
+              - { name: summary, label: Versi poin pertama untuk beranda, type: text, description: "Jika kosong, beranda memakai teks poin pertama." }
               - { name: fromValue, label: Angka awal, type: string }
               - { name: fromLabel, label: Keterangan angka awal, type: string }
               - { name: toValue, label: Angka akhir, type: string }
               - { name: toLabel, label: Keterangan angka akhir, type: string }
-              - { name: award, label: Penghargaan pribadi, type: string }
-              - { name: awardDetail, label: Pemberi dan waktu penghargaan, type: string }
-              - { name: teamResult, label: Pencapaian tim, type: string }
-              - { name: teamDetail, label: Keterangan pencapaian tim, type: text }
+              - name: recognition
+                label: Penghargaan
+                type: object
+                list: true
+                description: Kelompokkan penghargaan dari acara yang sama agar nama acara hanya muncul sekali.
+                fields:
+                  - { name: event, label: Acara atau pemberi dan waktu penghargaan, type: string, required: true }
+                  - name: awards
+                    label: Daftar penghargaan
+                    type: object
+                    required: true
+                    list: { min: 1 }
+                    fields:
+                      - { name: title, label: Nama penghargaan, type: string, required: true }
+                      - { name: detail, label: Penerima dan pencapaian, type: text, required: true }
+                      - name: icon
+                        label: Ikon
+                        type: select
+                        options:
+                          values:
+                            - { value: trophy, label: Piala }
+                            - { value: feather, label: Bulu }
+                            - { value: star, label: Bintang }
           - name: bullets
             label: Tanggung jawab dan pencapaian
             type: text
             required: true
-            description: Tambahkan satu poin per isian.
+            description: Tulis maksimal tiga poin per posisi. Untuk sorotan beranda, poin pertama menjadi ringkasan dan poin berikutnya bisa dibuka di bawahnya.
             list:
               min: 1
+              max: 3
 
   - name: projects
     label: Proyek

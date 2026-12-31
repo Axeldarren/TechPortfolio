@@ -12,22 +12,45 @@
       "current": true,
       "spotlight": {
         "title": "GT Series · Localized AI Direction for Indonesia",
-        "summary": "I interviewed four professionals in different fields and mapped 16 ways AI could help them at work. The GT product manager at HQ and I picked three top priorities that now guide what we build for Indonesia.",
+        "summary": "I interviewed four professionals in different fields and mapped 16 ways AI could help them at work. The GT product manager at HQ and I chose three priorities for Indonesia.",
         "fromValue": "16",
         "fromLabel": "User scenarios",
         "toValue": "3",
         "toLabel": "Top priorities",
-        "award": "Monthly Star Award",
-        "awardDetail": "TRANSSION Indonesia · Product Development · November 2026",
-        "teamResult": "Top 10 finalist",
-        "teamDetail": "I was the lead presenter for our five-person team in the 2026 TRANSSION Innovation Competition. Our entry was one of 10 finalists from 1,270 global submissions."
+        "recognition": [
+          {
+            "event": "2026 TRANSSION Innovation Competition",
+            "awards": [
+              {
+                "title": "First Prize Reward",
+                "icon": "trophy",
+                "detail": "I was the lead presenter for our five-person team, one of only four to win first prize out of 1,270 entries worldwide."
+              },
+              {
+                "title": "Young Eagle Award",
+                "icon": "feather",
+                "detail": "TRANSSION selected me as one of three top-performing recent graduates in the competition."
+              }
+            ]
+          },
+          {
+            "event": "TRANSSION Indonesia · November 2026",
+            "awards": [
+              {
+                "title": "Monthly Star Award",
+                "icon": "star",
+                "detail": "I earned this award for my work as a product manager on GT Series AI and the next-generation tablet OS."
+              }
+            ]
+          }
+        ]
       },
       "bullets": [
-        "For the next-generation tablet OS, I conducted 10 interviews across six job functions. I found four problems that blocked everyday tasks and identified four product opportunities.",
-        "The weekly Innovation Review approved all three of my proposals.",
-        "I also explored AI integrations with a super app partner and worked with product and engineering teams in Shenzhen on local requirements."
+        "After 4 interviews, I worked with the GT Series product manager at HQ to narrow 16 AI use cases to 3 priorities for Indonesia.",
+        "In 10 interviews across six job functions, I found four gaps that disrupted work on the next-generation tablet OS and four product opportunities.",
+        "All 3 of my proposals passed Innovation Review."
       ],
-      "highlight": "I research how people in Indonesia use their devices and set AI priorities with our product team in Shenzhen."
+      "highlight": "I work with product and engineering teams in Shenzhen on features for Indonesia. I’ve also explored AI integrations with a super app partner."
     },
     {
       "company": "TRANSSION Holdings",
@@ -71,10 +94,9 @@
       "type": "qa",
       "about": "SEA-based talent platform connecting Gen Z professionals through skills-first hiring.",
       "bullets": [
-        "Executed 50+ UAT cases across mobile and web, validating core features against business requirements.",
-        "Identified, documented and reported 10+ functional and usability defects with clear reproduction steps.",
-        "Performed regression testing to verify bug fixes and ensure pre-release stability.",
-        "Collaborated with product and engineering teams to improve release readiness."
+        "Ran 50+ user acceptance tests across mobile and web to check core features against business requirements.",
+        "Reported 10+ functional and usability issues with steps to reproduce each one.",
+        "Worked with product and engineering teams to verify fixes and check for regressions before release."
       ],
       "current": false,
       "logo": "/logos/skilio.png",
@@ -89,10 +111,9 @@
       "type": "engineering",
       "about": "Indonesian multi-purpose financing and fund facilities provider.",
       "bullets": [
-        "Engineered a full-stack project management system (Next.js, Express.js, MySQL) owning the full dev lifecycle.",
-        "Implemented real-time time tracking and task management for 15+ internal users.",
-        "Built automated reporting modules generating PDF and Excel reports.",
-        "Integrated WebSocket real-time updates and deployed on internal servers."
+        "Built and deployed an internal project management system with Next.js, Express.js and MySQL.",
+        "Added live task updates and time tracking for 15+ colleagues using WebSockets.",
+        "Automated PDF and Excel reports."
       ],
       "logo": "/logos/transpacific-light.png",
       "logoDark": "/logos/transpacific-dark.png",
@@ -107,10 +128,9 @@
       "type": "cloud",
       "about": "Bangkit Academy, led by Google, Tokopedia, Gojek & Traveloka — develops top tech talent for Indonesia.",
       "bullets": [
-        "Selected for Company Capstone Track, leading a team of 4 to develop PRDify using LLMs and Google Cloud.",
-        "Designed microservice architecture: Next.js frontend + Express.js backend on Cloud Run, GCS, and SQL.",
-        "Integrated LLM pipelines on Compute Engine with OpenAPI, Claude API, LangChain & prompt engineering.",
-        "Completed 32 specialized courses covering Cloud Computing, Kubernetes, DevOps, and Applied ML."
+        "Led a team of four in the Company Capstone Track to build PRDify on Google Cloud.",
+        "Designed the Next.js and Express.js services on Cloud Run and integrated Claude and LangChain on Compute Engine.",
+        "Completed 32 courses in cloud computing, Kubernetes, DevOps and applied machine learning."
       ],
       "logo": "/logos/bangkit-light.png",
       "logoDark": "/logos/bangkit-dark.png",
@@ -124,10 +144,9 @@
       "type": "ai",
       "about": "Leading container liner company in Indonesia.",
       "bullets": [
-        "Developed a chatbot using prompt engineering for large-scale data processing with Groq API and Gemini.",
-        "Led development of an AI chatbot automating incident reporting and analysis.",
-        "Led creation of an ANN-based ML model for recruitment recommendations.",
-        "Led an AI-driven WhatsApp chatbot on GCP and Vertex AI for recruitment communications."
+        "Built a chatbot for large-scale data processing with Groq and Gemini, and led development of a bot for incident reporting and analysis.",
+        "Led a team building a neural network to recommend candidates for recruitment.",
+        "Led development of a WhatsApp chatbot for recruitment using Google Cloud and Vertex AI."
       ],
       "logo": "/logos/spil.png",
       "current": false
@@ -137,12 +156,12 @@
       "location": "Jakarta, ID",
       "period": "May 2024 – Nov 2024",
       "role": "Project Manager Intern",
-      "type": "management",
+      "type": "product",
       "about": "Emerging IT community helping members gain experience for tech project portfolios.",
       "bullets": [
-        "Led the \"Super Project,\" managing 10+ participants and delivering 2 portfolio-ready tech projects on time.",
-        "Implemented project timelines and task delegation strategies, increasing efficiency by 20%.",
-        "Organized and facilitated 5 webinars on Product Management, UI/UX, and Engineering for 30+ participants."
+        "Led 10+ participants in the Super Project program and delivered two tech projects on time.",
+        "Set project timelines and assigned tasks, improving efficiency by 20%.",
+        "Organized and hosted five webinars on product management, design and engineering for 30+ participants."
       ],
       "current": false,
       "logo": "/logos/connextion.png",
@@ -153,11 +172,11 @@
       "location": "Jakarta, ID",
       "period": "May 2024 – Aug 2024",
       "role": "Core Team Member — WordPress Dev Lead",
-      "type": "management",
+      "type": "engineering",
       "about": "University club helping students learn and apply Google technologies.",
       "bullets": [
-        "Co-led a team of 14 (frontend engineers + UI/UX designers) to develop the BEM KM FOB Sampoerna University website.",
-        "Utilized Figma for design and WordPress for development, ensuring seamless UX and on-time delivery."
+        "Co-led a team of 14 frontend engineers and designers to build the BEM KM FOB Sampoerna University website.",
+        "Used Figma for design and WordPress for development to deliver the site on time."
       ],
       "logo": "/logos/gdsc.png",
       "current": false,
@@ -171,10 +190,9 @@
       "type": "engineering",
       "about": "Leading container liner company in Indonesia.",
       "bullets": [
-        "Led 5 interns to deliver a full web application in under 2 months.",
-        "Developed a comprehensive driver recruitment system.",
-        "Designed the database from scratch using Google Cloud Platform.",
-        "Produced two sites: an admin dashboard and a driver applicant portal."
+        "Led five interns to deliver a driver recruitment system in under two months.",
+        "Designed the application database on Google Cloud.",
+        "Built an admin dashboard and a portal for driver applications."
       ],
       "logo": "/logos/spil.png",
       "current": false
