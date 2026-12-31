@@ -1,10 +1,11 @@
 import { ChevronDown } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
 import { profile } from '../data';
+import Recognition from './Recognition';
 import './product-spotlight.css';
 
 export default function ProductSpotlight({ role }) {
-  const { spotlight: item, bullets } = role;
+  const { spotlight: item, bullets: [firstPoint, ...notes] } = role;
   const diagram = useReveal();
   const hasDiagram = item.fromValue && item.toValue && item.fromLabel && item.toLabel;
 
@@ -14,7 +15,7 @@ export default function ProductSpotlight({ role }) {
         <div>
           <p className="product-company">{profile.headline || role.role} · {role.company}</p>
           <h2 id="spotlight-title">{item.title}</h2>
-          <p>{item.summary}</p>
+          <p>{item.summary || firstPoint}</p>
         </div>
         {hasDiagram && (
           <div className="product-diagram" ref={diagram}>
@@ -33,34 +34,13 @@ export default function ProductSpotlight({ role }) {
           </div>
         )}
       </div>
-      {bullets?.length > 0 && (
+      {notes.length > 0 && (
         <details className="product-notes">
           <summary>Research and proposals <ChevronDown aria-hidden="true" size={17} /></summary>
-          <ul>{bullets.map((text, index) => <li key={index}>{text}</li>)}</ul>
+          <ul>{notes.map((text, index) => <li key={index}>{text}</li>)}</ul>
         </details>
       )}
-      {(item.award || item.teamResult || item.youngEagle) && (
-        <div className="product-recognition">
-          {item.award && (
-            <article>
-              <img src="/icons/medal-star.svg" alt="" width="32" height="32" />
-              <div><h3>{item.award}</h3><p>{item.awardDetail}</p></div>
-            </article>
-          )}
-          {item.teamResult && (
-            <article>
-              <img src="/icons/cup-star.svg" alt="" width="32" height="32" />
-              <div><h3>{item.teamResult}</h3><p>{item.teamDetail}</p></div>
-            </article>
-          )}
-          {item.youngEagle && (
-            <article>
-              <img src="/icons/medal-star.svg" alt="" width="32" height="32" />
-              <div><h3>{item.youngEagle}</h3><p>{item.youngEagleDetail}</p></div>
-            </article>
-          )}
-        </div>
-      )}
+      <Recognition groups={item.recognition} />
     </section>
   );
 }

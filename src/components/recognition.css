@@ -1,0 +1,69 @@
+.award-groups {
+  display: flex;
+  gap: clamp(24px, 3vw, 44px);
+  margin-top: 22px;
+}
+.award-groups section {
+  flex-basis: 0;
+  min-width: 0;
+  border-top: var(--line);
+  padding-top: 21px;
+  overflow-wrap: anywhere;
+}
+.award-groups h3 {
+  font: 580 .88rem/1.45 var(--font);
+  color: var(--fg3);
+  letter-spacing: 0;
+}
+.award-groups dl {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 20px clamp(24px, 3vw, 44px);
+  margin: 16px 0 0;
+}
+.award-groups dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.16rem;
+  letter-spacing: -.025em;
+  font-weight: 670;
+}
+.award-groups dt svg { color: var(--accent); }
+.award-groups dd {
+  color: var(--fg2);
+  margin: 7px 0 0;
+  font-size: .96rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.role-awards { margin-bottom: 12px; }
+.role-awards summary:focus-visible { outline-offset: -2px; }
+.role-awards summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px;
+  text-wrap: balance;
+  font-weight: 570;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--accent);
+  list-style: none;
+}
+.role-awards .award-groups { display: grid; gap: 18px; margin-block: 10px 22px; }
+.role-awards section { padding-top: 14px; }
+.role-awards dl { margin-top: 10px; gap: 14px 26px; }
+.role-awards dt { font-size: 1rem; }
+.role-awards dd { margin-top: 4px; font-size: .92rem; }
+@media (max-width: 970px) {
+  .award-groups { display: grid; }
+}
+@media (max-width: 670px) {
+  .award-groups { margin-top: 14px; }
+  .award-groups dl { grid-auto-flow: row; }
+  .award-groups dt { font-size: 1.06rem; }
+  .award-groups dd { margin-left: 30px; }
+}
