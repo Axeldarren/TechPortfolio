@@ -11,7 +11,7 @@ import './home.css';
 
 export default function HomePage() {
   const current = experiences.find(role => role.current);
-  const showSpotlight = current?.spotlight?.title && current.spotlight.summary;
+  const showSpotlight = current?.spotlight?.title && current.bullets?.length > 0;
 
   return (
     <>
