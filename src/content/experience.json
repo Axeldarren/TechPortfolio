@@ -18,9 +18,11 @@
         "toValue": "3",
         "toLabel": "Top priorities",
         "award": "Monthly Star Award",
-        "awardDetail": "TRANSSION Indonesia · Product Development · November 2026",
-        "teamResult": "Top 10 finalist",
-        "teamDetail": "I was the lead presenter for our five-person team in the 2026 TRANSSION Innovation Competition. Our entry was one of 10 finalists from 1,270 global submissions."
+        "awardDetail": "Recognized for my work as a product manager at TRANSSION Indonesia · November 2026",
+        "teamResult": "First Prize Reward Awardee",
+        "teamDetail": "As lead presenter for our five-person team in the 2026 TRANSSION Innovation Competition, I helped our entry earn a First Prize Reward. Our team was one of four first-prize teams among 1,270 global submissions.",
+        "youngEagle": "Young Eagle Award Awardee",
+        "youngEagleDetail": "At the 2026 TRANSSION Innovation Competition, I was one of three Young Eagle awardees recognized for performance as a fresh graduate."
       },
       "bullets": [
         "For OS 18 tablets, I conducted 10 interviews across six job functions. I found four problems that blocked everyday tasks and identified four product opportunities.",
@@ -137,7 +139,7 @@
       "location": "Jakarta, ID",
       "period": "May 2024 – Nov 2024",
       "role": "Project Manager Intern",
-      "type": "management",
+      "type": "product",
       "about": "Emerging IT community helping members gain experience for tech project portfolios.",
       "bullets": [
         "Led the \"Super Project,\" managing 10+ participants and delivering 2 portfolio-ready tech projects on time.",
@@ -153,7 +155,7 @@
       "location": "Jakarta, ID",
       "period": "May 2024 – Aug 2024",
       "role": "Core Team Member — WordPress Dev Lead",
-      "type": "management",
+      "type": "engineering",
       "about": "University club helping students learn and apply Google technologies.",
       "bullets": [
         "Co-led a team of 14 (frontend engineers + UI/UX designers) to develop the BEM KM FOB Sampoerna University website.",

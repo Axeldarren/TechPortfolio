@@ -8,6 +8,7 @@ function Role({ entry, expanded }) {
     ...entry.bullets,
     spotlight?.award && [spotlight.award, spotlight.awardDetail].filter(Boolean).join(' · '),
     spotlight?.teamResult && [spotlight.teamResult, spotlight.teamDetail].filter(Boolean).join('. '),
+    spotlight?.youngEagle && [spotlight.youngEagle, spotlight.youngEagleDetail].filter(Boolean).join('. '),
   ].filter(Boolean);
 
   return (
