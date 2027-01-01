@@ -147,3 +147,42 @@
   .phone-preview { aspect-ratio: .96; }
   .phone-preview .art-phone { transform: scale(1.6); }
 }
+
+/* A printed photograph carries the selected project into its story. */
+.case-print {
+  position: relative;
+  padding: 12px 12px 15px;
+  background: #fffdf7;
+  box-shadow: inset 0 0 2px #69592e58, 0 2px 5px #0b224015, 0 16px 33px -10px #13213c35;
+  transform: rotate(1.7deg);
+  border-radius: 4px;
+}
+.case-print::after {
+  content: '';
+  position: absolute;
+  inset: -12px 33% auto;
+  height: 34px;
+  transform: rotate(-5deg);
+  background: repeating-linear-gradient(86deg,#ffffff1c, transparent 1.5px), #dcd3b9c7;
+  clip-path: polygon(0 0,100% 0,98% 14%,100% 30%,98% 44%,100% 58%,99% 80%,100% 100%,0 100%,2% 78%,0 64%,2% 42%,0 24%,2% 11%);
+  pointer-events: none;
+}
+.case-print .cover, .case-print .spin { border-radius: 2px; }
+.case-print figcaption { color: #21345e; margin: 10px 2px 0; font: 500 clamp(1.13rem,1.65vw,1.48rem)/1.13 Caveat,cursive; text-wrap: balance; }
+.case-lead { padding-top: 14px; }
+.case-section { gap: 6%; }
+.case-section h2 { text-wrap: pretty; }
+.case-opening .decision { margin-top: 24px; border-left: 3px solid var(--accent); padding-left: 22px; }
+.case-opening .decision h3 { font-size: 1rem; color: var(--accent); margin-bottom: 6px; }
+.case-stack { align-items: baseline; }
+.case-stack p { color: var(--fg2); font-size: 1.02rem; margin-bottom: 16px; }
+.case-stack .tags span { font-size: .94rem; }
+.step-visual { container-type: inline-size; }
+.result p { font-size: clamp(1.18rem,1.64vw,1.38rem); color: var(--fg); letter-spacing: -.022em; line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 800px) {
+ .case-lead { padding-top: 0; gap: 45px; }
+ .case-print { padding: 9px 9px 12px; }
+ .case-print::after { top: -10px; height: 26px; }
+ .case-section { gap: 16px; }
+ .case-opening .decision { padding-left: 14px; margin-top: 18px; }
+}

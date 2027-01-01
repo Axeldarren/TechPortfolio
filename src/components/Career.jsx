@@ -1,18 +1,32 @@
-import { useState } from 'react';
+import { useOutletContext } from 'react-router-dom';
 import { ArrowRight, Minus, Plus } from 'lucide-react';
 import { PageLink } from './PageLink';
-import { experiences, groupCompanies, profile } from '../data';
+import { allProjects, experiences, groupCompanies, profile } from '../data';
+
+function Highlight({ role }) {
+  const project = allProjects.find(item => item.slug === role.projectSlug);
+  return (
+    <p data-career-case={role.projectSlug}>
+      {role.highlight || role.bullets?.[0]}{' '}
+      {project && <PageLink to={'/projects/' + project.slug}
+        state={{ fromCareer: true, sourceSlug: project.slug }}>
+        {project.title} <span aria-hidden="true">↗</span>
+      </PageLink>}
+    </p>
+  );
+}
 
 function CompanyHistory({ positions }) {
   const [latest, ...earlier] = positions;
   const { id, logo, company, current } = latest;
-  const [expanded, setExpanded] = useState(Boolean(current));
+  const { careerPanels, setCareerPanels } = useOutletContext();
+  const expanded = careerPanels[id] ?? Boolean(current);
   const panel = 'history-' + id;
   return (
     <article className="career-entry">
       <h3>
         <button type="button" aria-expanded={expanded} aria-controls={panel}
-          onClick={() => setExpanded(!expanded)}>
+          onClick={() => setCareerPanels({ ...careerPanels, [id]: !expanded })}>
           <span className="company-logo">{logo ? <img src={logo} alt="" /> : company[0]}</span>
           <span>{company}</span>
           {expanded ? <Minus size={20} /> : <Plus size={20} />}
@@ -23,11 +37,11 @@ function CompanyHistory({ positions }) {
       </div>
       <div className="career-panel" id={panel} inert={!expanded}>
         <div>
-          <p>{latest.highlight || latest.bullets?.[0]}</p>
+          <Highlight role={latest} />
           {earlier.map(item => (
             <div className="career-role" key={item.id}>
               <div><strong>{item.role}</strong><span>{item.period}</span></div>
-              <p>{item.highlight || item.bullets?.[0]}</p>
+              <Highlight role={item} />
             </div>
           ))}
         </div>

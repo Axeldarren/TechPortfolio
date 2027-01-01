@@ -9,33 +9,48 @@ const titles = {
   '/': profile.headline || experiences.find(e => e.current)?.role || 'Portfolio',
   '/experience': 'Experience',
   '/projects': 'Projects',
+  '/about': 'About',
   '/contact': 'Contact',
   ...Object.fromEntries(allProjects.map(project => ['/projects/' + project.slug, project.title])),
 };
 
+// Chromium can reuse the last page’s smooth scrolling when scrollTo runs
+// during a view transition. Resolve the new style before ScrollRestoration.
+function ScrollMode({ smooth }) {
+  useLayoutEffect(() => {
+    getComputedStyle(document.documentElement).getPropertyValue('scroll-behavior');
+  }, [smooth]);
+  return null;
+}
+
 function usePageNavigation() {
   const { pathname, hash, state } = useLocation();
   const navigation = useNavigationType();
-  const previous = useRef(pathname);
+  const previous = useRef({ pathname, state });
   const projectTransition = useViewTransitionState('/projects/:slug');
 
   // ScrollRestoration runs first, so both snapshots use the final scroll position.
   useLayoutEffect(() => {
-    const from = previous.current;
-    previous.current = pathname;
+    const { pathname: from, state: previousState } = previous.current;
+    previous.current = { pathname, state };
     document.title = profile.name + ' — ' + (titles[pathname] || 'Page not found');
     const anchor = hash && document.getElementById(hash.slice(1));
-    if (from === pathname && !anchor) return;
+    if (from === pathname && !anchor && !state?.scrollSection) return;
 
     const isHistoryNavigation = navigation === 'POP';
     const returnSlug = isHistoryNavigation ? from.match(/^\/projects\/([^/]+)$/)?.[1] : state?.returnProject;
-    const card = from !== pathname && returnSlug
-      ? document.querySelector('[data-project-slug="' + CSS.escape(returnSlug) + '"]')
+    const source = isHistoryNavigation ? previousState : state;
+    const about = (pathname === '/' || pathname === '/about') && source?.fromAbout;
+    const career = pathname === '/' && source?.fromCareer;
+    const selector = career ? 'data-career-case' : 'data-project-slug';
+    const card = from !== pathname && returnSlug && !about
+      ? document.querySelector('[' + selector + '="' + CSS.escape(returnSlug) + '"]')
       : null;
-    const projectLink = card?.querySelector('a');
-    if (projectLink && !isHistoryNavigation) {
+    const projectLink = about ? document.querySelector('.island-link') : card?.querySelector('a');
+    if (card?.matches('details')) card.open = true;
+    if (projectLink && !about && (!isHistoryNavigation || career || card.matches('details'))) {
       const link = projectLink.getBoundingClientRect();
-      if (link.top < 0 || link.bottom > window.innerHeight) {
+      if (link.top < document.querySelector('.site-header').offsetHeight || link.bottom > window.innerHeight) {
         card.scrollIntoView({ behavior: 'instant', block: 'center' });
       }
     }
@@ -43,7 +58,7 @@ function usePageNavigation() {
     const section = anchor && anchor.id !== 'root' ? anchor : null;
     const target = projectLink || section || document.getElementById('main-content');
     target.focus({ preventScroll: true });
-    document.documentElement.dataset.routeDirection = card || state?.returnProject ? 'back' : 'forward';
+    document.documentElement.dataset.routeDirection = projectLink || state?.returnProject ? 'back' : 'forward';
   }, [pathname, hash, navigation, state]);
 
   useLayoutEffect(() => {
@@ -52,18 +67,20 @@ function usePageNavigation() {
     if (!media) return;
     // A cover outside the viewport would fly across unrelated content.
     const { top, bottom, height } = media.getBoundingClientRect();
-    const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+    const headerHeight = document.querySelector('.site-header').offsetHeight;
+    const visible = Math.min(bottom, window.innerHeight) - Math.max(top, headerHeight);
     if (visible < height / 2) return;
     media.style.viewTransitionName = 'project-cover';
     return () => { media.style.viewTransitionName = ''; };
   }, [pathname, projectTransition]);
 
-  return { pathname, scrollSection: Boolean(hash) && navigation === 'PUSH' && state?.scrollSection };
+  return { pathname, scrollSection: navigation !== 'POP' && state?.scrollSection };
 }
 
 export default function App() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
   const progress = useRef(null);
+  const [careerPanels, setCareerPanels] = useState({});
   const { pathname, scrollSection } = usePageNavigation();
 
   useLayoutEffect(() => {
@@ -100,10 +117,11 @@ export default function App() {
       <Navbar theme={theme} onToggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main-content" className="wrap" tabIndex={-1} data-scroll-section={scrollSection || undefined}>
         <div className={document.startViewTransition ? undefined : 'page-enter'} key={pathname}>
-          <Outlet />
+          <Outlet context={{ careerPanels, setCareerPanels }} />
         </div>
       </main>
       <Footer />
+      <ScrollMode smooth={scrollSection} />
       <ScrollRestoration />
       <Toaster />
     </>

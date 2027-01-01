@@ -13,6 +13,27 @@ content:
       - { name: name, label: Nama lengkap, type: string, required: true }
       - { name: headline, label: Profesi untuk beranda, type: string }
       - { name: careerIntro, label: Pengantar pengalaman, type: text }
+      - name: about
+        label: Cerita di halaman About
+        type: text
+        list: true
+        description: Tulis satu paragraf per entri.
+      - name: graduationPhotos
+        label: Foto wisuda
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Foto, type: image, required: true }
+          - { name: alt, label: Deskripsi foto, type: string, required: true }
+          - { name: caption, label: Keterangan foto, type: string, required: true }
+      - name: workPhotos
+        label: Foto bersama teman kantor
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Foto, type: image, required: true }
+          - { name: alt, label: Deskripsi foto, type: string, required: true }
+          - { name: caption, label: Keterangan foto, type: string, required: true }
       - name: hobbies
         label: Di luar pekerjaan
         type: object
@@ -66,6 +87,7 @@ content:
           - { name: company, label: Perusahaan, type: string, required: true }
           - { name: role, label: Jabatan, type: string, required: true }
           - { name: location, label: Lokasi, type: string, required: true }
+          - { name: projectSlug, label: Slug studi kasus terkait, type: string }
           - name: period
             label: Periode
             type: string
@@ -99,14 +121,22 @@ content:
           - name: spotlight
             label: Sorotan pekerjaan
             type: object
-            description: Isi judul untuk menampilkan sorotan posisi saat ini di beranda. Penghargaan juga tampil di halaman Pengalaman.
+            description: Catatan produk di beranda. Penghargaan juga tampil di halaman Pengalaman.
             fields:
-              - { name: title, label: Judul, type: string }
-              - { name: summary, label: Versi poin pertama untuk beranda, type: text, description: "Jika kosong, beranda memakai teks poin pertama." }
-              - { name: fromValue, label: Angka awal, type: string }
-              - { name: fromLabel, label: Keterangan angka awal, type: string }
-              - { name: toValue, label: Angka akhir, type: string }
-              - { name: toLabel, label: Keterangan angka akhir, type: string }
+              - name: notes
+                label: Catatan produk
+                type: object
+                list: { min: 1, max: 3 }
+                fields:
+                  - { name: label, label: Nama tab, type: string, required: true }
+                  - { name: title, label: Judul catatan, type: string, required: true }
+                  - { name: heading, label: Judul utama, type: string, required: true }
+                  - { name: emphasis, label: Akhir judul berwarna, type: string }
+                  - { name: summary, label: Ringkasan di beranda, type: text, required: true }
+                  - { name: fromValue, label: Angka awal, type: string, required: true }
+                  - { name: fromLabel, label: Keterangan angka awal, type: string, required: true }
+                  - { name: toValue, label: Angka akhir, type: string, required: true }
+                  - { name: toLabel, label: Keterangan angka akhir, type: string, required: true }
               - name: recognition
                 label: Penghargaan
                 type: object
@@ -134,7 +164,7 @@ content:
             label: Tanggung jawab dan pencapaian
             type: text
             required: true
-            description: Tulis maksimal tiga poin per posisi. Untuk sorotan beranda, poin pertama menjadi ringkasan dan poin berikutnya bisa dibuka di bawahnya.
+            description: Tulis maksimal tiga poin per posisi.
             list:
               min: 1
               max: 3
@@ -163,6 +193,8 @@ content:
             required: true
             pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'
             description: Gunakan alamat unik seperti itlist. Mengubah alamat ini akan memutus tautan lama.
+          - { name: category, label: Kelompok proyek, type: string }
+          - { name: journeyTitle, label: Judul alur, type: string }
           - { name: subtitle, label: Jenis proyek, type: string, required: true }
           - { name: role, label: Peran saya, type: string }
           - { name: scope, label: Cakupan atau tim, type: string }

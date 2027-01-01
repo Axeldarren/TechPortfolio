@@ -3,7 +3,7 @@
     {
       "title": "Nusantara World",
       "subtitle": "Interactive documentary",
-      "description": "Fly between five islands to explore Indonesian stories about forest fires, fuel access, air quality, civic life and the economy.",
+      "description": "I built five islands around Indonesian news stories. Readers can fly between scenes or go straight to the articles and their sources.",
       "fullDesc": "What does a forest fire in Central Kalimantan look like from the ground? A headline can tell you where it happened. In Nusantara, you can walk up to the smoke, read a short account in Indonesian and open the sources behind it.",
       "image": "/projects/nusantara-world.webp",
       "scene": "nusantara",
@@ -18,7 +18,7 @@
       "slug": "nusantara-world",
       "role": "3D modeling and web development",
       "scope": "One hub and five story islands",
-      "contribution": "I built Di Balik Pemandangan as a connected world. Each island illustrates a particular issue. The reader decides where to land and how far to follow each story.",
+      "contribution": "I made the stories available through two paths. People can explore the islands at their own pace, or open a text view that works without 3D graphics.",
       "journey": [
         {
           "title": "Leave the hub",
@@ -39,16 +39,18 @@
           "alt": "The map shows the current island, the route back to the hub and locked destinations."
         }
       ],
-      "challengeTitle": "Letting readers choose how to explore",
+      "challengeTitle": "Should a reader have to learn to fly?",
       "challenge": "Flying makes the islands feel connected, but it also asks people to learn controls before they can read. On a phone, a hosting badge could even cover the buttons for changing altitude.",
-      "solution": "I exported the Blender scenes to glTF and used Three.js and TypeScript to handle flight and landing. I moved the altitude buttons 72 pixels higher and kept the joystick where players expected it. For readers who prefer to skip flight, I added a text view with the same stories and sources.",
+      "solution": "I exported the Blender scenes to glTF and built flight and landing in Three.js and TypeScript. I moved the altitude buttons 72 pixels higher to clear the badge and kept the joystick where players expected it.",
       "caption": "Interactive 3D diorama for Di Balik Pemandangan (Nusantara World) — drag to rotate.",
-      "outcome": "The revised controls passed touch tests on phones and tablets in both portrait and landscape. Readers can also open all five stories without WebGL."
+      "outcome": "The revised controls passed touch tests on phones and tablets in both portrait and landscape. Readers can also open all five stories without WebGL.",
+      "category": "Interactive stories",
+      "journeyTitle": "A visit to the forest island"
     },
     {
       "title": "Lighthouse Story",
       "subtitle": "Interactive fiction",
-      "description": "Follow Ada through her first night as a lighthouse keeper in a five-chapter story told through light, objects and movement.",
+      "description": "I turned a Blender island into a five-chapter story. A cottage, a desk and a lantern take readers through Ada’s first night as lighthouse keeper.",
       "fullDesc": "Ada is taking over the lighthouse her father tended for thirty years. On her first evening she carries his keys and a letter. I wanted readers to feel the distance between the front step and the tower before they learned what the letter said.",
       "image": "/projects/lighthouse-night.png",
       "tags": [
@@ -62,7 +64,7 @@
       "slug": "lighthouse-story",
       "role": "3D modeling and creative development",
       "scope": "Five chapters, from dusk to dawn",
-      "contribution": "I turned my Blender island into a browser story called The Light We Leave. Each camera position reveals a different part of the night. A cottage, a desk and a lantern double as the controls for moving through it.",
+      "contribution": "I gave small objects a little extra space for a tap, then checked which surface the reader could see. A warm glow guides the eye to the next object.",
       "journey": [
         {
           "title": "Approach the cottage",
@@ -83,18 +85,20 @@
           "alt": "The sun rises over the lighthouse as a small boat approaches."
         }
       ],
-      "challengeTitle": "Making tiny objects easy to tap",
+      "challengeTitle": "Which object did the reader mean to tap?",
       "challenge": "At the scale of the whole island, the objects that move the story forward are small. A generous tap target helps on a phone, but it can also select something behind a wall.",
-      "solution": "I added a small margin around each touch and checked which surface was visible before moving the camera. A warm highlight hints at the next object. Three.js coordinates the light and camera for each chapter, and the same views are available as stills with reduced motion.",
+      "solution": "I coordinated the camera and lighting for each chapter in Three.js. For readers who prefer reduced motion, I made the same views available as stills.",
       "caption": "Night lighting study for The Light We Leave, rendered in Blender.",
-      "outcome": "All five chapters can be reached by touch, mouse or keyboard. Readers can pause camera motion and still follow the full story."
+      "outcome": "All five chapters can be reached by touch, mouse or keyboard. Readers can pause camera motion and still follow the full story.",
+      "category": "Interactive stories",
+      "journeyTitle": "One night with Ada"
     },
     {
       "title": "Transfinance Mobile Approval",
-      "homeStory": "A manager might open an alert hours later. I built the APIs that let them check a request’s current status before signing. The app shipped on iOS and Android for more than 40 internal users.",
+      "homeStory": "A manager might open an alert hours later. I built the APIs that show the latest status before they sign. The app reached 40+ colleagues on iOS and Android.",
       "subtitle": "Finance · Mobile app",
-      "description": "Employees can request a cash advance, get a document signed and check its status from their phones.",
-      "fullDesc": "Imagine you need Rp1,250,000 for a trip to the Bandung branch. You’ve submitted a cash advance, but the person who signs it is out of the office. How do you check where the request stands? And how can the reviewer see what they’re signing while they’re away from their desk?",
+      "description": "I built 15+ APIs for a mobile app that let colleagues request, sign and track approvals. We shipped on iOS and Android for 40+ internal users.",
+      "fullDesc": "An employee needs a cash advance for a visit to the Bandung branch. Their manager is away from the office. By the time the manager opens the notification, someone else may have acted on the request.",
       "tags": [
         "Flutter",
         "Dart",
@@ -108,7 +112,7 @@
       "slug": "transfinance-mobile-approval",
       "role": "Mobile developer intern",
       "scope": "PT Transpacific Finance",
-      "contribution": "I worked on that handoff at Transpacific Finance. I built 15+ REST endpoints for procurement and approvals and helped connect them to the Flutter screens for submitting requests, reviewing documents and tracking decisions.",
+      "contribution": "I used the notification to bring the manager back to the request. The app reads its current status from the API before the manager signs, and the employee can check the same request in their history.",
       "journey": [
         {
           "title": "Request a cash advance",
@@ -123,10 +127,10 @@
           "detail": "The reviewer signs on the phone. The employee can return to the same history entry to check the decision."
         }
       ],
-      "challengeTitle": "A notification can go stale",
-      "challenge": "A reviewer might open a notification hours after it arrives. A pending alert tells them where to look, but the app still has to show the current state of the request before they act.",
-      "solution": "I used the Express API to connect the Flutter screens to the approval records. Firebase Cloud Messaging alerts the reviewer, while the detail and history views read the request through the API. The signature pad lets the reviewer finish the document on the same device.",
-      "caption": "Illustrative screens with sample data.",
+      "challengeTitle": "An alert can be hours old. Is the request still open?",
+      "challenge": "The employee needs a way to check progress. The manager needs the latest record before signing.",
+      "solution": "I built the Express endpoints for procurement and approvals and helped connect them to the Flutter screens. Firebase Cloud Messaging delivered the alerts. The signature pad let managers sign on the phone.",
+      "caption": "Illustrated approval screens with sample data.",
       "outcome": "The app shipped on Google Play and the Apple App Store and served 40+ internal users.",
       "storeShowcase": {
         "title": "Google Play Store Archive",
@@ -135,7 +139,9 @@
         "image": "/projects/mobile-approval.jpg",
         "alt": "Archived Google Play Store listing for PT Transpacific Finance E-Approval mobile app",
         "caption": "Archived Google Play Store listing from when E-Approval was live for PT Transpacific Finance’s internal team (40+ users)."
-      }
+      },
+      "category": "Work tools",
+      "journeyTitle": "Follow a cash advance to Bandung"
     },
     {
       "title": "WBS",
@@ -156,7 +162,7 @@
       "slug": "whistleblowing-system",
       "role": "Full-stack development",
       "scope": "Reporting portal and case dashboard",
-      "contribution": "I built two views of the same case. The reporter has a place to return to with a tracking code. The investigator has a dashboard to review evidence and ask questions.",
+      "contribution": "I made the case itself the place to continue the conversation. The reporter returns with a tracking code. The investigator reads the same thread in a separate dashboard.",
       "journey": [
         {
           "title": "File a report",
@@ -171,15 +177,18 @@
           "detail": "The reporter uses the code to check the status and reply without sharing personal contact details."
         }
       ],
-      "challengeTitle": "Keeping a conversation going without an inbox",
-      "challenge": "A one-way submission makes anonymity straightforward, but it leaves no obvious place for the next question. The two sides also need different views of the same information.",
+      "challengeTitle": "How can an investigator ask a second question?",
+      "challenge": "Each side needs the history, but only the investigator needs the review tools.",
       "solution": "I tied replies and status updates to the case. The React portal and reviewer dashboard share an Express backend, with Prisma and PostgreSQL storing the history. WebSockets deliver new messages while both sides are online.",
-      "caption": "The reporting interface is confidential."
+      "caption": "The reporting interface is confidential.",
+      "category": "Work tools",
+      "journeyTitle": "Two people, one case",
+      "outcome": "A reporter can follow up on a case without supplying a personal email address. The interface and internal records are confidential."
     },
     {
       "title": "Hyve",
       "subtitle": "Education · Study library",
-      "description": "A shared library where students can find notes from earlier cohorts and get credit for contributing their own.",
+      "description": "Our team built a searchable study library where students could pass notes on to the next class.",
       "fullDesc": "The week before a midterm, a student might know exactly which topic they need to revise and have no idea which group chat holds last year’s notes. Every new cohort faces the same search.",
       "tags": [
         "React",
@@ -195,7 +204,7 @@
       "slug": "hyve",
       "role": "Full-stack developer",
       "scope": "Five-person team",
-      "contribution": "Our team built Hyve around the way students look for material. I worked across the library interface and its API so a student could find a file by subject and keep it for later.",
+      "contribution": "I worked on search and saved collections across the interface and API. We also gave contributors Nectar points, badges and a leaderboard so the people maintaining the library got credit.",
       "journey": [
         {
           "title": "Find the right notes",
@@ -210,15 +219,18 @@
           "detail": "Upload a summary or review a resource. Contributors earn Nectar points and badges for helping the library grow."
         }
       ],
-      "challengeTitle": "Making a shared library worth maintaining",
+      "challengeTitle": "Who adds notes after the exam?",
       "challenge": "Students have a reason to search right before an exam. Once the exam ends, the incentive to organize and share their own notes is much weaker.",
-      "solution": "We gave contributions a visible place in the product through Nectar, badges and a leaderboard. The React interface uses an Express API to connect notes with course metadata and contributor records in MongoDB. A useful upload stays searchable after its author moves on.",
-      "caption": "Study library mockup with sample notes."
+      "solution": "The React interface uses an Express API to connect notes to course metadata and contributor records in MongoDB. A student can search by subject even when they don’t know who uploaded a file.",
+      "caption": "Study library mockup with sample notes.",
+      "category": "Learning & events",
+      "journeyTitle": "One set of notes, two classes",
+      "outcome": "Students can save a revision set for themselves and contribute their own notes for the next class."
     },
     {
       "title": "ITList",
       "subtitle": "Internal tools · Project management",
-      "description": "An IT team can track tasks, record time as they work and prepare reports for sign-off from the same records.",
+      "description": "I built ITList for 15+ colleagues. A task, its timer and the supervisor’s report use the same work record.",
       "fullDesc": "A developer knows what occupied Tuesday afternoon. By the time a supervisor needs a monthly report, a card marked “done” says little about what changed or how long it took.",
       "tags": [
         "Next.js",
@@ -228,13 +240,13 @@
         "WebSockets",
         "TypeScript"
       ],
-      "github": "https://github.com/Axeldarren/itlist",
+      "github": "https://github.com/Axeldarren/ITList",
       "featured": false,
       "artwork": "dashboard",
       "slug": "itlist",
       "role": "Full-stack developer",
       "scope": "PT Transpacific Finance",
-      "contribution": "I built and deployed ITList for the internal IT team. I made the task the starting point for the timer, the work note and the report, so each entry carries its context into the next step.",
+      "contribution": "I tied each timer and work note to a specific task. Supervisors could then read what changed alongside the time spent on it.",
       "journey": [
         {
           "title": "Pick up a task",
@@ -249,18 +261,20 @@
           "detail": "A supervisor reviews project activity, generates a PDF for sign-off or exports a department breakdown to Excel."
         }
       ],
-      "challengeTitle": "One timer, several open screens",
-      "challenge": "A timer running in one tab can look idle on another device. If each screen keeps its own version of the session, the team can end up with a confusing activity record.",
+      "challengeTitle": "What went into Tuesday’s “done” card?",
+      "challenge": "A second problem shows up when someone starts a timer on one device and opens the board on another. Both views need to show the same session.",
       "solution": "I used WebSockets to broadcast timer changes across connected clients. The Next.js interface shows the live state, while the Express API stores work logs in MySQL through Prisma. PDF and Excel reports draw on those stored entries.",
       "caption": "Illustrative board with sample tasks and times.",
-      "outcome": "I deployed ITList on the company’s internal servers for 15+ team members. Supervisors can generate a project PDF or a department spreadsheet from the same time entries."
+      "outcome": "I deployed ITList on the company’s internal servers for 15+ team members. Supervisors can generate a project PDF or a department spreadsheet from the same time entries.",
+      "category": "Work tools",
+      "journeyTitle": "From a task to a signed report"
     },
     {
       "title": "PRDify",
-      "homeStory": "I led a team of four building an AI tool that turns a rough brief into a product requirements document. We gave each section its own prompt so reviewers could always find scope, edge cases and open questions.",
-      "subtitle": "AI · Standardized PRDs",
-      "description": "Turns rough product briefs into consistent, company-standard PRDs so product and engineering squads review the same structure every time.",
-      "fullDesc": "When every product manager writes requirements in a different format, engineers and stakeholders lose time hunting for scope, edge cases, and acceptance criteria. Companies need a shared PRD standard across squads without slowing down discovery.",
+      "homeStory": "I led a team of four building an AI tool for writing product requirements. We gave each section its own prompt so reviewers could quickly find scope, edge cases and open questions.",
+      "subtitle": "AI for product teams",
+      "description": "I led a team of four building an AI tool that turns a short feature brief into a product requirements document (PRD). We gave reviewers a consistent place to look for unanswered questions.",
+      "fullDesc": "Imagine a shopper trying to pay. The bank is slow, the screen times out, and the shopper taps Retry. A brief that only says “keep the cart” leaves the team guessing what to do if the first payment went through.",
       "tags": [
         "Next.js",
         "Express.js",
@@ -275,30 +289,33 @@
       "slug": "prdify",
       "role": "Team lead and cloud engineer",
       "scope": "Bangkit Academy · Team of four",
-      "contribution": "I led a four-person Bangkit company capstone team building PRDify. We gave product teams a structured AI workflow that turns rough feature briefs into standardized PRDs aligned to one company template.",
+      "contribution": "We kept the document structure fixed and gave the model separate instructions for each section. The draft lays out scope and edge cases. The reviewer still decides which questions need answers before engineering starts.",
       "journey": [
         {
-          "title": "Submit a feature brief",
-          "detail": "A product manager enters the problem statement, goals, and available context in a short brief."
+          "title": "Keep the cart",
+          "detail": "The product manager describes the goal in one sentence. The shopper should be able to try again without rebuilding the cart."
         },
         {
-          "title": "Generate a standardized PRD",
-          "detail": "A language model applies a shared company template to produce consistent sections every squad expects to see."
+          "title": "Separate a decline from a timeout",
+          "detail": "A declined payment has a known result. After a timeout, the bank might still be processing it. In this example, the draft gives that uncertainty a place under edge cases."
         },
         {
-          "title": "Align & sign off faster",
-          "detail": "Stakeholders review scope, edge cases, and open questions in the same predictable layout before engineering kickoff."
+          "title": "Bring the question to engineering",
+          "detail": "The reviewer can now ask what the checkout should do while the previous payment is pending. That decision belongs to the team."
         }
       ],
-      "challengeTitle": "Keeping every PRD consistent across teams",
-      "challenge": "Two open-ended prompts can produce very different documents. That makes it harder for a reviewer to find the same decision across multiple proposals.",
-      "solution": "We used a fixed document structure and section-specific instructions. I designed the Google Cloud architecture and connected the Next.js app and Express service to the model pipeline. Cloud Run hosted the web services, with Cloud Storage and Cloud SQL handling documents and records.",
-      "caption": "Standardized PRD draft built from a company template."
+      "challengeTitle": "Could a second tap charge someone twice?",
+      "challenge": "An open-ended AI draft can bury that risk in a different paragraph every time. We wanted a reviewer to know exactly where to look.",
+      "solution": "I designed the cloud architecture and connected the Next.js app, Express backend and model service on Google Cloud. That let the team work on the drafting instructions separately from the web interface.",
+      "caption": "Illustrative feature brief for a checkout flow.",
+      "category": "AI tools",
+      "journeyTitle": "From a brief to a review",
+      "outcome": "Our Bangkit capstone produced a working PRD generator. A reviewer could compare the same sections across proposals and flag missing decisions before handoff."
     },
     {
       "title": "GenLingo",
       "subtitle": "AI · Language learning",
-      "description": "Parents and teachers can look up slang, try it in conversation and practice the terms they missed.",
+      "description": "I built a slang dictionary, two AI conversation partners and a quiz that brings missed words back a few questions later.",
       "fullDesc": "A teacher hears “no cap” and looks it up. The definition is easy enough to remember for a minute. Knowing whether it sounds natural in a reply is a different skill.",
       "tags": [
         "Python",
@@ -313,8 +330,8 @@
       "artwork": "chat",
       "slug": "genlingo",
       "role": "Developer",
-      "scope": "Two chat partners and 230+ terms",
-      "contribution": "I built GenLingo around that gap. Learners can start with a glossary entry, try a phrase with Zoey or Max and return to it in a short quiz.",
+      "scope": "Two chat partners · 232 glossary entries",
+      "contribution": "I gave learners a chance to use a phrase in conversation before testing recall. A missed word reappears after a short gap, when remembering the definition takes some effort.",
       "journey": [
         {
           "title": "Look it up",
@@ -329,15 +346,18 @@
           "detail": "Answer a quiz question. If the answer is wrong, the term returns a few questions later while the context is still familiar."
         }
       ],
-      "challengeTitle": "Making a missed answer useful",
-      "challenge": "Showing the correct answer immediately can make a word feel familiar. The more revealing test is whether someone can recall it after a few other questions.",
-      "solution": "I put missed terms back into the Streamlit quiz queue about four places later. For the conversation side, I used separate prompts for Zoey and Max and streamed replies from Llama 3.3 through Groq. Switching characters starts a fresh conversation.",
-      "caption": "An example exchange with Zoey."
+      "challengeTitle": "When should a missed word come back?",
+      "challenge": "An immediate repeat makes it easy to copy the last answer from memory.",
+      "solution": "The quiz puts missed terms three to five positions ahead in the queue, or at the end if fewer cards remain. I used separate prompts for Zoey and Max and streamed responses from Llama 3.3 through Groq.",
+      "caption": "An example exchange with Zoey.",
+      "category": "AI tools",
+      "journeyTitle": "Try a phrase, then recall it",
+      "outcome": "The two glossaries contain 232 entries. A learner can look up a term, use it in a chat and revisit it in a quiz."
     },
     {
       "title": "Skin Cancer Detection",
       "subtitle": "Machine learning · Coursework",
-      "description": "A coursework API that runs a pretrained image classifier and makes earlier predictions available for review.",
+      "description": "I built a coursework API around a pretrained image classifier. The exercise used sample images and had no clinical validation.",
       "fullDesc": "A model can return a label for one image, but what should happen when the person testing it wants to compare two runs? Without a record of each prediction, the first result disappears when the next one arrives.",
       "tags": [
         "TensorFlow.js",
@@ -353,7 +373,7 @@
       "slug": "skin-cancer-detection",
       "role": "Backend developer",
       "scope": "Dicoding · Google Cloud coursework",
-      "contribution": "For a Dicoding course, I built the API around a pretrained skin image classifier. The project was a software exercise using sample images, with no clinical validation.",
+      "contribution": "I stored each result with a time and an ID so students could compare runs without processing the same image again.",
       "journey": [
         {
           "title": "Submit a sample",
@@ -368,10 +388,13 @@
           "detail": "The client retrieves the prediction history and can distinguish individual runs by ID and time."
         }
       ],
-      "challengeTitle": "Giving a model a consistent input",
+      "challengeTitle": "How can a student compare two model runs?",
       "challenge": "Images arrive at different sizes, while the model expects a fixed input shape. Every client would otherwise have to repeat the same preparation steps.",
       "solution": "I put preprocessing in the Node.js service using TensorFlow.js. Hapi handles the upload and response, and Firestore stores the result with its ID and timestamp. A separate endpoint reads the history without running inference again.",
-      "caption": "From image upload to stored prediction."
+      "caption": "From image upload to stored prediction.",
+      "category": "Coursework",
+      "journeyTitle": "From sample upload to history",
+      "outcome": "The API returns previous runs in a separate history view. The exercise demonstrates backend integration only."
     },
     {
       "title": "Password Manager",
@@ -404,10 +427,13 @@
           "detail": "Remove one entry and list the others to see whether the collection still contains the expected accounts."
         }
       ],
-      "challengeTitle": "Keeping records connected after a deletion",
+      "challengeTitle": "What happens when the first record disappears?",
       "challenge": "Deleting an item in the middle requires reconnecting its neighbors. Deleting the first item changes where the list starts. The same menu action has to handle both cases.",
       "solution": "We represented each account as a C++ object. On deletion, the list updates the link that points to the old record, or the starting pointer when removing the first entry. The project uses a Caesar cipher for a classroom demonstration and is unsuitable for real credentials.",
-      "caption": "Console illustration with sample accounts."
+      "caption": "Console illustration with sample accounts.",
+      "category": "Coursework",
+      "journeyTitle": "Test a deletion with sample data",
+      "outcome": "The class exercise covered adding, updating and deleting fictional records. Real credentials should stay in a dedicated password manager."
     },
     {
       "title": "TEDx Sampoerna University Website",
@@ -440,10 +466,13 @@
           "detail": "Continue to registration from the event page while the schedule is still at hand."
         }
       ],
-      "challengeTitle": "Fitting an event program on a phone",
+      "challengeTitle": "Can I get there in time for this talk?",
       "challenge": "A speaker grid works well on a large screen, but a dense schedule is awkward to scan on a phone. Visitors arriving from social media need a short path from a name to a time.",
       "solution": "I built responsive WordPress templates for the speaker profiles and schedule, kept registration within the event flow and used caching to handle traffic around announcements. The layout follows the existing TEDx identity.",
-      "caption": "Event pass illustration for the TEDx website."
+      "caption": "Event pass illustration for the TEDx website.",
+      "category": "Learning & events",
+      "journeyTitle": "From the lineup to a seat",
+      "outcome": "A visitor can move from a speaker profile to the session time and registration on a phone."
     }
   ]
 }

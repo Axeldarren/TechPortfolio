@@ -21,6 +21,7 @@ export default function ProjectGrid({ projects }) {
                 {project.title} <ArrowUpRight size={22} aria-hidden="true" />
               </PageLink>
             </h3>
+            {pathname === '/projects' && project.role && <span className="project-role">{project.role}</span>}
             <p>{project.description}</p>
             <div className="tags">{project.tags.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
           </div>

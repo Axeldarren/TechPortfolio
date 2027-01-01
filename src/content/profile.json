@@ -1,8 +1,13 @@
 {
   "name": "Axel Darren Suryanto",
   "headline": "AI Product Manager",
-  "careerIntro": "I started in engineering, building web and mobile apps. At TRANSSION, I moved into AI product operations and then product management, bringing a builder’s perspective to the decisions I make today.",
-  "intro": "I talk to people in Indonesia about how they work, then bring their needs to our team in Shenzhen to shape AI priorities for the GT Series.",
+  "careerIntro": "By the time I graduated at 19 with a double degree, I’d already built the APIs for a mobile approval app. My move into product began at TRANSSION, where I helped adapt Ella, our AI assistant, for Indonesia.",
+  "about": [
+    "At 19, I graduated with a BASc from the University of Arizona and an S.Kom in Information Systems from Sampoerna University.",
+    "While I was studying, I built web and mobile apps. At Transpacific Finance, I wrote the code that let managers review and sign requests on their phones.",
+    "I moved into product when I joined TRANSSION to help adapt Ella, our AI assistant, for Indonesia. Now I ask people to walk me through a typical workday. I bring those stories to our team in Shenzhen, and together we decide which AI features to build for the GT Series."
+  ],
+  "intro": "I went from building web and mobile apps to deciding what goes into them. Today I shape AI features for the GT Series in Indonesia.",
   "location": "Jakarta, Indonesia",
   "photo": "/axel-darren.png",
   "cv": "/CV_Axel_Darren_Suryanto.pdf",
@@ -16,12 +21,12 @@
       "title": "Pokémon TCG & Collecting",
       "icon": "trophy",
       "badge": "Top 100 Indonesia",
-      "detail": "I play Pokémon TCG and collect cards. This one has my Nusantara island on the front and my best ranking in Indonesia on the back."
+      "detail": "I collect Pokémon cards and play in Indonesia. I made a card of my own using an island I built in Blender. Flip it to see my best ranking."
     },
     {
       "title": "Guitar & Piano",
       "icon": "music",
-      "detail": "When I want to slow down, I pick up my acoustic guitar or sit at the piano."
+      "detail": "When I want a slower evening, I reach for my acoustic guitar or sit down at the piano."
     },
     {
       "title": "Side Projects",
@@ -37,6 +42,35 @@
       "title": "Anime, Running Man & Books",
       "icon": "book",
       "detail": "Most nights, it’s anime, an old episode of Running Man or a good book."
+    }
+  ],
+  "graduationPhotos": [
+    {
+      "image": "/about/graduation.webp",
+      "alt": "With two friends in our blue graduation stoles at Sampoerna University",
+      "caption": "Graduation day"
+    },
+    {
+      "image": "/about/class-of-2026.webp",
+      "alt": "My Information System name card and the graduation stoles from both universities",
+      "caption": "Class of 2026"
+    }
+  ],
+  "workPhotos": [
+    {
+      "image": "/about/office.webp",
+      "alt": "Three of us posing at a desk in the TRANSSION office",
+      "caption": "At the office"
+    },
+    {
+      "image": "/about/rooftop.webp",
+      "alt": "Six of us on the rooftop with the city behind us at sunset",
+      "caption": "Up on the roof"
+    },
+    {
+      "image": "/about/team-dinner.webp",
+      "alt": "Our group outside a barbecue restaurant",
+      "caption": "Dinner with the team"
     }
   ]
 }

@@ -151,13 +151,14 @@ function Brief() {
     <div className="art-paper">
       <div className="art-clip" />
       <div className="brief-brand">PRD<span>ify</span></div>
-      <b>Checkout v2 PRD</b>
-      <small>Company template</small>
-      <span>Standardized scope, goals &amp; KPIs across squads.</span>
-      <small>Review checklist</small>
-      <div className="brief-line"><Check /> User stories &amp; edge cases</div>
-      <div className="brief-line"><Check /> Engineering sign-off ready</div>
-      <div className="brief-badge"><Sparkles /> Standardized</div>
+      <b>Payment retries</b>
+      <small>Scope</small>
+      <span>Keep the cart after a failed payment.</span>
+      <small>Edge case</small>
+      <div className="brief-line">The bank hasn’t responded yet.</div>
+      <small>Open question</small>
+      <div className="brief-line">Could a retry charge twice?</div>
+      <div className="brief-badge"><Sparkles /> For review</div>
     </div>
   );
 }
