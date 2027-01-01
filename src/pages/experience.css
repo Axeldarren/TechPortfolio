@@ -96,3 +96,5 @@
   .filters { justify-content: space-between; column-gap: 6px; }
   .filters button { min-width: 24px; justify-content: center; font-size: clamp(.82rem, 3.85vw, .88rem); }
 }
+.experience-intro { max-width: 66ch; margin: -6px 0 22px; font-size: 1.05rem; text-wrap: pretty; }
+.position .role-case { padding: 0 2px 15px; font-size: .94rem; }

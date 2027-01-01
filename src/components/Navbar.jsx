@@ -5,30 +5,30 @@ import { PageLink } from './PageLink';
 import './navigation.css';
 
 const links = [
-  ['/#work', 'Work'],
+  ['/', 'Home'],
   ['/experience', 'Experience'],
   ['/projects', 'Projects'],
-  ['/#about', 'About'],
+  ['/about', 'About'],
   ['/contact', 'Contact'],
 ];
 
 export default function Navbar({ theme, onToggle }) {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   const home = pathname === '/';
-  const current = home ? '/' + hash : '/' + pathname.split('/')[1];
-  const activeType = home || pathname !== current ? 'location' : 'page';
+  const current = '/' + pathname.split('/')[1];
+  const activeType = pathname === current ? 'page' : 'location';
 
   return (
     <header className="site-header">
       <div className="wrap home-nav">
-        <PageLink className="home-brand" to={home ? '/#root' : '/'}
+        <PageLink className="home-brand" to="/" replace={home}
           aria-label={profile.name + (home ? ', back to top' : ', home')}>
           <img src="/portfolio-mark.svg" width="32" height="32" alt="" />
           <span>{profile.name}</span>
         </PageLink>
         <nav aria-label="Main">
           {links.map(([to, label]) => (
-            <PageLink key={to} to={to} aria-current={current === to ? activeType : undefined}>
+            <PageLink key={to} to={to} replace={home && to === '/'} aria-current={current === to ? activeType : undefined}>
               {label}
             </PageLink>
           ))}

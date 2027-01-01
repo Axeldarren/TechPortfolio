@@ -3,6 +3,7 @@ import { useLocation, useParams } from 'react-router-dom';
 import { PageLink as Link } from '../components/PageLink';
 import { ArrowLeft, ArrowRight, ExternalLink, Github, Maximize2 } from 'lucide-react';
 import { allProjects } from '../data';
+import BriefExample from '../components/BriefExample';
 import ProjectArt from '../components/ProjectArt';
 import SpinModel from '../components/SpinModel';
 import ProjectMedia from '../components/ProjectMedia';
@@ -13,16 +14,17 @@ function Journey({ project }) {
   const [index, setIndex] = useState(0);
   const steps = project.journey;
   const mobileDemo = project.artwork === 'approval' && !project.image && steps.length === 3 && steps.every(step => !step.image);
-  const visual = !project.confidential && (mobileDemo || steps.every(step => step.image));
+  const brief = project.slug === 'prdify' && steps.length === 3 && steps.every(step => !step.image);
+  const visual = !project.confidential && (brief || mobileDemo || steps.every(step => step.image));
   const current = steps[index];
 
   return (
     <section className="journey">
-      <h2>The user journey</h2>
+      <h2>{project.journeyTitle || 'The user journey'}</h2>
       {visual ? (
         <div className="walkthrough">
           <div className={mobileDemo ? 'step-visual phone-preview' : 'step-visual'}>
-            {mobileDemo ? <ProjectArt project={project} step={index} />
+            {brief ? <BriefExample step={index} /> : mobileDemo ? <ProjectArt project={project} step={index} />
               : (
                 <a href={current.image} target="_blank" rel="noreferrer" aria-label={'Open full image in a new tab · ' + current.title}>
                   <img src={current.image} alt={current.alt || current.title} />
@@ -38,7 +40,7 @@ function Journey({ project }) {
               ))}
             </div>
             <div aria-live="polite" aria-atomic="true">
-              <h3>{current.title}</h3>
+              <h3 key={index}>{current.title}</h3>
               <p>{current.detail}</p>
             </div>
             <button className="text-link" onClick={() => setIndex((index + 1) % steps.length)}>
@@ -79,14 +81,20 @@ export default function CaseStudy() {
 
   const project = allProjects[index];
   const next = allProjects[(index + 1) % allProjects.length];
-  const back = state?.fromHome ? '/' : '/projects' + (state?.filters || '');
+  const filters = state?.filters || '';
+  const [back, backLabel] = state?.fromExperience ? ['/experience' + filters, 'Back to experience']
+    : state?.fromAbout === 'page' ? ['/about#outside', 'Back to About']
+    : state?.fromAbout ? ['/#about', 'Back to outside of work']
+    : state?.fromCareer ? ['/#experience', 'Back to experience']
+    : state?.fromHome ? ['/', 'Back to homepage']
+    : ['/projects' + filters, filters ? 'Back to results' : 'All projects'];
   const returnProject = state?.sourceSlug || slug;
 
   return (
     <article className="case-study">
-      <Link className="text-link case-back" to={back} state={{ returnProject }}>
-        <ArrowLeft size={17} />
-        {state?.fromHome ? 'Back to homepage' : state?.filters ? 'Back to results' : 'All projects'}
+      <Link className="text-link case-back" to={back}
+        state={{ returnProject, fromCareer: state?.fromCareer, fromAbout: state?.fromAbout }}>
+        <ArrowLeft size={17} /> {backLabel}
       </Link>
       <header className="case-lead">
         <div>
@@ -99,7 +107,7 @@ export default function CaseStudy() {
           </dl>
           <ProjectLinks project={project} />
         </div>
-        <figure>
+        <figure className="case-print">
           <ProjectMedia className="case-hero" slug={slug}>
             {project.scene && !project.confidential ? (
               <SpinModel key={slug} scene={project.scene} poster={project.image} label={'Rotate the ' + project.title + ' cover'} />
@@ -107,19 +115,33 @@ export default function CaseStudy() {
               <div className="cover"><ProjectArt project={project} /></div>
             )}
           </ProjectMedia>
+          <svg className="print-glint" aria-hidden="true" viewBox="0 0 60 52" fill="none"
+            stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 24Q10 14 9 4 M24 30Q30 18 43 7 M33 45Q42 40 56 40" />
+          </svg>
           {project.caption && <figcaption>{project.caption}</figcaption>}
         </figure>
       </header>
 
-      <section className="case-section">
-        <h2>Why build this?</h2>
+      <section className="case-section case-opening">
+        <h2>{project.challengeTitle || 'The problem'}</h2>
         <div>
           <p>{project.fullDesc}</p>
-          {project.contribution && <p>{project.contribution}</p>}
+          {project.challenge && <p>{project.challenge}</p>}
+          {project.contribution && <div className="decision">
+            <h3>The decision</h3>
+            <p>{project.contribution}</p>
+          </div>}
         </div>
       </section>
       {project.journey?.length > 0 && <Journey key={slug} project={project} />}
-      {project.storeShowcase && (
+      {project.outcome && (
+        <section className="case-section result">
+          <h2>What changed</h2>
+          <p>{project.outcome}</p>
+        </section>
+      )}
+      {!project.confidential && project.storeShowcase && (
         <section className="store-showcase">
           <div className="store-showcase-head">
             <h2>{project.storeShowcase.title}</h2>
@@ -139,25 +161,12 @@ export default function CaseStudy() {
           {project.storeShowcase.caption && <p className="store-caption">{project.storeShowcase.caption}</p>}
         </section>
       )}
-      {project.challenge && (
-        <section className="case-section">
-          <h2>The challenge</h2>
-          <div>
-            {project.challengeTitle && <h3>{project.challengeTitle}</h3>}
-            <p>{project.challenge}</p>
-            {project.solution && <><h3>The solution</h3><p>{project.solution}</p></>}
-          </div>
-        </section>
-      )}
-      {project.outcome && (
-        <section className="case-section">
-          <h2>The outcome</h2>
-          <p>{project.outcome}</p>
-        </section>
-      )}
       <section className="case-section case-stack">
-        <h2>Tech stack</h2>
-        <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        <h2>How it works</h2>
+        <div>
+          {project.solution && <p>{project.solution}</p>}
+          <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        </div>
       </section>
       {next !== project && (
         <Link className="next-case" to={'/projects/' + next.slug} state={state}>

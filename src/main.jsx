@@ -7,6 +7,7 @@ import HomePage from './pages/Home'
 import ExperiencePage from './pages/Experience'
 import ProjectsPage from './pages/Projects'
 import CaseStudy from './pages/CaseStudy'
+import AboutPage from './pages/About'
 import ContactPage from './pages/Contact'
 import NotFound from './pages/NotFound'
 
@@ -17,6 +18,7 @@ const router = createBrowserRouter([{
     { path: 'experience', element: <ExperiencePage /> },
     { path: 'projects', element: <ProjectsPage /> },
     { path: 'projects/:slug', element: <CaseStudy /> },
+    { path: 'about', element: <AboutPage /> },
     { path: 'contact', element: <ContactPage /> },
     { path: '*', element: <NotFound /> },
   ],

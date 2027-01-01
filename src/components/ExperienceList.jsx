@@ -1,10 +1,15 @@
 import { ChevronDown } from 'lucide-react';
-import { groupCompanies } from '../data';
+import { useLocation } from 'react-router-dom';
+import { PageLink } from './PageLink';
+import { allProjects, groupCompanies } from '../data';
 import Recognition from './Recognition';
 
 function Role({ entry, expanded }) {
+  const { search, state } = useLocation();
+  const project = allProjects.find(item => item.slug === entry.projectSlug);
+  const returned = project && project.slug === state?.returnProject;
   return (
-    <details className="position" open={expanded}>
+    <details className="position" data-project-slug={project?.slug} open={expanded || returned}>
       <summary>
         <span className="position-name">{entry.role}</span>
         <span className="dates">{entry.period}</span>
@@ -19,6 +24,12 @@ function Role({ entry, expanded }) {
           </li>
         ))}
       </ul>
+      {project && (
+        <PageLink className="text-link role-case" to={'/projects/' + project.slug}
+          state={{ fromExperience: true, filters: search, sourceSlug: project.slug }}>
+          Read the {project.title} case study <span aria-hidden="true">→</span>
+        </PageLink>
+      )}
       <Recognition groups={entry.spotlight?.recognition} collapsible />
     </details>
   );

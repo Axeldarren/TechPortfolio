@@ -19,6 +19,7 @@ export default function ExperiencePage() {
         <h1>My <em>experience</em></h1>
         <a href={profile.cv} className="text-link" target="_blank" rel="noreferrer"><FileText size={17} /> View CV</a>
       </div>
+      <p className="experience-intro">I built approval tools for a finance team, worked on an Indonesian AI assistant, and now help decide what the GT Series should do next.</p>
       <div className="filters" role="group" aria-label="Filter by field">
         {types.map(type => (
           <button key={type} aria-pressed={!company && filter === type} onClick={() => setSearch(type === 'all' ? {} : { field: type }, { preventScrollReset: true })}>

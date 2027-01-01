@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { profile } from '../data';
+import { PageLink } from './PageLink';
 import './hobbies.css';
 
 function FlipCard({ badge }) {
@@ -123,25 +124,20 @@ function Piano() {
   );
 }
 
-export default function HobbiesSection() {
+export default function HobbiesSection({ onAboutPage = false }) {
   const interests = profile.hobbies || [];
   const cards = interests.find(item => item.icon === 'trophy');
   const music = interests.find(item => item.icon === 'music');
-  const more = interests.filter(item => item !== cards && item !== music);
   return (
-    <section className="outside" id="about" tabIndex={-1} aria-labelledby="about-heading">
+    <section className="outside" id={onAboutPage ? 'outside' : 'about'} tabIndex={-1} aria-labelledby="about-heading">
       <div className="outside-story">
         <h2 id="about-heading">Outside of <em>work</em></h2>
         {cards && <p>{cards.detail}</p>}
         {music && <p>{music.detail}</p>}
-        {more.length > 0 && (
-          <details>
-            <summary className="text-link">More about me <ChevronDown size={17} /></summary>
-            {more.map(({ title, detail }) => <p key={title}>{detail}</p>)}
-            <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">
-              My GitHub <ArrowUpRight size={16} />
-            </a>
-          </details>
+        <PageLink to="/projects/nusantara-world" state={{ fromAbout: onAboutPage ? 'page' : 'home', sourceSlug: 'nusantara-world' }}
+          className="text-link island-link">Explore the island on my card <ArrowUpRight size={16} /></PageLink>
+        {!onAboutPage && (
+          <PageLink className="text-link" to="/about">More about me <ArrowRight size={16} /></PageLink>
         )}
       </div>
       <div className="keepsakes">

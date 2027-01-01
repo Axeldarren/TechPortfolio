@@ -6,12 +6,12 @@ import Portrait from '../components/Portrait';
 import SocialLinks from '../components/SocialLinks';
 import HobbiesSection from '../components/HobbiesSection';
 import Career from '../components/Career';
-import SelectedProjects from '../components/SelectedProjects';
+import SelectedProjects, { CreativeProjects } from '../components/SelectedProjects';
 import './home.css';
 
 export default function HomePage() {
   const current = experiences.find(role => role.current);
-  const showSpotlight = current?.spotlight?.title && current.bullets?.length > 0;
+  const showSpotlight = current?.spotlight?.notes?.length > 0;
 
   return (
     <>
@@ -34,8 +34,9 @@ export default function HomePage() {
         <Portrait />
       </section>
       {showSpotlight && <ProductSpotlight role={current} />}
-      <Career />
       <SelectedProjects />
+      <Career />
+      <CreativeProjects />
       <HobbiesSection />
       <section className="invitation">
         <h2>Let’s talk.</h2>

@@ -11,12 +11,6 @@
       "period": "Oct 2026 – Present",
       "current": true,
       "spotlight": {
-        "title": "GT Series · Localized AI Direction for Indonesia",
-        "summary": "I interviewed four professionals in different fields and mapped 16 ways AI could help them at work. The GT product manager at HQ and I chose three priorities for Indonesia.",
-        "fromValue": "16",
-        "fromLabel": "User scenarios",
-        "toValue": "3",
-        "toLabel": "Top priorities",
         "recognition": [
           {
             "event": "2026 TRANSSION Innovation Competition",
@@ -42,6 +36,41 @@
                 "detail": "I earned this award for my work as a product manager on GT Series AI and the next-generation tablet OS."
               }
             ]
+          }
+        ],
+        "notes": [
+          {
+            "label": "GT Series",
+            "title": "GT Series · Localized AI Direction for Indonesia",
+            "heading": "From 16 use cases to",
+            "emphasis": "3 AI priorities",
+            "summary": "I asked four professionals in Indonesia to walk me through a workday. I mapped 16 ways AI could help. The GT product manager in Shenzhen and I chose three to guide the series and ranked the other 13 as lower priorities.",
+            "fromValue": "16",
+            "fromLabel": "Use cases",
+            "toValue": "3",
+            "toLabel": "Top priorities"
+          },
+          {
+            "label": "Tablet OS",
+            "title": "Research for the next-generation tablet OS",
+            "heading": "Where tablet workflows",
+            "emphasis": "break down",
+            "summary": "Across ten interviews, I studied how people in six different roles use tablets at work. I found four obstacles that stopped people from finishing a task and four opportunities for the next-generation tablet OS.",
+            "fromValue": "10",
+            "fromLabel": "Interviews",
+            "toValue": "4+4",
+            "toLabel": "Gaps + opportunities"
+          },
+          {
+            "label": "Proposals",
+            "title": "TRANSSION · Weekly Innovation Review",
+            "heading": "Three proposals,",
+            "emphasis": "three approvals",
+            "summary": "I submitted three product proposals to TRANSSION’s weekly Innovation Review. The review team approved all three.",
+            "fromValue": "3",
+            "fromLabel": "Submitted",
+            "toValue": "3",
+            "toLabel": "Approved"
           }
         ]
       },
@@ -78,13 +107,14 @@
       "current": false,
       "about": "Indonesian multi-purpose financing and fund facilities provider.",
       "bullets": [
-        "Engineered a production-grade procurement app published on Google Play Store & Apple App Store, serving 40+ internal users.",
-        "Independently designed and built 15+ RESTful APIs handling procurement submission, approval workflows, and data management.",
-        "Contributed to Flutter frontend, integrating APIs and state management for smooth cross-platform UX."
+        "Helped ship a procurement app on iOS and Android for 40+ colleagues.",
+        "Built 15+ REST endpoints for submitting requests, checking approvals and managing records.",
+        "Connected the Flutter screens to the approval records so managers could check the latest status before signing."
       ],
       "logo": "/logos/transpacific-light.png",
       "logoDark": "/logos/transpacific-dark.png",
-      "highlight": "I built 15+ APIs and helped ship a Flutter approval app that served 40+ colleagues."
+      "highlight": "I built 15+ APIs and helped ship a Flutter approval app that served 40+ colleagues.",
+      "projectSlug": "transfinance-mobile-approval"
     },
     {
       "company": "Skilio",
@@ -118,7 +148,8 @@
       "logo": "/logos/transpacific-light.png",
       "logoDark": "/logos/transpacific-dark.png",
       "current": false,
-      "highlight": "I built a project tracker for 15+ teammates. Time entries also fed the reports supervisors needed for sign-off."
+      "highlight": "I built a project tracker for 15+ teammates. Time entries also fed the reports supervisors needed for sign-off.",
+      "projectSlug": "itlist"
     },
     {
       "company": "Bangkit Academy Led by Google, Tokopedia, Gojek & Traveloka",
@@ -129,12 +160,13 @@
       "about": "Bangkit Academy, led by Google, Tokopedia, Gojek & Traveloka — develops top tech talent for Indonesia.",
       "bullets": [
         "Led a team of four in the Company Capstone Track to build PRDify on Google Cloud.",
-        "Designed the Next.js and Express.js services on Cloud Run and integrated Claude and LangChain on Compute Engine.",
+        "Designed the Google Cloud architecture and connected the Next.js interface and Express backend to the model service.",
         "Completed 32 courses in cloud computing, Kubernetes, DevOps and applied machine learning."
       ],
       "logo": "/logos/bangkit-light.png",
       "logoDark": "/logos/bangkit-dark.png",
-      "current": false
+      "current": false,
+      "projectSlug": "prdify"
     },
     {
       "company": "PT Salam Pacific Indonesia Lines",

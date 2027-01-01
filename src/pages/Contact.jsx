@@ -23,6 +23,12 @@ import './contact.css';
 
 const topics = [
   {
+    id: 'general',
+    label: 'General question',
+    icon: MessageSquare,
+    placeholder: 'What would you like to know?',
+  },
+  {
     id: 'project',
     label: 'Project inquiry',
     icon: Briefcase,
@@ -79,12 +85,6 @@ const topics = [
     ],
     placeholder: 'Tell me what you’d like to build or explore together…',
   },
-  {
-    id: 'hi',
-    label: 'Just saying hi',
-    icon: MessageSquare,
-    placeholder: 'Say hello — or ask about AI product work, Pokémon TCG, guitar, or anything else…',
-  },
 ];
 
 function shortUrl(url) {
@@ -93,11 +93,8 @@ function shortUrl(url) {
 
 export default function ContactPage() {
   const { toast } = useToast();
-  const [topicId, setTopicId] = useState('project');
-  const [meta, setMeta] = useState({
-    scope: topics[0].fields[0].options[0],
-    timeline: topics[0].fields[1].options[1],
-  });
+  const [topicId, setTopicId] = useState('general');
+  const [meta, setMeta] = useState({});
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -107,12 +104,6 @@ export default function ContactPage() {
 
   function selectTopic(next) {
     setTopicId(next.id);
-    if (next.fields) {
-      setMeta({
-        scope: next.fields[0].options[0],
-        timeline: next.fields[1].options[0],
-      });
-    }
   }
 
   async function copyEmail() {
@@ -155,9 +146,9 @@ export default function ContactPage() {
     setSending(true);
 
     const headerLines = [`Topic: ${topic.label}`];
-    if (topic.fields) {
-      headerLines.push(`${topic.fields[0].label}: ${meta.scope}`);
-      headerLines.push(`${topic.fields[1].label}: ${meta.timeline}`);
+    for (const field of topic.fields || []) {
+      const value = meta[topicId]?.[field.key];
+      if (value) headerLines.push(`${field.label}: ${value}`);
     }
     const structuredMessage = `${headerLines.join('\n')}\n\n${form.message}`;
 
@@ -182,6 +173,7 @@ export default function ContactPage() {
         title: 'Message sent!',
         description: "Thanks for reaching out, I'll get back to you soon.",
       });
+      setMeta({});
       setForm({ name: '', email: '', message: '' });
     } catch (err) {
       console.error('FAILED...', err);
@@ -200,7 +192,7 @@ export default function ContactPage() {
       <header className="contact-info">
         <h1>Let’s <em>talk.</em></h1>
         <p className="contact-lead">
-          Have a role in mind, an idea for a project, or a question about my work? Send me a message here or email me directly.
+          Curious how I approach AI products in Indonesia? Tell me what you’re working on, or ask about a project you saw here.
         </p>
         <div className="channel-row">
           <a className="channel-main" href={'mailto:' + profile.email}>
@@ -252,9 +244,10 @@ export default function ContactPage() {
                   <span>{field.label}</span>
                   <span className="select-wrap">
                     <select
-                      value={meta[field.key]}
-                      onChange={e => setMeta(prev => ({ ...prev, [field.key]: e.target.value }))}
+                      value={meta[topicId]?.[field.key] || ''}
+                      onChange={e => setMeta({ ...meta, [topicId]: { ...meta[topicId], [field.key]: e.target.value } })}
                     >
+                      <option value="">Optional</option>
                       {field.options.map(option => (
                         <option key={option} value={option}>{option}</option>
                       ))}

@@ -14,7 +14,9 @@ Portofolio React dan Vite. Kamu bisa mengubah kontennya lewat [Pages CMS](https:
 - **Proyek** — Tambahkan proyek, beri alamat pendek yang unik, tulis ringkasan dan pilih gambar sampul. Misalnya, alamat pendek `itlist` membuka halaman `/projects/itlist`. Aktifkan **Tampilkan di beranda** untuk proyek pilihan. Geser proyek terpenting ke atas. Untuk proyek dengan NDA, centang **Sembunyikan gambar dan tautan** dan kosongkan tautan serta gambar di sampul dan setiap langkah. Semua berkas yang diunggah ke repositori ini bersifat publik.
 - **Profil dan CV** — Perbarui nama, perkenalan, foto, domisili, atau kontak. Untuk mengganti CV, pilih kolom **CV (PDF)**, unggah PDF baru, lalu pilih berkas itu.
 
-Beranda merangkum tiga perusahaan teratas di bagian **Experience**. Untuk menampilkan **Sorotan pekerjaan** di beranda, isi judul sorotan di posisi saat ini. Poin pertama menjadi ringkasan kecuali kamu mengisi **Versi poin pertama untuk beranda**. Poin berikutnya muncul di **Research and proposals**.
+Di **Profil dan CV**, isi **Cerita di halaman About** untuk memperbarui `/about`. Urutkan gambar di **Foto wisuda** dan **Foto bersama teman kantor** untuk mengatur album. Foto wisuda pertama menjadi sampul. Bagian **Di luar pekerjaan** memasok kartu dan piano di beranda serta minat lainnya di halaman About.
+
+Beranda merangkum tiga perusahaan teratas di bagian **Experience**. Isi **Sorotan pekerjaan → Catatan produk** di posisi saat ini untuk menampilkan hingga tiga cerita di bagian **See my work**.
 
 Masukkan penghargaan di **Sorotan pekerjaan → Penghargaan**. Kelompokkan penghargaan dari acara yang sama dan jelaskan mana yang diraih tim atau pribadi. Penghargaan tampil terpisah dari tiga poin pencapaian, baik di sorotan beranda maupun di halaman **Experience**.
 
